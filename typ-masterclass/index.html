@@ -1,1 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso Liberado: Grupo de Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wa-primary: #25D366;
+      --wa-hover: #1ebd5a;
+      --wa-teal: #128C7E;
+      --wa-dark: #075E54;
+      --bg-gradient: linear-gradient(160deg, #09594f 0%, #064940 50%, #043831 100%);
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-color: #d1fae5;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      color: var(--text-main);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      margin: auto;
+    }
+
+    /* Cartão Principal */
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 46px 40px 38px 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+    }
+
+    /* Ícone de Sucesso Animado */
+    .icon-wrapper {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--wa-teal), var(--wa-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(18, 140, 126, 0.35);
+    }
+
+    .icon-wrapper svg {
+      width: 42px;
+      height: 42px;
+      fill: #ffffff;
+    }
+
+    .check-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      background: var(--wa-primary);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-badge svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: #4b5563;
+      margin-bottom: 26px;
+      line-height: 1.55;
+    }
+
+    .subtitle strong {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Caixa da Promessa / O que você vai receber */
+    .promise-card {
+      background-color: #075E54;
+      border: 1px solid #128C7E;
+      border-radius: 16px;
+      padding: 22px 24px;
+      text-align: left;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(7, 94, 84, 0.18);
+    }
+
+    .promise-card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #25D366;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .promise-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .promise-check {
+      font-size: 1.15rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Sub-nota de tranquilidade */
+    .sub-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    /* Botão Principal do WhatsApp */
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--wa-primary), #1ebd5a);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.36rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 30px 28px;
+      min-height: 84px;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(37, 211, 102, 0.65);
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .btn-whatsapp svg {
+      width: 34px;
+      height: 34px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+      }
+      50% {
+        transform: scale(1.025);
+        box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 12px;
+      }
+      .card {
+        padding: 36px 18px 28px 18px;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+      .btn-whatsapp {
+        font-size: 1.22rem;
+        padding: 24px 18px;
+        min-height: 72px;
+        gap: 12px;
+      }
+      .btn-whatsapp svg {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Card de Ação -->
+    <div class="card">
+      <div class="icon-wrapper">
+        <!-- Ícone WhatsApp -->
+        <svg viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+        <div class="check-badge">
+          <!-- Check icon -->
+          <svg viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1>Falta Apenas 1 Passo!</h1>
+      <p class="subtitle">
+        Entre no grupo de <strong>insights da minha operação e clientes</strong>, com <strong>calls fechadas</strong> e <strong>estudos em primeira mão</strong>.
+      </p>
+
+      <!-- Caixa da Promessa / O que você vai receber -->
+      <div class="promise-card">
+        <div class="promise-card-title">
+          <span>🎯</span> O que você vai receber no grupo:
+        </div>
+        <ul class="promise-list">
+          <li class="promise-item">
+            <span class="promise-check">✅</span>
+            <span>O que aplico na minha operação</span>
+          </li>
+          <li class="promise-item">
+            <span class="promise-check">✅</span>
+            <span>Calls exclusivas e fechadas</span>
+          </li>
+          <li class="promise-item">
+            <span class="promise-check">✅</span>
+            <span>Acesso a novos estudos</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Botão de Ação -->
+      <a href="https://chat.whatsapp.com/B8F5PtfhtniDiaMVNs4sZ2" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+        <svg viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+        ENTRAR NO GRUPO
+      </a>
+
+      <!-- Sub-nota de tranquilidade -->
+      <div class="sub-note">
+        <span>🔒</span> Apenas admins enviam mensagens (zero spam).
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
