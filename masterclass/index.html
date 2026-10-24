@@ -9,7 +9,7 @@
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="MasterClass High Ticket - Kaique Giongo">
   <meta property="og:description" content="Essa é a forma mais simples de vender mentorias de +R$3.000 com apenas um único funil. Já vi mentorias famosas de R$5.000 ensinando muito menos do que vou te ensinar nessa MasterClass de apenas R$10,00.">
-  <meta property="og:image" content="/masterclass/hero-mockup.png">
+  <meta property="og:image" content="hero-mockup.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MasterClass High Ticket - Kaique Giongo">
@@ -50,13 +50,13 @@
       --gradient-cta: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #7f1d1d 100%);
       --gradient-cta-hover: linear-gradient(135deg, #b91c1c 0%, #ef4444 50%, #991b1b 100%);
 
-      /* Fundos do Tema Escuro (Preto & Vermelho Escuro) */
-      --bg-dark: #070505;
-      --bg-brand-6: hsl(0, 84%, 6%);
-      --bg-brand-8: hsl(0, 84%, 8%);
-      --bg-brand-10: hsl(0, 84%, 10%);
+      /* Fundos do Tema Escuro Rebalanceados (Obsidiana Profundo & Vinho Carbono Sutil) */
+      --bg-dark: #070607;
+      --bg-brand-6: #11090a;
+      --bg-brand-8: #170d0f;
+      --bg-brand-10: #1f1114;
       --text-white: #ffffff;
-      --text-muted: #ded5d5;
+      --text-muted: #d8d4d5;
     }
 
     * {
@@ -73,7 +73,7 @@
       font-size: 18px;
       line-height: 1.18;
       letter-spacing: -0.03em;
-      scrollbar-color: #dc2626 #070505;
+      scrollbar-color: #dc2626 #070607;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -81,7 +81,7 @@
       width: 10px;
     }
     ::-webkit-scrollbar-track {
-      background: #070505;
+      background: #070607;
     }
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, #dc2626, #ff4d4d);
@@ -174,7 +174,7 @@
 
     /* Placeholders de Imagem */
     .img-placeholder {
-      background-color: #1f1717;
+      background-color: #161112;
       border: 2px dashed rgba(255, 77, 77, 0.45);
       border-radius: 12px;
       display: flex;
@@ -286,11 +286,11 @@
       margin-top: 20px;
       text-align: center;
       font-size: 15px;
-      color: #cbbdbd;
+      color: #b8b0b2;
       font-weight: 500;
     }
 
-    /* Faixa de Texto Rolante (Ticker) */
+    /* Faixa de Texto Rolante (Ticker) — Tom escuro sofisticado para não competir com o botão CTA */
     @keyframes ticker {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
@@ -299,7 +299,9 @@
     .ticker-wrap {
       width: 100%;
       height: 44px;
-      background: var(--gradient-cta);
+      background: linear-gradient(90deg, #140708 0%, #22090b 50%, #140708 100%);
+      border-top: 1px solid rgba(255, 77, 77, 0.24);
+      border-bottom: 1px solid rgba(255, 77, 77, 0.24);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -322,7 +324,7 @@
     }
 
     .ticker-item {
-      color: #ffffff;
+      color: #f4eff0;
       font-weight: 700;
       text-transform: uppercase;
       white-space: nowrap;
@@ -330,8 +332,8 @@
 
     .ticker-sep {
       padding: 0 12px;
-      color: #ffffff;
-      opacity: 0.6;
+      color: var(--primary-bright);
+      opacity: 0.9;
     }
 
     /* =====================================================
@@ -600,10 +602,108 @@
 
     .wyg-bullets li {
       font-size: 16px;
-      color: #f2e6e6;
+      color: #f0eced;
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    /* =====================================================
+       📈 SEÇÃO 04 — ESTUDO DE CASO (20K PARA 60K)
+       ===================================================== */
+    .case-card {
+      background: rgba(7, 6, 7, 0.78);
+      border: 1px solid rgba(255, 77, 77, 0.28);
+      border-radius: 18px;
+      padding: 28px 20px;
+      margin-bottom: 36px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .case-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(255, 77, 77, 0.4);
+      color: var(--primary-bright);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .case-lead {
+      font-size: 19px;
+      line-height: 1.32;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .case-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .case-metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .case-metric-box.highlight-metric {
+      background: rgba(34, 197, 94, 0.07);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .case-metric-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .case-metric-box.highlight-metric .case-metric-val {
+      color: #22c55e;
+    }
+
+    .case-metric-label {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .case-note {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .case-proof-wrap {
+      max-width: 440px;
+      margin: 20px auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 77, 77, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .case-proof-img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* =====================================================
@@ -617,8 +717,8 @@
     }
 
     .benefit-card {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 77, 77, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
       padding: 26px 22px;
       transition: all 0.3s ease;
@@ -632,7 +732,7 @@
       transform: translateY(-6px) scale(1.01);
       box-shadow: 0 0 18px rgba(255, 77, 77, 0.16);
       border-color: rgba(255, 77, 77, 0.45);
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(220, 38, 38, 0.06);
     }
 
     .benefit-icon {
@@ -670,8 +770,8 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 77, 77, 0.22);
+      background: rgba(7, 6, 7, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       padding: 20px;
     }
@@ -790,7 +890,7 @@
     }
 
     .bonus-card {
-      border: 1px solid rgba(255, 77, 77, 0.28);
+      border: 1px solid rgba(255, 77, 77, 0.25);
       border-radius: 14px;
       padding: 28px 22px;
       transition: all 0.3s ease;
@@ -798,25 +898,17 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(7, 6, 7, 0.68);
     }
 
-    /* Placeholders dos Pilares: fundo transparente com borda tracejada */
+    /* Imagens dos Pilares Chave */
     .bonus-mockup {
       width: 100%;
       max-width: 300px;
       height: auto;
-      min-height: 170px;
-      background: transparent;
-      border: 2px dashed rgba(255, 77, 77, 0.45);
       border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-weight: 700;
+      display: block;
       margin-bottom: 18px;
-      padding: 20px;
       object-fit: contain;
     }
 
@@ -1014,8 +1106,11 @@
     #summary-mockup {
       width: 100%;
       max-width: 600px;
-      aspect-ratio: 600 / 400;
+      height: auto;
+      display: block;
+      border-radius: 14px;
       margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .summary-list {
@@ -1405,9 +1500,9 @@
         max-width: 600px;
       }
 
-      /* Seção 03 (O que você leva) Desktop */
+      /* Seção 03 (O que você leva) Desktop — Grid 2x2 para 4 entregáveis */
       #sec-03 > * {
-        max-width: 1050px;
+        max-width: 920px;
       }
 
       #sec-03 > .cta-btn,
@@ -1416,13 +1511,36 @@
       }
 
       .what-you-get-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 24px;
       }
 
       .wyg-card:hover {
         transform: translateY(-8px);
         box-shadow: 0 12px 28px rgba(220, 38, 38, 0.25);
+      }
+
+      /* Seção 04 (Estudo de Caso) Desktop */
+      #sec-04 > * {
+        max-width: 820px;
+      }
+
+      #sec-04 > .cta-btn,
+      #sec-04 > .guarantee-note {
+        max-width: 700px;
+      }
+
+      .case-card {
+        padding: 36px 32px;
+      }
+
+      .case-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .case-metric-val {
+        font-size: 30px;
       }
 
       /* Seção 05 Desktop (max-width: 1000px, grid 3x2) */
@@ -1656,7 +1774,7 @@
       <!-- Container 2 — Imagem (No mobile, posicionado antes da subheadline via CSS order) -->
       <div class="hero-img-col">
         <img
-          src="/masterclass/hero-mockup.png"
+          src="hero-mockup.png"
           id="hero-mockup"
           loading="eager"
           alt="Mockup da MasterClass High Ticket de Kaique Giongo mostrando como escalar mentorias de +R$3.000 com apenas um funil"
@@ -1820,6 +1938,30 @@
           <li>✅ Alavancas de alta conversão</li>
         </ul>
       </div>
+
+      <!-- Item 4: Estudo de Caso Real -->
+      <div class="wyg-card">
+        <div class="wyg-header">
+          <div class="wyg-logo-box wyg-logo-primary">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone do Estudo de Caso Real">
+              <path d="M4 18L10 12L14 16L20 8" stroke="#ff4d4d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 8H20V13" stroke="#ff4d4d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="wyg-step-tag">ESTUDO DE CASO REAL</div>
+            <div class="wyg-title">De R$ 20k para R$ 60k</div>
+          </div>
+        </div>
+        <p class="wyg-desc">
+          Bastidores reais abertos dentro da aula mostrando como destravar a escala.
+        </p>
+        <ul class="wyg-bullets">
+          <li>✅ Mentor que estava travado nos 20k</li>
+          <li>✅ Apenas 2.903 seguidores no perfil</li>
+          <li>✅ Só R$ 1,7k em investimentos</li>
+        </ul>
+      </div>
     </div>
 
     <a
@@ -1839,9 +1981,72 @@
   <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"></div></div>
 
   <!-- =====================================================
+       📈 SEÇÃO 04 — ESTUDO DE CASO (20K PARA 60K)
+       ===================================================== -->
+  <section id="sec-04" class="sec-brand-bg">
+    <h2 class="has-divider">
+      O <span class="circled-word">Estudo de Caso</span> que vou revelar dentro da <span class="txt-highlight">MasterClass:</span>
+    </h2>
+    <div class="headline-divider"></div>
+
+    <div class="case-card">
+      <div class="case-badge">🔓 Bastidores Reais na Aula</div>
+
+      <p class="case-lead">
+        Vou abrir exatamente o que fizemos com um mentor que estava <strong>travado nos R$ 20k</strong> e foi para <strong>R$ 60k</strong> aplicando esse único funil:
+      </p>
+
+      <div class="case-metrics-grid">
+        <div class="case-metric-box highlight-metric">
+          <div class="case-metric-val">20k → 60k</div>
+          <div class="case-metric-label">Destravou e triplicou</div>
+        </div>
+
+        <div class="case-metric-box">
+          <div class="case-metric-val">2.903</div>
+          <div class="case-metric-label">Seguidores no perfil</div>
+        </div>
+
+        <div class="case-metric-box">
+          <div class="case-metric-val">R$ 1,7k</div>
+          <div class="case-metric-label">Em investimentos</div>
+        </div>
+      </div>
+
+      <div class="case-proof-wrap">
+        <img
+          src="prova-mentor.jpeg"
+          alt="Comprovação de resultados: mentor travado nos 20k que foi para 60k com apenas 2.903 seguidores e R$ 1,7k investidos"
+          class="case-proof-img"
+          loading="lazy"
+        >
+      </div>
+
+      <p class="case-note">
+        Sem precisar de dezenas de milhares de seguidores e sem queimar rios de dinheiro em anúncios. Você vai ver cada etapa por dentro.
+      </p>
+    </div>
+
+    <a
+      href="https://dardanelos.mycartpanda.com/checkout/213472291:1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cta-btn"
+      aria-label="Ver o estudo de caso completo na MasterClass High Ticket por R$ 10,00"
+    >
+      <div class="cta-main-text">SIM! ACESSAR POR R$ 10,00 →</div>
+      <div class="cta-sub-text">Pagamento Único · Acesso Vitalício</div>
+    </a>
+    <p class="guarantee-note">🔒 Garantia Incondicional de 30 Dias</p>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"></div></div>
+
+  <!-- =====================================================
        💡 SEÇÃO 05 — BENEFÍCIOS DO PRODUTO
        ===================================================== -->
-  <section id="sec-05" class="sec-brand-bg">
+  <section id="sec-05" class="sec-dark-bg">
     <h2 class="has-divider">
       O que <span class="circled-word">muda</span> no seu negócio com a <span class="txt-highlight">MasterClass High Ticket:</span>
     </h2>
@@ -1916,7 +2121,7 @@
   <!-- =====================================================
        🎯 SEÇÃO 07 — IDEAL PARA VOCÊ QUE...
        ===================================================== -->
-  <section id="sec-07" class="sec-dark-bg">
+  <section id="sec-07" class="sec-brand-bg">
     <h2 class="has-divider">
       A <span class="txt-highlight">MasterClass High Ticket</span> é <span class="circled-word">pra você</span> <span class="txt-highlight">se...</span>
     </h2>
@@ -1991,7 +2196,7 @@
   <!-- =====================================================
        ⏰ SEÇÃO 08 — MENTORIAS DE R$ 5.000 VS R$ 10,00 (Zuck)
        ===================================================== -->
-  <section id="sec-08" class="sec-brand-bg urgency-section">
+  <section id="sec-08" class="sec-dark-bg urgency-section">
     <div class="urgency-container">
       <!-- Coluna da Esquerda (Textos e CTA) -->
       <div class="urgency-left">
@@ -2000,7 +2205,7 @@
         </h2>
 
         <p class="delivery-flow-text">
-          ✅ MasterClass de 1h30 · ✅ O Funil Único de +R$ 3.000 · ✅ Pilar 1: Atrair Leads Qualificados · ✅ Pilar 2: Nutrir a Audiência · ✅ Pilar 3: Vender de Forma Simples · ✅ Acesso Vitalício e Imediato
+          ✅ MasterClass de 1h30 · ✅ O Funil Único de +R$ 3.000 · ✅ Estudo de Caso: De 20k para 60k · ✅ Pilar 1: Atrair Leads Qualificados · ✅ Pilar 2: Nutrir a Audiência · ✅ Pilar 3: Vender de Forma Simples · ✅ Acesso Vitalício e Imediato
         </p>
 
         <a
@@ -2018,7 +2223,7 @@
       <!-- Coluna da Direita (Foto do Zuck e legenda) -->
       <div class="urgency-right">
         <div class="zuck-card">
-          <img src="/masterclass/zuck_laughing.png" alt="Mark Zuckerberg" class="zuck-img" loading="lazy">
+          <img src="zuck_laughing.png" alt="Mark Zuckerberg" class="zuck-img" loading="lazy">
         </div>
         <p class="zuck-caption">"Ou continue comprando mentoria de guru que nunca escalou na vida e fique só queimando dinheiro kkkkk" — Mark Zuckerberg</p>
       </div>
@@ -2031,7 +2236,7 @@
   <!-- =====================================================
        🔥 SEÇÃO 09 — OS 3 PILARES CHAVE (No lugar dos bônus)
        ===================================================== -->
-  <section id="sec-09" class="sec-dark-bg">
+  <section id="sec-09" class="sec-brand-bg">
     <h2 class="has-divider">
       Os <span class="circled-word">3 Pilares</span> que você vai dominar na <span class="txt-highlight">MasterClass High Ticket:</span>
     </h2>
@@ -2040,15 +2245,13 @@
     <div class="bonus-grid">
       <!-- Pilar 1: Atrair -->
       <div class="bonus-card">
-        <div
+        <img
+          src="bonus1.png"
           id="bonus1"
           class="bonus-mockup"
-          role="img"
           loading="lazy"
           alt="Ilustração do Pilar Chave 1 Atrair da MasterClass High Ticket: como atrair leads qualificados de verdade todos os dias"
         >
-          [ Pilar 1 — Atrair ]
-        </div>
         <div class="bonus-badge">PILAR CHAVE 01</div>
         <div class="bonus-name">Atrair</div>
         <p class="bonus-desc">
@@ -2063,15 +2266,13 @@
 
       <!-- Pilar 2: Nutrir -->
       <div class="bonus-card">
-        <div
+        <img
+          src="bonus2.png"
           id="bonus2"
           class="bonus-mockup"
-          role="img"
           loading="lazy"
           alt="Ilustração do Pilar Chave 2 Nutrir da MasterClass High Ticket: como transformar público frio em pessoas sedentas para comprar"
         >
-          [ Pilar 2 — Nutrir ]
-        </div>
         <div class="bonus-badge">PILAR CHAVE 02</div>
         <div class="bonus-name">Nutrir</div>
         <p class="bonus-desc">
@@ -2086,15 +2287,13 @@
 
       <!-- Pilar 3: Vender -->
       <div class="bonus-card">
-        <div
+        <img
+          src="bonus3.png"
           id="bonus3"
           class="bonus-mockup"
-          role="img"
           loading="lazy"
           alt="Ilustração do Pilar Chave 3 Vender da MasterClass High Ticket: como vender para sua audiência de forma simples"
         >
-          [ Pilar 3 — Vender ]
-        </div>
         <div class="bonus-badge">PILAR CHAVE 03</div>
         <div class="bonus-name">Vender</div>
         <p class="bonus-desc">
@@ -2127,7 +2326,7 @@
   <!-- =====================================================
        👤 SEÇÃO 11 — QUEM É O AUTOR
        ===================================================== -->
-  <section id="sec-11" class="sec-brand-bg">
+  <section id="sec-11" class="sec-dark-bg">
     <div class="author-header-wrap">
       <h2 class="has-divider">
         Quem está <span class="circled-word">por trás</span> da <span class="txt-highlight">MasterClass:</span>
@@ -2138,7 +2337,7 @@
     <div class="author-card">
       <div class="author-photo-wrap">
         <img
-          src="/masterclass/author.png"
+          src="author.png?v=2"
           alt="Kaique Giongo — Criador da MasterClass High Ticket"
           id="author"
           loading="lazy"
@@ -2175,7 +2374,7 @@
   <!-- =====================================================
        🛡️ SEÇÃO 12 — GARANTIA
        ===================================================== -->
-  <section id="sec-12" class="sec-dark-bg">
+  <section id="sec-12" class="sec-brand-bg">
     <div class="guarantee-shield" aria-hidden="true">🛡️</div>
     <h2 class="has-divider">
       Você tem <span class="txt-highlight">30 dias</span> para assistir <span class="circled-word">sem risco:</span>
@@ -2204,7 +2403,7 @@
   <!-- =====================================================
        💰 SEÇÃO 13 — RESUMO FINAL DA OFERTA
        ===================================================== -->
-  <section id="sec-13" class="sec-brand-bg">
+  <section id="sec-13" class="sec-dark-bg">
     <h2 class="has-divider">
       Resumindo <span class="circled-word">tudo</span> que você leva na <span class="txt-highlight">MasterClass High Ticket:</span>
     </h2>
@@ -2231,15 +2430,12 @@
     <div class="summary-card">
       <div class="summary-top-row">
         <div class="summary-left-col">
-          <div
+          <img
+            src="summary-mockup.png"
             id="summary-mockup"
-            class="img-placeholder"
-            role="img"
             loading="lazy"
             alt="Mockup completo da MasterClass High Ticket de 1h30 com os 3 pilares Atrair, Nutrir e Vender"
           >
-            [ Mockup Resumo Final — 600×400 ]
-          </div>
         </div>
 
         <div class="summary-right-col">
@@ -2247,6 +2443,10 @@
             <li>
               <div class="summary-item-name">🎯 MasterClass de 1h30</div>
               <div class="summary-price-old">197</div>
+            </li>
+            <li>
+              <div class="summary-item-name">📈 Estudo de Caso: De 20k para 60k</div>
+              <div class="summary-price-old">97</div>
             </li>
             <li>
               <div class="summary-item-name">🧲 Pilar 1: Atrair Leads Qualificados</div>
@@ -2277,7 +2477,7 @@
       </div>
 
       <div class="summary-bottom-row">
-        <p class="summary-anchor-line">De <span class="summary-old-strike">R$ 488,00</span> por apenas:</p>
+        <p class="summary-anchor-line">De <span class="summary-old-strike">R$ 585,00</span> por apenas:</p>
         <div class="summary-current-price">R$ 10,00</div>
         <p class="summary-installments">ou em 2x de R$ 5,22 no cartão</p>
 
@@ -2302,7 +2502,7 @@
   <!-- =====================================================
        ❓ SEÇÃO 14 — PERGUNTAS E RESPOSTAS (FAQ)
        ===================================================== -->
-  <section id="sec-14" class="sec-dark-bg">
+  <section id="sec-14" class="sec-brand-bg">
     <h2 class="has-divider">
       <span class="circled-word">Perguntas</span> <span class="txt-highlight">frequentes:</span>
     </h2>
@@ -2327,7 +2527,7 @@
           <div class="faq-arrow">▼</div>
         </button>
         <div class="faq-answer">
-          Você terá acesso a <strong>1h30 de aula completa onde eu vou mostrar como escalar mentorias high ticket com apenas um funil</strong>, dividida nos 3 pilares chave: <strong>Atrair</strong> (como atrair leads qualificados de verdade todos os dias), <strong>Nutrir</strong> (como transformar público frio em pessoas sedentas para comprar) e <strong>Vender</strong> (como vender para sua audiência de forma simples).
+          Você terá acesso a <strong>1h30 de aula completa onde eu vou mostrar como escalar mentorias high ticket com apenas um funil</strong>, dividida nos 3 pilares chave: <strong>Atrair</strong>, <strong>Nutrir</strong> e <strong>Vender</strong> — além dos bastidores do <strong>Estudo de Caso real de um mentor que estava travado em 20k e foi para 60k</strong> com apenas 2.903 seguidores e R$ 1,7k investidos.
         </div>
       </div>
 
@@ -2462,6 +2662,7 @@
         "MASTERCLASS HIGH TICKET",
         "MENTORIAS DE +R$ 3.000",
         "1 ÚNICO FUNIL",
+        "ESTUDO DE CASO: 20K PARA 60K",
         "1H30 DE AULA PRÁTICA",
         "PILAR 1: ATRAIR",
         "PILAR 2: NUTRIR",
