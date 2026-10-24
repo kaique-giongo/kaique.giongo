@@ -18,6 +18,12 @@
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
 
+  <script>
+    if (window.location.pathname.endsWith('/masterclass')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
+
   <!-- Scripts Utmify Obrigatórios -->
   <script
     src="https://cdn.utmify.com.br/scripts/utms/latest.js"
@@ -1774,7 +1780,7 @@
       <!-- Container 2 — Imagem (No mobile, posicionado antes da subheadline via CSS order) -->
       <div class="hero-img-col">
         <img
-          src="summary-mockup.png"
+          src="./summary-mockup.png"
           id="hero-mockup"
           loading="eager"
           alt="Mockup da MasterClass High Ticket de Kaique Giongo mostrando como escalar mentorias de +R$3.000 com apenas um funil"
@@ -2015,7 +2021,7 @@
 
       <div class="case-proof-wrap">
         <img
-          src="prova-mentor.jpeg"
+          src="./prova-mentor.jpeg"
           alt="Comprovação de resultados: mentor travado nos 20k que foi para 60k com apenas 2.903 seguidores e R$ 1,7k investidos"
           class="case-proof-img"
           loading="lazy"
@@ -2223,7 +2229,7 @@
       <!-- Coluna da Direita (Foto do Zuck e legenda) -->
       <div class="urgency-right">
         <div class="zuck-card">
-          <img src="zuck_laughing.png" alt="Mark Zuckerberg" class="zuck-img" loading="lazy">
+          <img src="./zuck_laughing.png" alt="Mark Zuckerberg" class="zuck-img" loading="lazy">
         </div>
         <p class="zuck-caption">"Ou continue comprando mentoria de guru que nunca escalou na vida e fique só queimando dinheiro kkkkk" — Mark Zuckerberg</p>
       </div>
@@ -2246,7 +2252,7 @@
       <!-- Pilar 1: Atrair -->
       <div class="bonus-card">
         <img
-          src="bonus1.png"
+          src="./bonus1.png"
           id="bonus1"
           class="bonus-mockup"
           loading="lazy"
@@ -2267,7 +2273,7 @@
       <!-- Pilar 2: Nutrir -->
       <div class="bonus-card">
         <img
-          src="bonus2.png"
+          src="./bonus2.png"
           id="bonus2"
           class="bonus-mockup"
           loading="lazy"
@@ -2288,7 +2294,7 @@
       <!-- Pilar 3: Vender -->
       <div class="bonus-card">
         <img
-          src="bonus3.png"
+          src="./bonus3.png"
           id="bonus3"
           class="bonus-mockup"
           loading="lazy"
@@ -2337,7 +2343,7 @@
     <div class="author-card">
       <div class="author-photo-wrap">
         <img
-          src="author.png?v=2"
+          src="./author.png?v=2"
           alt="Kaique Giongo — Criador da MasterClass High Ticket"
           id="author"
           loading="lazy"
@@ -2431,7 +2437,7 @@
       <div class="summary-top-row">
         <div class="summary-left-col">
           <img
-            src="summary-mockup.png"
+            src="./summary-mockup.png"
             id="summary-mockup"
             loading="lazy"
             alt="Mockup completo da MasterClass High Ticket de 1h30 com os 3 pilares Atrair, Nutrir e Vender"
