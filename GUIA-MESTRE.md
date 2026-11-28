@@ -17,7 +17,7 @@ Esta estrutura foi desenhada como **HTML Single-File** (`index.html` contendo CS
 | :--- | :--- | :--- |
 | `index.html` | Página completa | HTML5 + CSS3 + JS vanilla |
 | `summary-mockup.webp` | Seção 01 (Hero), Seção 13 (Oferta) e `og:image` | Proporção `4:3` ou `16:9` (`< 80 KB`), WebP de alta qualidade |
-| `pilar1.svg`, `pilar2.svg`, `pilar3.svg` | Seção 09 (As 3 Etapas / Pilares) | Quadrado `1:1` (`520×520`), SVG vetorial ultraleve (`< 6 KB`) |
+| `pilar1.svg`, `pilar2.svg`, `pilar3.svg` | Seção 09 (As 3 Etapas / Pilares) | Retangular `16:10` (`560×350`), SVG vetorial ultraleve (`< 6 KB`) |
 | `zuck_laughing.webp` | Seção 08 (Comparação / Quebra de objeção) | Quadrado `1:1` (`< 30 KB`), WebP otimizado |
 | `author.webp` | Seção 11 (Autor / Produtor) | Quadrado `1:1` (`< 35 KB`), WebP otimizado (redondo `180×180px` no tablet/desktop) |
 
