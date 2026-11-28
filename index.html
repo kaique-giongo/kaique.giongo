@@ -593,29 +593,12 @@
     /* =====================================================
        🔵 SEÇÃO 01 — VENDA IMEDIATA (Hero)
        ===================================================== */
-    .urgency-bar {
-      position: static;
-      width: 100%;
-      background: var(--gradient-brand-bar);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: clamp(9.2px, 2.6vw, 13.5px);
-      letter-spacing: 0.01em;
-      line-height: 1.25;
-      text-align: center;
-      text-transform: uppercase;
-      padding: 9px 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     #sec-01 {
-      padding-top: 18px;
-      padding-bottom: 30px;
+      padding-top: 28px;
+      padding-bottom: 34px;
     }
 
-    /* No mobile, empilhamento exato: 0. Badges, 1. Headline, 2. Imagem Hero, 3. Subheadline, 4. Botão CTA, 5. Bullets */
+    /* No mobile, empilhamento exato: 1. Headline, 2. Imagem Hero, 3. Subheadline, 4. Botão CTA, 5. Bullets */
     .hero-desktop-wrapper {
       display: flex;
       flex-direction: column;
@@ -626,11 +609,6 @@
       display: contents;
     }
 
-    .hero-badges {
-      order: 0;
-      margin-bottom: 12px;
-    }
-
     .hero-headline {
       order: 1;
       font-size: 23px;
@@ -638,7 +616,7 @@
       letter-spacing: -0.02em;
       word-spacing: normal;
       margin-top: 0;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .hero-highlight-pill {
@@ -660,12 +638,12 @@
       order: 2;
       width: auto;
       max-width: 100%;
-      max-height: 186px;
+      max-height: 204px;
       height: auto;
       object-fit: contain;
       border-radius: 12px;
       display: block;
-      margin: 0 auto 12px auto;
+      margin: 0 auto 16px auto;
     }
 
     .hero-subheadline {
@@ -673,7 +651,7 @@
       font-size: 15.5px;
       line-height: 1.38;
       letter-spacing: -0.005em;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       text-align: center;
       color: #ffffff;
       font-weight: 400;
@@ -1684,12 +1662,6 @@
         margin-right: auto;
       }
 
-      .urgency-bar {
-        font-size: 14.5px;
-        letter-spacing: 0.03em;
-        padding: 11px 15px;
-      }
-
       .cta-btn {
         height: 80px;
         padding: 0 16px;
@@ -1740,19 +1712,19 @@
 
       /* Seção 01 Tablet (1 coluna centralizada com mockup e tipografia generosos) */
       #sec-01 {
-        padding-top: 48px;
+        padding-top: 56px;
         padding-bottom: 56px;
       }
 
       .hero-headline {
         font-size: 34px;
         line-height: 1.15;
-        margin-bottom: 18px;
+        margin-bottom: 22px;
       }
 
       #hero-mockup {
         max-height: 360px;
-        margin: 0 auto 22px auto;
+        margin: 0 auto 24px auto;
       }
 
       .hero-subheadline {
@@ -1911,8 +1883,8 @@
 
       /* Seção 01 Desktop (max-width: 1200px, 2 containers lado a lado) */
       #sec-01 {
-        padding-top: 80px;
-        padding-bottom: 80px;
+        padding-top: 72px;
+        padding-bottom: 72px;
       }
 
       #sec-01 > .hero-desktop-wrapper {
@@ -1928,11 +1900,6 @@
         flex: 1;
         margin-right: 0;
         text-align: left;
-      }
-
-      .hero-badges {
-        justify-content: flex-start;
-        margin-bottom: 18px;
       }
 
       .hero-img-col {
@@ -2179,11 +2146,6 @@
   </style>
 </head>
 <body>
-
-  <!-- Barra de Urgência no Topo -->
-  <div class="urgency-bar">
-    📋 Copie e cole uma oferta funcionando em <span class="js-current-month-year">Nov/26</span>
-  </div>
 
   <!-- =====================================================
        🔵 SEÇÃO 01 — VENDA IMEDIATA (Above the Fold)
