@@ -278,9 +278,11 @@
     }
 
     .sec-light-bg .bonus-badge {
-      background: rgba(0, 90, 227, 0.22);
-      border: 1px solid rgba(77, 163, 255, 0.38);
-      color: #7abaff;
+      background: linear-gradient(135deg, #0f7a3c 0%, #16a34a 100%);
+      border: 1px solid rgba(74, 222, 128, 0.72);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
+      letter-spacing: 0.04em;
     }
 
     .sec-light-bg .bonus-name {
@@ -1116,12 +1118,14 @@
 
     .bonus-badge {
       display: inline-block;
-      background: rgba(0, 90, 227, 0.22);
-      border: 1px solid rgba(77, 163, 255, 0.5);
-      color: var(--primary-light);
+      background: linear-gradient(135deg, #0f7a3c 0%, #16a34a 100%);
+      border: 1px solid rgba(74, 222, 128, 0.72);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
       font-weight: 800;
       font-size: 14px;
-      padding: 6px 14px;
+      letter-spacing: 0.04em;
+      padding: 6px 15px;
       border-radius: 999px;
       margin-bottom: 12px;
       text-transform: uppercase;
@@ -1246,12 +1250,18 @@
     }
 
     .author-bio {
-      color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff;
-      font-weight: 500;
+      color: #d6e2f5 !important;
+      -webkit-text-fill-color: #d6e2f5;
+      font-weight: 400;
       font-size: 17px;
-      line-height: 1.48;
+      line-height: 1.5;
       text-align: center;
+    }
+
+    .author-bio strong {
+      font-weight: 800;
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
     }
 
     .author-cta-wrap {
@@ -2622,7 +2632,7 @@
         <div class="author-name">Kaique Giongo</div>
         <div class="author-role">Low Ticket de Concursos</div>
         <p class="author-bio">
-          Aqui eu não falo de teoria. Rodo mais de 20 ofertas no nicho de concursos públicos e vou te entregar uma que está funcionando hoje (<span class="js-current-month-year">Nov/26</span>) para você ter resultados junto comigo.
+          Aqui eu <strong>não falo de teoria</strong>. Rodo <strong>mais de 20 ofertas no nicho de concursos públicos</strong> e vou te entregar uma que está <strong>funcionando hoje (<span class="js-current-month-year">Nov/26</span>)</strong> para você ter resultados junto comigo.
         </p>
       </div>
     </div>
@@ -2739,7 +2749,7 @@
             </li>
             <li>
               <div class="summary-item-name">🎙️ Calls Diárias de Segunda a Sexta</div>
-              <div class="summary-price-inc">Incluso</div>
+              <div class="summary-price-old">R$ 300</div>
             </li>
             <li>
               <div class="summary-item-name">✅ Acesso Vitalício e Imediato</div>
@@ -2754,7 +2764,7 @@
       </div>
 
       <div class="summary-bottom-row" id="checkout">
-        <p class="summary-anchor-line">De <span class="summary-old-strike">R$ 497,00</span> por apenas:</p>
+        <p class="summary-anchor-line">De <span class="summary-old-strike">R$ 797,00</span> por apenas:</p>
         <div class="summary-current-price"><span class="price-currency">R$</span>10,00</div>
 
         <a

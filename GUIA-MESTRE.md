@@ -139,7 +139,7 @@ A página é **Mobile-First** e foi testada em `360×640`, `390×844`, `768×102
    - Sempre use um player real (Wistia, Vimeo ou YouTube) — **nunca coloque botão Play falso que rola para o checkout**.
    - Se a headline terminar com dois pontos (`:`), inclua sempre o parágrafo curto `.demo-subcopy` fechando a ideia.
 6. **Seção 13 (Resumo da Oferta):**
-   - 5 itens principais com **preços individuais riscados** (`.summary-price-old`) cuja soma fecha exatamente o valor âncora (`De R$ 497,00 por apenas:`).
+   - 6 itens principais com **preços individuais riscados** (`.summary-price-old`) cuja soma fecha exatamente o valor âncora (`De R$ 797,00 por apenas:`).
    - Itens complementares com **`Incluso`** em verde (`.summary-price-inc`), como Acesso Vitalício e Imediato e Atualizações.
    - Abaixo do botão principal, exibir os **3 selos de confiança** (`.summary-trust-row`: Pix, Cartão, Compra Segura) e manter o aviso de garantia focado na Seção 12 dedicada (sem poluição redundante na oferta).
 7. **Compliance (Meta Ads & CDC):**
