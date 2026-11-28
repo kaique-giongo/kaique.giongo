@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-label="Etapa 02: Página no GitHub + Vercel e Trackeamento Utmify">
+  <defs>
+    <radialGradient id="p2Glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#00cfe8" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#005ae3" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070d24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p2Stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4da3ff"/>
+      <stop offset="100%" stop-color="#00cfe8"/>
+    </linearGradient>
+    <linearGradient id="p2Card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#162246"/>
+      <stop offset="100%" stop-color="#091026"/>
+    </linearGradient>
+    <filter id="p2Shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="520" height="520" fill="url(#p2Glow)"/>
+
+  <!-- Top Browser Card: GitHub + Vercel -->
+  <g transform="translate(56, 48)" filter="url(#p2Shadow)">
+    <rect x="0" y="0" width="408" height="204" rx="20" fill="url(#p2Card)" stroke="url(#p2Stroke)" stroke-width="2.4"/>
+    <!-- Browser bar -->
+    <rect x="0" y="0" width="408" height="36" rx="20" fill="#0d1633"/>
+    <circle cx="24" cy="18" r="5" fill="#4da3ff" fill-opacity="0.5"/>
+    <circle cx="42" cy="18" r="5" fill="#00cfe8" fill-opacity="0.5"/>
+    <circle cx="60" cy="18" r="5" fill="#28c76f" fill-opacity="0.65"/>
+    <rect x="92" y="9" width="224" height="18" rx="9" fill="#050917" stroke="#4da3ff" stroke-opacity="0.25"/>
+    <text x="204" y="21.5" text-anchor="middle" fill="#7abaff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.5" font-weight="600">sua-pagina.vercel.app</text>
+
+    <!-- Inside Browser -->
+    <rect x="24" y="54" width="164" height="14" rx="7" fill="#ffffff" fill-opacity="0.88"/>
+    <rect x="24" y="78" width="218" height="9" rx="4.5" fill="#d0d2d6" fill-opacity="0.4"/>
+    <rect x="24" y="96" width="186" height="9" rx="4.5" fill="#d0d2d6" fill-opacity="0.3"/>
+    <rect x="24" y="124" width="152" height="36" rx="10" fill="#005ae3"/>
+    <text x="100" y="146.5" text-anchor="middle" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="13" font-weight="800">PÁGINA NO AR</text>
+
+    <!-- Deploy Badges Right Side -->
+    <rect x="262" y="54" width="122" height="50" rx="12" fill="#070e24" stroke="#4da3ff" stroke-opacity="0.4"/>
+    <text x="323" y="76" text-anchor="middle" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="13" font-weight="800">GitHub</text>
+    <text x="323" y="93" text-anchor="middle" fill="#00cfe8" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="700">+ Vercel</text>
+
+    <rect x="262" y="114" width="122" height="46" rx="12" fill="#28c76f" fill-opacity="0.14" stroke="#28c76f" stroke-opacity="0.55"/>
+    <text x="323" y="135" text-anchor="middle" fill="#28c76f" font-family="'Space Grotesk', system-ui, sans-serif" font-size="14" font-weight="800">CUSTO R$ 0</text>
+    <text x="323" y="150" text-anchor="middle" fill="#d0d2d6" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10">em ferramentas</text>
+  </g>
+
+  <!-- Vertical Data Flow Beam -->
+  <line x1="260" y1="252" x2="260" y2="306" stroke="url(#p2Stroke)" stroke-width="4" stroke-dasharray="6 5"/>
+  <circle cx="260" cy="279" r="14" fill="#005ae3" stroke="#00cfe8" stroke-width="2.5"/>
+  <path d="M254 277 L260 284 L266 277" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bottom Card: Utmify + Pixel -->
+  <g transform="translate(76, 308)" filter="url(#p2Shadow)">
+    <rect x="0" y="0" width="368" height="164" rx="22" fill="url(#p2Card)" stroke="url(#p2Stroke)" stroke-width="2.5"/>
+    <!-- Tracking Radar Icon -->
+    <g transform="translate(64, 82)">
+      <circle r="34" fill="#005ae3" fill-opacity="0.22" stroke="#4da3ff" stroke-opacity="0.5" stroke-width="2"/>
+      <circle r="20" fill="none" stroke="#00cfe8" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle r="7" fill="#28c76f"/>
+    </g>
+    <text x="114" y="64" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="24" font-weight="800">Pixel + Utmify</text>
+    <text x="114" y="88" fill="#d0d2d6" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="500">Trackeamento preciso de vendas</text>
+    <rect x="114" y="106" width="166" height="30" rx="15" fill="#28c76f" fill-opacity="0.16" stroke="#28c76f" stroke-opacity="0.6"/>
+    <circle cx="132" cy="121" r="4.5" fill="#28c76f"/>
+    <text x="144" y="125.5" fill="#28c76f" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="800">PIXEL CONECTADO</text>
+  </g>
+</svg>
