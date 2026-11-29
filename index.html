@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Desafio Copia e Cola - Kaique Giongo</title>
-  <meta name="description" content="Se você sabe copiar e colar você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos campeões para você só copiar e colar por apenas R$ 10,00.">
+  <meta name="description" content="Se você sabe copiar e colar você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos para você só copiar e colar por apenas R$ 10,00.">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="Desafio Copia e Cola - Kaique Giongo">
-  <meta property="og:description" content="Se você sabe copiar e colar você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos campeões por apenas R$ 10,00.">
+  <meta property="og:description" content="Se você sabe copiar e colar você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos para você só copiar e colar por apenas R$ 10,00.">
   <meta property="og:image" content="./summary-mockup.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Desafio Copia e Cola - Kaique Giongo">
-  <meta name="twitter:description" content="Produto Campeão do Mês, páginas e criativos validados, 7 aulas práticas e calls diárias ao vivo para colocar sua operação de Low Ticket no ar por apenas R$ 10,00.">
+  <meta name="twitter:description" content="Produto Campeão do Mês, páginas e criativos validados, aulas práticas e calls diárias ao vivo para colocar sua operação de Low Ticket no ar por apenas R$ 10,00.">
   <meta name="twitter:image" content="./summary-mockup.webp">
 
   <!-- Favicon -->
@@ -610,7 +610,7 @@
     }
 
     #sec-01 {
-      padding-top: 44px;
+      padding-top: 30px;
       padding-bottom: 34px;
     }
 
@@ -632,7 +632,7 @@
       letter-spacing: -0.02em;
       word-spacing: normal;
       margin-top: 0;
-      margin-bottom: 16px;
+      margin-bottom: 0;
     }
 
     .hero-highlight-pill {
@@ -652,14 +652,16 @@
 
     #hero-mockup {
       order: 2;
-      width: auto;
-      max-width: 100%;
-      max-height: 204px;
+      width: calc(100% - 24px);
+      max-width: 440px;
       height: auto;
+      aspect-ratio: 960 / 448;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
       display: block;
-      margin: 0 auto 16px auto;
+      margin: 16px auto 16px auto;
     }
 
     .hero-subheadline {
@@ -1318,15 +1320,18 @@
       background: transparent;
       border: none;
       box-shadow: none;
+      margin: 0 10px;
     }
 
     #summary-mockup {
       width: 100%;
       max-width: 600px;
       height: auto;
+      aspect-ratio: 960 / 448;
+      object-fit: contain;
       display: block;
       margin: 0 auto;
-      border-radius: 12px;
+      border-radius: 0;
       background: transparent;
       border: none;
       box-shadow: none;
@@ -1747,7 +1752,9 @@
       }
 
       #hero-mockup {
-        max-height: 360px;
+        width: 100%;
+        max-width: 620px;
+        max-height: none;
         margin: 0 auto 24px auto;
       }
 
@@ -1877,6 +1884,10 @@
         background: var(--bg-brand-8);
         padding: 30px;
         border: 1px solid rgba(77, 163, 255, 0.3);
+      }
+
+      .summary-left-col {
+        margin: 0;
       }
 
       .summary-list li {
@@ -2182,7 +2193,7 @@
         </h1>
 
         <p class="hero-subheadline">
-          Acesse uma <span class="txt-highlight">oferta validada da minha operação de concursos</span> com página de vendas e criativos campeões para você só copiar e colar por <span class="txt-highlight">apenas R$ 10,00.</span>
+          Acesse uma <span class="txt-highlight">oferta validada da minha operação de concursos</span> com página de vendas e criativos para você só copiar e colar por <span class="txt-highlight">apenas R$ 10,00.</span>
         </p>
 
         <a
@@ -2208,11 +2219,11 @@
         <img
           src="./summary-mockup.webp"
           id="hero-mockup"
-          width="880"
-          height="636"
+          width="960"
+          height="448"
           loading="eager"
           fetchpriority="high"
-          alt="Mockup do Desafio Copia e Cola: Produto Campeão, Aulas Diretas e Calls Diárias de Segunda a Sexta para sua operação de Low Ticket em concursos"
+          alt="Mockup do Desafio Copia e Cola: Produto Campeão, Aulas Práticas, Calls Diárias de Segunda a Sexta e Acesso Vitalício para sua operação de Low Ticket em concursos"
         >
       </div>
     </div>
@@ -2717,11 +2728,11 @@
           <img
             src="./summary-mockup.webp"
             id="summary-mockup"
-            width="880"
-            height="636"
+            width="960"
+            height="448"
             loading="lazy"
             decoding="async"
-            alt="Mockup completo do Desafio Copia e Cola: Produto Campeão, 7 aulas diretas, Calls Diárias de Segunda a Sexta e trackeamento com Utmify"
+            alt="Mockup completo do Desafio Copia e Cola: Produto Campeão, Aulas Práticas, Calls Diárias de Segunda a Sexta, Acesso Vitalício e trackeamento com Utmify"
           >
         </div>
 
@@ -2732,7 +2743,7 @@
               <div class="summary-price-old">R$ 197</div>
             </li>
             <li>
-              <div class="summary-item-name">📦 Páginas de Vendas e Criativos Campeões</div>
+              <div class="summary-item-name">📦 Páginas de Vendas + Criativos</div>
               <div class="summary-price-old">R$ 97</div>
             </li>
             <li>
@@ -2756,7 +2767,7 @@
               <div class="summary-price-inc">Incluso</div>
             </li>
             <li>
-              <div class="summary-item-name">🔄 Nova Oferta Campeã Todo Mês</div>
+              <div class="summary-item-name">🔄 Atualizado Mensalmente</div>
               <div class="summary-price-inc">Incluso</div>
             </li>
           </ul>
@@ -2829,7 +2840,7 @@
           <div class="faq-arrow">▼</div>
         </button>
         <div class="faq-answer">
-          Eu organizei o conteúdo em 7 aulas curtas e objetivas para que você consiga montar sua estrutura e colocar a primeira campanha no ar em aproximadamente <strong>2 a 3 dias</strong>. Esse prazo é uma referência de implementação, e os <strong>R$ 50 por dia</strong> são uma meta de referência inicial — não há garantia de vendas, faturamento ou lucro, pois os resultados dependem da sua execução, verba de anúncios, público e mercado.
+          Eu organizei o conteúdo em aulas curtas e objetivas para que você consiga montar sua estrutura e colocar a primeira campanha no ar em aproximadamente <strong>2 a 3 dias</strong>. Esse prazo é uma referência de implementação, e os <strong>R$ 50 por dia</strong> são uma meta de referência inicial — não há garantia de vendas, faturamento ou lucro, pois os resultados dependem da sua execução, verba de anúncios, público e mercado.
         </div>
       </div>
 
@@ -2963,7 +2974,7 @@
         <button type="button" class="legal-modal-close" data-close-modal aria-label="Fechar Termos de Uso">✕</button>
       </div>
       <div class="legal-modal-body">
-        <p>Ao adquirir o <strong>Desafio Copia e Cola</strong>, o aluno recebe acesso vitalício à área de membros com 7 aulas gravadas, materiais de referência, acesso ao Produto Campeão do Mês e participação nas calls diárias em grupo de tira-dúvidas e otimizações (de segunda a sexta-feira, das 18h00 às 19h00 — sem mentoria ou atendimento individual).</p>
+        <p>Ao adquirir o <strong>Desafio Copia e Cola</strong>, o aluno recebe acesso vitalício à área de membros com aulas gravadas, materiais de referência, acesso ao Produto Campeão do Mês e participação nas calls diárias em grupo de tira-dúvidas e otimizações (de segunda a sexta-feira, das 18h00 às 19h00 — sem mentoria ou atendimento individual).</p>
         <p><strong>Atualização mensal:</strong> a oferta do Produto Campeão do Mês é atualizada periodicamente. Quando uma nova oferta é publicada, a oferta anterior é substituída e deixa de ficar disponível na área de membros.</p>
         <p><strong>Isenção de responsabilidade sobre resultados:</strong> quaisquer valores mencionados como referência (como R$ 50/dia) ou prazos estimados de implementação (2 a 3 dias) não constituem promessa ou garantia de vendas, faturamento ou lucro.</p>
         <p><strong>Garantia e reembolso:</strong> o comprador conta com garantia incondicional de 30 dias a partir da data da compra, podendo solicitar o reembolso integral dentro desse prazo diretamente pela plataforma de pagamento.</p>
