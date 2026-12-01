@@ -158,12 +158,12 @@
       background-clip: text;
     }
 
-    /* Destaque Orgânico (Circulado SVG refinado, usado estrategicamente em 3 headlines-chave) */
+    /* Destaque Orgânico (Elipse contínua uniforme, proporcional em em — sem corte nem espaço exagerado) */
     .circled-word {
       position: relative;
       display: inline-block;
-      padding: 4px 18px 5px;
-      margin: 0 2px;
+      padding: 0.02em 0.18em 0.04em;
+      margin: 0 0.03em;
       white-space: nowrap;
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
@@ -173,9 +173,11 @@
     .circled-word::after {
       content: "";
       position: absolute;
-      inset: -7px -4px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80' preserveAspectRatio='none'%3E%3Cpath d='M16 42 C8 14, 58 5, 120 5 C182 5, 232 16, 229 41 C226 65, 174 75, 118 74 C60 73, 7 63, 18 28' fill='none' stroke='%2300cfe8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
-      filter: drop-shadow(0 0 8px rgba(0, 207, 232, 0.45));
+      inset: -0.14em -0.2em -0.12em -0.2em;
+      border: 2.5px solid #00cfe8;
+      border-radius: 32% 36% 32% 36% / 50% 50% 50% 50%;
+      transform: rotate(-1deg);
+      box-shadow: 0 0 12px rgba(0, 207, 232, 0.35);
       pointer-events: none;
     }
 
@@ -308,8 +310,8 @@
     }
 
     .sec-light-bg .circled-word::after {
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80' preserveAspectRatio='none'%3E%3Cpath d='M16 42 C8 14, 58 5, 120 5 C182 5, 232 16, 229 41 C226 65, 174 75, 118 74 C60 73, 7 63, 18 28' fill='none' stroke='%23005ae3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
-      filter: none;
+      border-color: #005ae3;
+      box-shadow: none;
     }
 
     .sec-light-bg .headline-divider {
@@ -697,8 +699,8 @@
       background: linear-gradient(90deg, #4da3ff 0%, #00cfe8 100%);
       color: #040712;
       -webkit-text-fill-color: #040712;
-      padding: 2px 11px 4px;
-      margin-top: 4px;
+      padding: 0.06em 0.28em 0.1em;
+      margin-top: 0.08em;
       border-radius: 8px;
       border: 1.5px solid rgba(224, 247, 255, 0.64);
       box-shadow: 0 0 26px rgba(0, 207, 232, 0.44), 0 0 12px rgba(77, 163, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.56);
@@ -2279,8 +2281,8 @@
       }
 
       .hero-highlight-pill {
-        padding: 3px 14px 5px;
-        margin-top: 6px;
+        padding: 0.06em 0.28em 0.1em;
+        margin-top: 0.08em;
         border-radius: 10px;
       }
 
