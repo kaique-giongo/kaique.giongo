@@ -158,12 +158,12 @@
       background-clip: text;
     }
 
-    /* Destaque Orgânico (Elipse contínua uniforme, proporcional em em — sem corte nem espaço exagerado) */
+    /* Destaque Circulado (Contorno simétrico, reto e uniforme — proporcional em em) */
     .circled-word {
       position: relative;
       display: inline-block;
-      padding: 0.02em 0.18em 0.04em;
-      margin: 0 0.03em;
+      padding: 0.02em 0.2em 0.04em;
+      margin: 0 0.04em;
       white-space: nowrap;
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
@@ -173,10 +173,9 @@
     .circled-word::after {
       content: "";
       position: absolute;
-      inset: -0.14em -0.2em -0.12em -0.2em;
+      inset: -0.06em -0.16em -0.08em -0.16em;
       border: 2.5px solid #00cfe8;
-      border-radius: 32% 36% 32% 36% / 50% 50% 50% 50%;
-      transform: rotate(-1deg);
+      border-radius: 999px;
       box-shadow: 0 0 12px rgba(0, 207, 232, 0.35);
       pointer-events: none;
     }
