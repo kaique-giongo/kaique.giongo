@@ -2457,28 +2457,79 @@
 
       .summary-card {
         padding: 36px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+          "mockup list"
+          "price  list"
+          "cta    cta";
+        column-gap: 40px;
+        align-items: center;
       }
 
-      .summary-top-row {
-        display: flex;
-        flex-direction: row;
-        gap: 38px;
-        align-items: center;
+      .summary-top-row,
+      .summary-bottom-row {
+        display: contents;
       }
 
       .summary-left-col {
-        flex: 1;
+        grid-area: mockup;
+        position: relative;
+        z-index: 2;
+        align-self: end;
         display: flex;
         align-items: center;
         justify-content: center;
+        margin: 0;
+        padding-bottom: 18px;
+      }
+
+      .summary-left-col #summary-mockup {
+        margin: 0 auto;
       }
 
       .summary-right-col {
-        flex: 1.05;
+        grid-area: list;
+        position: relative;
+        z-index: 2;
         display: flex;
         flex-direction: column;
         justify-content: center;
         text-align: left;
+      }
+
+      .summary-price-box {
+        grid-area: price;
+        position: relative;
+        z-index: 2;
+        align-self: start;
+        text-align: center;
+      }
+
+      .summary-price-box::before {
+        content: "";
+        display: block;
+        width: 78%;
+        height: 1px;
+        margin: 0 auto 20px;
+        background: linear-gradient(90deg, transparent 0%, rgba(122, 186, 255, 0.28) 50%, transparent 100%);
+      }
+
+      .summary-price-box .summary-anchor-line {
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+
+      .summary-price-box .summary-price-stage {
+        margin: 4px auto 0;
+      }
+
+      .summary-cta-box {
+        grid-area: cta;
+        position: relative;
+        z-index: 2;
+        margin-top: 30px;
       }
 
       .summary-list li {
@@ -2486,17 +2537,17 @@
       }
 
       .price-currency {
-        font-size: 34px;
-        margin-top: 14px;
+        font-size: 32px;
+        margin-top: 13px;
       }
 
       .price-int {
-        font-size: 100px;
+        font-size: 96px;
       }
 
       .price-cents {
-        font-size: 38px;
-        margin-top: 14px;
+        font-size: 36px;
+        margin-top: 13px;
       }
 
       /* Seção 14 Desktop */
@@ -3186,7 +3237,7 @@
     </h2>
     <div class="headline-divider reveal"></div>
 
-    <div class="summary-card-shell reveal">
+    <div class="summary-card-shell reveal" id="checkout">
       <div class="summary-card spotlight-card">
         <div class="summary-top-row">
           <div class="summary-left-col">
@@ -3263,25 +3314,29 @@
           </div>
         </div>
 
-        <div class="summary-bottom-row" id="checkout">
-          <p class="summary-anchor-line">De <span class="summary-old-strike">R$ 797,00</span> por apenas:</p>
-          <div class="summary-price-stage">
-            <div class="summary-current-price" aria-label="10 reais">
-              <span class="price-currency">R$</span><span class="price-int">10</span><span class="price-cents">,00</span>
+        <div class="summary-bottom-row">
+          <div class="summary-price-box">
+            <p class="summary-anchor-line">De <span class="summary-old-strike">R$ 797,00</span> por apenas:</p>
+            <div class="summary-price-stage">
+              <div class="summary-current-price" aria-label="10 reais">
+                <span class="price-currency">R$</span><span class="price-int">10</span><span class="price-cents">,00</span>
+              </div>
             </div>
           </div>
 
-          <a
-            href="https://dardanelos.mycartpanda.com/checkout/214706573:1"
-            target="_blank"
-            rel="noopener noreferrer"
-            id="main-checkout-cta"
-            class="cta-btn cta-electric js-checkout-link"
-            aria-label="Garantir acesso completo ao Desafio Copia e Cola por R$ 10,00"
-          >
-            <div class="cta-main-text">GARANTIR ACESSO POR R$ 10 <span class="cta-arrow" aria-hidden="true">→</span></div>
-            <div class="cta-sub-text">Pagamento Único · Acesso Vitalício</div>
-          </a>
+          <div class="summary-cta-box">
+            <a
+              href="https://dardanelos.mycartpanda.com/checkout/214706573:1"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="main-checkout-cta"
+              class="cta-btn cta-electric js-checkout-link"
+              aria-label="Garantir acesso completo ao Desafio Copia e Cola por R$ 10,00"
+            >
+              <div class="cta-main-text">GARANTIR ACESSO POR R$ 10 <span class="cta-arrow" aria-hidden="true">→</span></div>
+              <div class="cta-sub-text">Pagamento Único · Acesso Vitalício</div>
+            </a>
+          </div>
         </div>
       </div>
     </div>
