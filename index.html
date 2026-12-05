@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#040712">
   <title>Desafio Copia e Cola - Kaique Giongo</title>
-  <meta name="description" content="Se você sabe copiar e colar você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos para você só copiar e colar por apenas R$ 10,00.">
+  <meta name="description" content="Se você sabe copiar e colar, você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos para você só copiar e colar por apenas R$ 10,00.">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="Desafio Copia e Cola - Kaique Giongo">
-  <meta property="og:description" content="Se você sabe copiar e colar você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos para você só copiar e colar por apenas R$ 10,00.">
+  <meta property="og:description" content="Se você sabe copiar e colar, você consegue ter resultado com low ticket de concursos. Acesse uma oferta validada da minha operação de concursos com página de vendas e criativos para você só copiar e colar por apenas R$ 10,00.">
   <meta property="og:image" content="./summary-mockup.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:type" content="website">
@@ -21,6 +22,9 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23005ae3'/><path d='M32 34h26v26H32z' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linejoin='round'/><path d='M44 46h26v26H44z' fill='%23005ae3' stroke='%2300cfe8' stroke-width='7' stroke-linejoin='round'/></svg>">
 
   <!-- Scripts de Trackeamento (Utmify / Meta Pixel): insira seus scripts aqui -->
+
+  <!-- Preload LCP Hero Mockup -->
+  <link rel="preload" as="image" href="./summary-mockup.webp" fetchpriority="high">
 
   <!-- Google Fonts & Wistia Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,6 +162,30 @@
       }
     }
 
+    /* Anel de foco acessível apenas na navegação por teclado */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2.5px solid #00cfe8;
+      outline-offset: 3px;
+    }
+
+    .sec-light-bg a:focus-visible,
+    .sec-light-bg button:focus-visible {
+      outline-color: #005ae3;
+    }
+
+    /* Pausa animações contínuas fora da viewport para fluidez no mobile */
+    .anim-paused,
+    .anim-paused::before,
+    .anim-paused::after,
+    .anim-paused .ticker-track,
+    .anim-paused #hero-mockup,
+    .anim-paused .guarantee-seal-ring,
+    .anim-paused .pilar-live-dot,
+    .anim-paused .pilar-radar-ring {
+      animation-play-state: paused !important;
+    }
+
     /* =====================================================
        BARRA FIXA DE PROGRESSO DE LEITURA
        ===================================================== */
@@ -166,7 +194,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 6px;
+      height: 4px;
       background: rgba(4, 7, 18, 0.45);
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -239,6 +267,10 @@
       border-radius: 999px;
       box-shadow: 0 0 12px rgba(0, 207, 232, 0.35);
       pointer-events: none;
+    }
+
+    .circled-word.circled-has-comma {
+      margin-right: 0.16em;
     }
 
     /* Sublinhado orgânico luminoso para alternar ritmo tipográfico */
@@ -379,17 +411,6 @@
       box-shadow: 0 2px 12px rgba(0, 90, 227, 0.28);
     }
 
-    .sec-light-bg .platform-pill {
-      background: rgba(0, 90, 227, 0.07);
-      border: 1px solid rgba(0, 90, 227, 0.24);
-      color: #0041ad;
-      box-shadow: 0 2px 10px rgba(0, 90, 227, 0.06);
-    }
-
-    .sec-light-bg .platform-plus {
-      color: #005ae3;
-    }
-
     .sec-light-bg .guarantee-note {
       color: #475569;
     }
@@ -473,45 +494,6 @@
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    /* =====================================================
-       BADGES DE PLATAFORMA
-       ===================================================== */
-    .platform-badges {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-      margin-bottom: 18px;
-    }
-
-    .platform-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(0, 90, 227, 0.14);
-      border: 1px solid rgba(77, 163, 255, 0.42);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: clamp(9.5px, 2.7vw, 11.5px);
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      backdrop-filter: blur(8px);
-    }
-
-    .platform-pill svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    .platform-plus {
-      color: var(--accent-cyan);
-      font-weight: 800;
-      font-size: 14px;
     }
 
     /* =====================================================
@@ -727,9 +709,9 @@
       position: relative;
       z-index: 5;
       width: 100%;
-      height: 6px;
+      height: 4px;
       background: linear-gradient(90deg, #003ea8 0%, #005ae3 32%, #00cfe8 70%, #28c76f 100%);
-      box-shadow: 0 2px 14px rgba(0, 207, 232, 0.42), 0 1px 6px rgba(0, 90, 227, 0.35);
+      box-shadow: 0 2px 12px rgba(0, 207, 232, 0.42), 0 1px 6px rgba(0, 90, 227, 0.35);
     }
 
     #sec-01 {
@@ -932,6 +914,36 @@
     .video-frame-dots span:nth-child(1) { background: #ff5f56; border: 1px solid rgba(224, 68, 62, 0.85); }
     .video-frame-dots span:nth-child(2) { background: #ffbd2e; border: 1px solid rgba(222, 161, 35, 0.85); }
     .video-frame-dots span:nth-child(3) { background: #27c93f; border: 1px solid rgba(26, 171, 41, 0.85); }
+
+    .video-frame-pill {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(4, 7, 18, 0.58);
+      border: 1px solid rgba(122, 186, 255, 0.16);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #a9bde0;
+      white-space: nowrap;
+      max-width: calc(100% - 120px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .video-frame-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+      flex-shrink: 0;
+    }
 
     #demo-print {
       position: relative;
@@ -1307,10 +1319,46 @@
       height: auto;
       display: block;
       margin-bottom: 20px;
-      object-fit: cover;
       border-radius: 12px;
       background: transparent;
+      overflow: hidden;
+      pointer-events: none;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pilarDotPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.42;
+        transform: scale(0.84);
+      }
+    }
+
+    .pilar-bar {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transform: scaleY(0.18);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--reveal-delay, 0ms) + var(--bar-delay, 120ms));
+    }
+
+    .bonus-card.is-visible .pilar-bar {
+      transform: scaleY(1);
+    }
+
+    .pilar-live-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pilarDotPulse 2.4s ease-in-out infinite;
+    }
+
+    .pilar-radar-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 16s linear infinite;
     }
 
     .bonus-card:hover .bonus-mockup {
@@ -1393,6 +1441,14 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #005ae3 0%, #00cfe8 65%, #4ade80 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--reveal-delay, 0ms) + 220ms);
+    }
+
+    .bonus-card.is-visible .bonus-progress-fill {
+      transform: scaleX(1);
     }
 
     /* =====================================================
@@ -1829,6 +1885,7 @@
       gap: 14px;
       cursor: pointer;
       padding: 0;
+      border-radius: 8px;
     }
 
     .faq-q-text {
@@ -1866,9 +1923,9 @@
     }
 
     .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, margin-top 0.35s ease, opacity 0.3s ease;
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
       opacity: 0;
       font-size: 16.5px;
       line-height: 1.5;
@@ -1876,8 +1933,12 @@
       text-align: left;
     }
 
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
     .faq-item.open .faq-answer {
-      max-height: 460px;
+      grid-template-rows: 1fr;
       margin-top: 14px;
       opacity: 1;
     }
@@ -1974,15 +2035,21 @@
       background: rgba(4, 7, 18, 0.84);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
     }
 
     .legal-modal-backdrop.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .legal-modal {
@@ -1997,6 +2064,12 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       text-align: left;
       position: relative;
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .legal-modal-backdrop.open .legal-modal {
+      transform: translateY(0) scale(1);
     }
 
     .legal-modal-header {
@@ -2083,31 +2156,6 @@
 
       .ticker-block {
         font-size: 15.5px;
-      }
-
-      .platform-badges {
-        gap: 10px;
-        margin-bottom: 24px;
-      }
-
-      .platform-pill {
-        gap: 8px;
-        padding: 7px 14px;
-        font-size: 14px;
-      }
-
-      .platform-pill svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .platform-plus {
-        font-size: 18px;
-      }
-
-      .demo-badges,
-      .summary-badges {
-        margin-bottom: 24px;
       }
 
       /* Seção 01 Tablet */
@@ -2294,11 +2342,6 @@
 
       section {
         padding: 72px 15px;
-      }
-
-      .demo-badges,
-      .summary-badges {
-        margin-bottom: 28px;
       }
 
       /* Seção 01 Desktop */
@@ -2506,8 +2549,8 @@
         pointer-events: none;
       }
 
-      .bonus-step-arrow.arrow-1 { left: 33.333%; }
-      .bonus-step-arrow.arrow-2 { left: 66.666%; }
+      .bonus-step-arrow.arrow-1 { left: calc((100% - 64px) / 3 + 16px); }
+      .bonus-step-arrow.arrow-2 { left: calc(100% - (100% - 64px) / 3 - 16px); }
 
       /* Seção 11 Desktop */
       #sec-11 > * {
@@ -2637,6 +2680,10 @@
         opacity: 1 !important;
         transform: none !important;
       }
+      .bonus-progress-fill,
+      .pilar-bar {
+        transform: none !important;
+      }
     }
   </style>
 </head>
@@ -2650,6 +2697,7 @@
   <!-- Linha Luminosa no Topo -->
   <div class="hero-top-accent" aria-hidden="true"></div>
 
+  <main>
   <!-- =====================================================
        🔵 SEÇÃO 01 — VENDA IMEDIATA (Above the Fold)
        ===================================================== -->
@@ -2658,7 +2706,7 @@
       <!-- Container 1 — Textos -->
       <div class="hero-text-col">
         <h1 class="hero-headline">
-          Se você sabe <span class="circled-word">copiar e colar</span> você consegue ter resultado com <span class="hero-highlight-pill">low ticket de concursos.</span>
+          Se você sabe <span class="circled-word circled-has-comma">copiar e colar</span>, você consegue ter resultado com <span class="hero-highlight-pill">low ticket de concursos.</span>
         </h1>
 
         <p class="hero-subheadline">
@@ -2724,6 +2772,10 @@
           <div class="video-frame-bar" aria-hidden="true">
             <div class="video-frame-dots">
               <span></span><span></span><span></span>
+            </div>
+            <div class="video-frame-pill">
+              <span class="video-frame-pill-dot"></span>
+              <span>Bastidores · Demonstração</span>
             </div>
           </div>
           <div id="demo-print">
@@ -3068,16 +3120,102 @@
 
       <!-- Etapa 1 -->
       <div class="bonus-card spotlight-card reveal" style="--reveal-delay: 0ms;">
-        <img
-          src="./pilar1.svg"
+        <svg
           id="bonus1"
-          class="bonus-mockup"
+          class="bonus-mockup pilar-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 560 350"
           width="560"
           height="350"
-          loading="lazy"
-          draggable="false"
-          alt="Ilustração da Etapa 01: Produto Campeão do Mês e Materiais de Divulgação Copia e Cola"
+          role="img"
+          aria-label="Ilustração da Etapa 01: Produto Campeão do Mês e Materiais de Divulgação Copia e Cola"
         >
+          <defs>
+            <linearGradient id="p1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#060c1f"/>
+              <stop offset="100%" stop-color="#0c1838"/>
+            </linearGradient>
+            <radialGradient id="p1Glow" cx="25%" cy="30%" r="55%">
+              <stop offset="0%" stop-color="#005ae3" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#005ae3" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="p1Bar" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#005ae3"/>
+              <stop offset="100%" stop-color="#00cfe8"/>
+            </linearGradient>
+            <linearGradient id="p1TopLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#005ae3" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#00cfe8" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#005ae3" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="556" height="346" rx="20" fill="url(#p1Bg)" stroke="#4da3ff" stroke-opacity="0.28" stroke-width="2"/>
+          <rect x="2" y="2" width="556" height="346" rx="20" fill="url(#p1Glow)"/>
+          <line x1="80" y1="3" x2="480" y2="3" stroke="url(#p1TopLine)" stroke-width="2"/>
+          <rect x="2" y="2" width="556" height="44" rx="20" fill="#0d1838"/>
+          <rect x="2" y="24" width="556" height="22" fill="#0d1838"/>
+          <line x1="2" y1="46" x2="558" y2="46" stroke="#4da3ff" stroke-opacity="0.18"/>
+          <circle cx="26" cy="24" r="5.5" fill="#4da3ff" fill-opacity="0.65"/>
+          <circle cx="45" cy="24" r="5.5" fill="#00cfe8" fill-opacity="0.65"/>
+          <circle cx="64" cy="24" r="5.5" fill="#28c76f" fill-opacity="0.8"/>
+          <text x="534" y="29" text-anchor="end" fill="#8cc4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2">KIT COPIA E COLA</text>
+          <g transform="translate(20, 62)">
+            <rect x="0" y="0" width="256" height="266" rx="16" fill="#0a1430" stroke="#4da3ff" stroke-opacity="0.32" stroke-width="1.5"/>
+            <rect x="16" y="16" width="166" height="28" rx="14" fill="#005ae3" fill-opacity="0.28" stroke="#4da3ff" stroke-opacity="0.5"/>
+            <text x="99" y="34.5" text-anchor="middle" fill="#9bcaff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="0.8">OFERTA VALIDADA</text>
+            <g transform="translate(38, 84)">
+              <circle r="22" fill="#005ae3" fill-opacity="0.26" stroke="#00cfe8" stroke-width="2"/>
+              <path d="M0-11 L3.2-3.8 L11-2.9 L5 2.1 L6.7 9.8 L0 5.6 L-6.7 9.8 L-5 2.1 L-11-2.9 L-3.2-3.8 Z" fill="#00cfe8"/>
+            </g>
+            <text x="72" y="79" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="21" font-weight="800">PRODUTO</text>
+            <text x="72" y="103" fill="#00cfe8" font-family="'Space Grotesk', system-ui, sans-serif" font-size="21" font-weight="800">CAMPEÃO</text>
+            <g transform="translate(18, 128)">
+              <rect class="pilar-bar" style="--bar-delay: 120ms;" x="0" y="42" width="22" height="32" rx="5" fill="#172d63"/>
+              <rect class="pilar-bar" style="--bar-delay: 185ms;" x="30" y="30" width="22" height="44" rx="5" fill="#005ae3"/>
+              <rect class="pilar-bar" style="--bar-delay: 250ms;" x="60" y="18" width="22" height="56" rx="5" fill="#2580ff"/>
+              <rect class="pilar-bar" style="--bar-delay: 315ms;" x="90" y="8" width="22" height="66" rx="5" fill="url(#p1Bar)"/>
+              <rect class="pilar-bar" style="--bar-delay: 380ms;" x="120" y="0" width="22" height="74" rx="5" fill="#28c76f"/>
+              <rect x="154" y="10" width="66" height="64" rx="12" fill="#28c76f" fill-opacity="0.16" stroke="#28c76f" stroke-opacity="0.55" stroke-width="1.5"/>
+              <text x="187" y="40" text-anchor="middle" fill="#4ade80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="18" font-weight="800">+2,0x</text>
+              <text x="187" y="60" text-anchor="middle" fill="#c7ead5" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="800">ROAS</text>
+            </g>
+            <rect x="16" y="218" width="224" height="32" rx="10" fill="#060c1f" stroke="#28c76f" stroke-opacity="0.4"/>
+            <circle class="pilar-live-dot" cx="34" cy="234" r="5" fill="#28c76f"/>
+            <text x="48" y="239" fill="#eef4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" font-weight="700">Operação Real · Concursos</text>
+          </g>
+          <g transform="translate(292, 62)">
+            <g transform="translate(0, 0)">
+              <rect x="0" y="0" width="248" height="80" rx="14" fill="#0a1430" stroke="#4da3ff" stroke-opacity="0.28" stroke-width="1.5"/>
+              <rect x="12" y="17" width="44" height="46" rx="11" fill="#005ae3" fill-opacity="0.24" stroke="#4da3ff" stroke-opacity="0.48"/>
+              <rect x="22" y="29" width="24" height="22" rx="4" fill="none" stroke="#4da3ff" stroke-width="2"/>
+              <line x1="22" y1="36" x2="46" y2="36" stroke="#00cfe8" stroke-width="2"/>
+              <text x="66" y="36" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="800">Página Pronta</text>
+              <text x="66" y="56" fill="#a8bedd" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600">Só copiar e colar</text>
+              <circle cx="226" cy="40" r="10.5" fill="#28c76f"/>
+              <path d="M221 40 L224.5 43.5 L231 36.5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(0, 93)">
+              <rect x="0" y="0" width="248" height="80" rx="14" fill="#0a1430" stroke="#00cfe8" stroke-opacity="0.38" stroke-width="1.5"/>
+              <rect x="12" y="17" width="44" height="46" rx="11" fill="#00cfe8" fill-opacity="0.18" stroke="#00cfe8" stroke-opacity="0.5"/>
+              <polygon points="30,31 43,40 30,49" fill="#00cfe8"/>
+              <text x="66" y="36" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="800">Criativos Ativos</text>
+              <text x="66" y="56" fill="#a8bedd" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600">Anúncios validados</text>
+              <circle cx="226" cy="40" r="10.5" fill="#28c76f"/>
+              <path d="M221 40 L224.5 43.5 L231 36.5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(0, 186)">
+              <rect x="0" y="0" width="248" height="80" rx="14" fill="#0a1430" stroke="#4da3ff" stroke-opacity="0.28" stroke-width="1.5"/>
+              <rect x="12" y="17" width="44" height="46" rx="11" fill="#005ae3" fill-opacity="0.24" stroke="#4da3ff" stroke-opacity="0.48"/>
+              <rect x="22" y="31" width="24" height="3.8" rx="1.9" fill="#ffffff" fill-opacity="0.9"/>
+              <rect x="22" y="38.5" width="18" height="3.8" rx="1.9" fill="#00cfe8"/>
+              <rect x="22" y="46" width="21" height="3.8" rx="1.9" fill="#7abaff"/>
+              <text x="66" y="36" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="800">Copies &amp; Oferta</text>
+              <text x="66" y="56" fill="#a8bedd" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600">Estrutura validada</text>
+              <circle cx="226" cy="40" r="10.5" fill="#28c76f"/>
+              <path d="M221 40 L224.5 43.5 L231 36.5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
         <div class="bonus-badge">ETAPA 01</div>
         <div class="bonus-name">Oferta + Materiais</div>
         <p class="bonus-desc">
@@ -3094,16 +3232,90 @@
 
       <!-- Etapa 2 -->
       <div class="bonus-card spotlight-card reveal" style="--reveal-delay: 90ms;">
-        <img
-          src="./pilar2.svg"
+        <svg
           id="bonus2"
-          class="bonus-mockup"
+          class="bonus-mockup pilar-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 560 350"
           width="560"
           height="350"
-          loading="lazy"
-          draggable="false"
-          alt="Ilustração da Etapa 02: Criação de página com GitHub e Vercel e trackeamento com Pixel e Utmify"
+          role="img"
+          aria-label="Ilustração da Etapa 02: Criação de página com GitHub e Vercel e trackeamento com Pixel e Utmify"
         >
+          <defs>
+            <linearGradient id="p2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#060c1f"/>
+              <stop offset="100%" stop-color="#0c1838"/>
+            </linearGradient>
+            <radialGradient id="p2Glow" cx="72%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="#00cfe8" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#00cfe8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="p2Beam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#005ae3"/>
+              <stop offset="100%" stop-color="#00cfe8"/>
+            </linearGradient>
+            <linearGradient id="p2TopLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#005ae3" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#00cfe8" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#005ae3" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="556" height="346" rx="20" fill="url(#p2Bg)" stroke="#4da3ff" stroke-opacity="0.28" stroke-width="2"/>
+          <rect x="2" y="2" width="556" height="346" rx="20" fill="url(#p2Glow)"/>
+          <line x1="80" y1="3" x2="480" y2="3" stroke="url(#p2TopLine)" stroke-width="2"/>
+          <rect x="2" y="2" width="556" height="44" rx="20" fill="#0d1838"/>
+          <rect x="2" y="24" width="556" height="22" fill="#0d1838"/>
+          <line x1="2" y1="46" x2="558" y2="46" stroke="#4da3ff" stroke-opacity="0.18"/>
+          <circle cx="26" cy="24" r="5.5" fill="#4da3ff" fill-opacity="0.65"/>
+          <circle cx="45" cy="24" r="5.5" fill="#00cfe8" fill-opacity="0.65"/>
+          <circle cx="64" cy="24" r="5.5" fill="#28c76f" fill-opacity="0.8"/>
+          <text x="534" y="29" text-anchor="end" fill="#8cc4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2">DEPLOY + TRACKEAMENTO</text>
+          <g transform="translate(20, 64)">
+            <rect x="0" y="0" width="248" height="262" rx="16" fill="#0a1430" stroke="#4da3ff" stroke-opacity="0.32" stroke-width="1.5"/>
+            <rect x="0" y="0" width="248" height="38" rx="16" fill="#101f46"/>
+            <rect x="0" y="20" width="248" height="18" fill="#101f46"/>
+            <rect x="14" y="8" width="220" height="22" rx="11" fill="#060c1f" stroke="#4da3ff" stroke-opacity="0.28"/>
+            <text x="124" y="23" text-anchor="middle" fill="#8cc4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="700">sua-pagina.vercel.app</text>
+            <rect x="16" y="54" width="150" height="12" rx="6" fill="#ffffff" fill-opacity="0.9"/>
+            <rect x="16" y="74" width="204" height="8" rx="4" fill="#9eb4d6" fill-opacity="0.42"/>
+            <rect x="16" y="89" width="174" height="8" rx="4" fill="#9eb4d6" fill-opacity="0.32"/>
+            <rect x="16" y="110" width="144" height="34" rx="10" fill="url(#p2Beam)"/>
+            <text x="88" y="132" text-anchor="middle" fill="#040712" font-family="'Space Grotesk', system-ui, sans-serif" font-size="13.5" font-weight="800">PÁGINA NO AR</text>
+            <rect x="16" y="158" width="216" height="40" rx="11" fill="#060c1f" stroke="#4da3ff" stroke-opacity="0.35"/>
+            <text x="30" y="183" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="15" font-weight="800">GitHub + Vercel</text>
+            <text x="218" y="183" text-anchor="end" fill="#00cfe8" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="800">Online</text>
+            <rect x="16" y="208" width="216" height="38" rx="11" fill="#28c76f" fill-opacity="0.16" stroke="#28c76f" stroke-opacity="0.55" stroke-width="1.5"/>
+            <text x="124" y="232" text-anchor="middle" fill="#4ade80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="13.5" font-weight="800">ESTRUTURA 100% GRÁTIS</text>
+          </g>
+          <line x1="268" y1="195" x2="298" y2="195" stroke="url(#p2Beam)" stroke-width="3" stroke-dasharray="5 4"/>
+          <circle cx="283" cy="195" r="14" fill="#005ae3" stroke="#00cfe8" stroke-width="2.2"/>
+          <path d="M279.5 189.5 L286.5 195 L279.5 200.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(298, 64)">
+            <rect x="0" y="0" width="242" height="262" rx="16" fill="#0a1430" stroke="#00cfe8" stroke-opacity="0.38" stroke-width="1.5"/>
+            <g transform="translate(42, 46)">
+              <circle r="22" fill="#005ae3" fill-opacity="0.24" stroke="#4da3ff" stroke-opacity="0.5" stroke-width="2"/>
+              <circle class="pilar-radar-ring" r="13" fill="none" stroke="#00cfe8" stroke-opacity="0.8" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle class="pilar-live-dot" r="5.5" fill="#4ade80"/>
+            </g>
+            <text x="76" y="42" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="20" font-weight="800">Pixel + Utmify</text>
+            <text x="76" y="62" fill="#a8bedd" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="600">Dados em tempo real</text>
+            <rect x="16" y="86" width="210" height="32" rx="16" fill="#28c76f" fill-opacity="0.16" stroke="#28c76f" stroke-opacity="0.55"/>
+            <circle class="pilar-live-dot" cx="38" cy="102" r="5" fill="#4ade80"/>
+            <text x="54" y="107" fill="#4ade80" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="0.4">PIXEL CONECTADO</text>
+            <g transform="translate(16, 132)">
+              <rect x="0" y="0" width="210" height="34" rx="9" fill="#060c1f" stroke="#4da3ff" stroke-opacity="0.24"/>
+              <text x="12" y="22" fill="#eef4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" font-weight="700">PageView</text>
+              <text x="198" y="22" text-anchor="end" fill="#4ade80" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="800">ATIVO ✓</text>
+              <rect x="0" y="42" width="210" height="34" rx="9" fill="#060c1f" stroke="#4da3ff" stroke-opacity="0.24"/>
+              <text x="12" y="64" fill="#eef4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" font-weight="700">Checkout</text>
+              <text x="198" y="64" text-anchor="end" fill="#4ade80" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="800">ATIVO ✓</text>
+              <rect x="0" y="84" width="210" height="34" rx="9" fill="#060c1f" stroke="#00cfe8" stroke-opacity="0.42"/>
+              <text x="12" y="106" fill="#ffffff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13.5" font-weight="800">Purchase + UTMs</text>
+              <text x="198" y="106" text-anchor="end" fill="#00cfe8" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="800">100% ✓</text>
+            </g>
+          </g>
+        </svg>
         <div class="bonus-badge">ETAPA 02</div>
         <div class="bonus-name">Página + Utmify</div>
         <p class="bonus-desc">
@@ -3120,16 +3332,85 @@
 
       <!-- Etapa 3 -->
       <div class="bonus-card spotlight-card reveal" style="--reveal-delay: 180ms;">
-        <img
-          src="./pilar3.svg"
+        <svg
           id="bonus3"
-          class="bonus-mockup"
+          class="bonus-mockup pilar-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 560 350"
           width="560"
           height="350"
-          loading="lazy"
-          draggable="false"
-          alt="Ilustração da Etapa 03: Subir campanhas no Meta Ads, analisar indicadores na Utmify e acessar o Grupo VIP no WhatsApp"
+          role="img"
+          aria-label="Ilustração da Etapa 03: Subir campanhas no Meta Ads, analisar indicadores na Utmify e acessar o Grupo VIP no WhatsApp"
         >
+          <defs>
+            <linearGradient id="p3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#060c1f"/>
+              <stop offset="100%" stop-color="#0c1838"/>
+            </linearGradient>
+            <radialGradient id="p3Glow" cx="35%" cy="65%" r="55%">
+              <stop offset="0%" stop-color="#28c76f" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#28c76f" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="p3Line" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#005ae3"/>
+              <stop offset="52%" stop-color="#00cfe8"/>
+              <stop offset="100%" stop-color="#4ade80"/>
+            </linearGradient>
+            <linearGradient id="p3Area" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#00cfe8" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#00cfe8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="p3TopLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#005ae3" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#4ade80" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#005ae3" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="556" height="346" rx="20" fill="url(#p3Bg)" stroke="#4da3ff" stroke-opacity="0.28" stroke-width="2"/>
+          <rect x="2" y="2" width="556" height="346" rx="20" fill="url(#p3Glow)"/>
+          <line x1="80" y1="3" x2="480" y2="3" stroke="url(#p3TopLine)" stroke-width="2"/>
+          <rect x="2" y="2" width="556" height="44" rx="20" fill="#0d1838"/>
+          <rect x="2" y="24" width="556" height="22" fill="#0d1838"/>
+          <line x1="2" y1="46" x2="558" y2="46" stroke="#4da3ff" stroke-opacity="0.18"/>
+          <circle cx="26" cy="24" r="5.5" fill="#4da3ff" fill-opacity="0.65"/>
+          <circle cx="45" cy="24" r="5.5" fill="#00cfe8" fill-opacity="0.65"/>
+          <circle cx="64" cy="24" r="5.5" fill="#28c76f" fill-opacity="0.8"/>
+          <text x="534" y="29" text-anchor="end" fill="#8cc4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2">META ADS + UTMIFY</text>
+          <g transform="translate(20, 62)">
+            <rect x="0" y="0" width="318" height="266" rx="16" fill="#0a1430" stroke="#4da3ff" stroke-opacity="0.3" stroke-width="1.5"/>
+            <text x="20" y="30" fill="#8cc4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1">OPERAÇÃO ATIVA</text>
+            <text x="20" y="54" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="21" font-weight="800">Métricas &amp; Otimização</text>
+            <line x1="20" y1="92" x2="298" y2="92" stroke="#4da3ff" stroke-opacity="0.14"/>
+            <line x1="20" y1="132" x2="298" y2="132" stroke="#4da3ff" stroke-opacity="0.14"/>
+            <line x1="20" y1="172" x2="298" y2="172" stroke="#4da3ff" stroke-opacity="0.14"/>
+            <line x1="20" y1="212" x2="298" y2="212" stroke="#4da3ff" stroke-opacity="0.22"/>
+            <path d="M36 154 Q 145 128 278 72 L 278 212 L 36 212 Z" fill="url(#p3Area)"/>
+            <rect class="pilar-bar" style="--bar-delay: 120ms;" x="28" y="164" width="34" height="48" rx="7" fill="#172d63"/>
+            <rect class="pilar-bar" style="--bar-delay: 185ms;" x="78" y="144" width="34" height="68" rx="7" fill="#005ae3"/>
+            <rect class="pilar-bar" style="--bar-delay: 250ms;" x="128" y="122" width="34" height="90" rx="7" fill="#2580ff"/>
+            <rect class="pilar-bar" style="--bar-delay: 315ms;" x="178" y="102" width="34" height="110" rx="7" fill="#00cfe8"/>
+            <rect class="pilar-bar" style="--bar-delay: 380ms;" x="228" y="80" width="34" height="132" rx="7" fill="#28c76f"/>
+            <path d="M38 154 Q 145 128 278 72" fill="none" stroke="url(#p3Line)" stroke-width="4.5" stroke-linecap="round"/>
+            <polygon points="289,67 268,66 277,85" fill="#4ade80"/>
+            <rect x="20" y="224" width="278" height="28" rx="14" fill="#28c76f" fill-opacity="0.16" stroke="#28c76f" stroke-opacity="0.5"/>
+            <circle class="pilar-live-dot" cx="40" cy="238" r="4.5" fill="#4ade80"/>
+            <text x="166" y="242.5" text-anchor="middle" fill="#4ade80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.4">CAMPANHA NO AR · LOW TICKET</text>
+          </g>
+          <g transform="translate(352, 62)">
+            <rect x="0" y="0" width="188" height="82" rx="14" fill="#0a1430" stroke="#28c76f" stroke-opacity="0.5" stroke-width="1.5"/>
+            <text x="16" y="26" fill="#a8bedd" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">META REFERÊNCIA</text>
+            <text x="16" y="61" fill="#4ade80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="28" font-weight="800">R$ 50<tspan fill="#d6e2f5" font-size="15" font-weight="700">/dia</tspan></text>
+            <rect x="0" y="92" width="188" height="82" rx="14" fill="#0a1430" stroke="#00cfe8" stroke-opacity="0.42" stroke-width="1.5"/>
+            <text x="16" y="116" fill="#a8bedd" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">INDICADORES</text>
+            <text x="16" y="143" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="17" font-weight="800">Análise Utmify</text>
+            <text x="16" y="162" fill="#00cfe8" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="700">Ajustes com dados</text>
+            <rect x="0" y="184" width="188" height="82" rx="14" fill="#0a1430" stroke="#4da3ff" stroke-opacity="0.4" stroke-width="1.5"/>
+            <circle class="pilar-live-dot" cx="24" cy="206" r="4.5" fill="#4ade80"/>
+            <text x="36" y="211" fill="#8cc4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8">GRUPO VIP</text>
+            <text x="16" y="236" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="15.5" font-weight="800">Grupo no WhatsApp</text>
+            <text x="16" y="255" fill="#00cfe8" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="700">Dicas e bastidores</text>
+          </g>
+        </svg>
         <div class="bonus-badge">ETAPA 03</div>
         <div class="bonus-name">Meta Ads + Análise</div>
         <p class="bonus-desc">
@@ -3426,89 +3707,105 @@
     <div class="faq-list reveal">
       <!-- 1. Preço / Por que R$ 10,00 -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1">
           <div class="faq-q-text">Por que o Desafio Copia e Cola custa apenas R$ 10,00?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          <strong>Porque eu criei o desafio como uma porta de entrada prática e acessível.</strong> Em vez de te cobrar um investimento alto logo de início, você paga apenas R$ 10,00 para economizar tempo de pesquisa, conhecer uma oferta que eu rodo na minha operação real e montar sua primeira estrutura de Low Ticket na prática.
+        <div class="faq-answer" id="faq-answer-1">
+          <div class="faq-answer-inner">
+            <strong>Porque eu criei o desafio como uma porta de entrada prática e acessível.</strong> Em vez de te cobrar um investimento alto logo de início, você paga apenas R$ 10,00 para economizar tempo de pesquisa, conhecer uma oferta que eu rodo na minha operação real e montar sua primeira estrutura de Low Ticket na prática.
+          </div>
         </div>
       </div>
 
       <!-- 2. Como funciona a atualização mensal -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2">
           <div class="faq-q-text">Como funciona o Produto Campeão do Mês e a atualização mensal?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          Todo mês eu seleciono uma das ofertas de concursos públicos que rodo na minha operação e atualizo a aula do <strong>Produto Campeão do Mês</strong>. Quando eu subo uma nova oportunidade, a oferta anterior sai do ar e deixa de ficar disponível na área de membros. Seu acesso à área de membros continua vitalício.
+        <div class="faq-answer" id="faq-answer-2">
+          <div class="faq-answer-inner">
+            Todo mês eu seleciono uma das ofertas de concursos públicos que rodo na minha operação e atualizo a aula do <strong>Produto Campeão do Mês</strong>. Quando eu subo uma nova oportunidade, a oferta anterior sai do ar e deixa de ficar disponível na área de membros. Seu acesso à área de membros continua vitalício.
+          </div>
         </div>
       </div>
 
       <!-- 3. Prazo de 2 a 3 dias e referência de R$ 50/dia -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3">
           <div class="faq-q-text">Em quanto tempo coloco no ar? Existe garantia de vendas ou de R$ 50 por dia?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          Eu organizei o conteúdo em aulas curtas e objetivas para que você consiga montar sua estrutura e colocar a primeira campanha no ar em aproximadamente <strong>2 a 3 dias</strong>. Esse prazo é uma referência de implementação, e os <strong>R$ 50 por dia</strong> são uma meta de referência inicial — não há garantia de vendas, faturamento ou lucro, pois os resultados dependem da sua execução, verba de anúncios, público e mercado.
+        <div class="faq-answer" id="faq-answer-3">
+          <div class="faq-answer-inner">
+            Eu organizei o conteúdo em aulas curtas e objetivas para que você consiga montar sua estrutura e colocar a primeira campanha no ar em aproximadamente <strong>2 a 3 dias</strong>. Esse prazo é uma referência de implementação, e os <strong>R$ 50 por dia</strong> são uma meta de referência inicial — não há garantia de vendas, faturamento ou lucro, pois os resultados dependem da sua execução, verba de anúncios, público e mercado.
+          </div>
         </div>
       </div>
 
       <!-- 4. Custo com ferramentas de página -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4">
           <div class="faq-q-text">Vou precisar pagar mensalidade de ferramentas para criar e hospedar minha página?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          <strong>Não para criar e hospedar sua página.</strong> Dentro das aulas eu te ensino a montar e publicar sua página de vendas utilizando <strong>GitHub e Vercel</strong>, sem custo pelas ferramentas de criação e hospedagem. Você precisará apenas investir na verba de tráfego quando subir suas campanhas no Meta Ads.
+        <div class="faq-answer" id="faq-answer-4">
+          <div class="faq-answer-inner">
+            <strong>Não para criar e hospedar sua página.</strong> Dentro das aulas eu te ensino a montar e publicar sua página de vendas utilizando <strong>GitHub e Vercel</strong>, sem custo pelas ferramentas de criação e hospedagem. Você precisará apenas investir na verba de tráfego quando subir suas campanhas no Meta Ads.
+          </div>
         </div>
       </div>
 
       <!-- 5. Grupo VIP no WhatsApp -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-5">
           <div class="faq-q-text">Como funciona o Grupo VIP no WhatsApp?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          Você ganha acesso ao <strong>Grupo VIP no WhatsApp</strong> onde eu revelo os <strong>bastidores do campo de batalha</strong>: dicas práticas, hacks, tendências e bastidores reais da minha operação de concursos públicos.
+        <div class="faq-answer" id="faq-answer-5">
+          <div class="faq-answer-inner">
+            Você ganha acesso ao <strong>Grupo VIP no WhatsApp</strong> onde eu revelo os <strong>bastidores do campo de batalha</strong>: dicas práticas, hacks, tendências e bastidores reais da minha operação de concursos públicos.
+          </div>
         </div>
       </div>
 
       <!-- 6. Para quem já travou ou é iniciante -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-6">
           <div class="faq-q-text">Já comprei outros cursos e travei na hora de executar. Esse treinamento vai me ajudar?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          <strong>Minha proposta aqui não é te ensinar tudo sobre marketing digital, e sim reduzir o número de decisões antes de começar.</strong> Se você já conhece o básico, mas trava para escolher produto, criar página, montar criativos ou configurar Pixel e Utmify, eu já te entrego a oferta selecionada e os materiais de referência para facilitar colocar sua operação no ar.
+        <div class="faq-answer" id="faq-answer-6">
+          <div class="faq-answer-inner">
+            <strong>Minha proposta aqui não é te ensinar tudo sobre marketing digital, e sim reduzir o número de decisões antes de começar.</strong> Se você já conhece o básico, mas trava para escolher produto, criar página, montar criativos ou configurar Pixel e Utmify, eu já te entrego a oferta selecionada e os materiais de referência para facilitar colocar sua operação no ar.
+          </div>
         </div>
       </div>
 
       <!-- 7. Processo de compra e acesso -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-7">
           <div class="faq-q-text">Como recebo o acesso depois de comprar?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          Assim que o pagamento único de <strong>R$ 10,00</strong> for confirmado via Pix ou cartão de crédito, <strong>os dados de acesso à área de membros chegam imediatamente no seu e-mail</strong>.
+        <div class="faq-answer" id="faq-answer-7">
+          <div class="faq-answer-inner">
+            Assim que o pagamento único de <strong>R$ 10,00</strong> for confirmado via Pix ou cartão de crédito, <strong>os dados de acesso à área de membros chegam imediatamente no seu e-mail</strong>.
+          </div>
         </div>
       </div>
 
       <!-- 8. Garantia -->
       <div class="faq-item">
-        <button class="faq-question" type="button" aria-expanded="false">
+        <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-8">
           <div class="faq-q-text">E se eu entrar e achar que não é para mim?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
-        <div class="faq-answer">
-          Você conta com <strong>30 dias de garantia incondicional</strong>. Se dentro desse prazo achar que o conteúdo não faz sentido para você, é só pedir o reembolso que eu te devolvo <strong>100% dos seus R$ 10,00</strong>.
+        <div class="faq-answer" id="faq-answer-8">
+          <div class="faq-answer-inner">
+            Você conta com <strong>30 dias de garantia incondicional</strong>. Se dentro desse prazo achar que o conteúdo não faz sentido para você, é só pedir o reembolso que eu te devolvo <strong>100% dos seus R$ 10,00</strong>.
+          </div>
         </div>
       </div>
     </div>
@@ -3528,6 +3825,7 @@
       Garantia Incondicional de 30 Dias
     </p>
   </section>
+  </main>
 
   <!-- =====================================================
        📋 SEÇÃO 15 — RODAPÉ
@@ -3566,7 +3864,7 @@
   </footer>
 
   <!-- Modais Legais (Política de Privacidade e Termos de Uso) -->
-  <div class="legal-modal-backdrop" id="legal-modal-privacy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
+  <div class="legal-modal-backdrop" id="legal-modal-privacy" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-privacy-title">
     <div class="legal-modal">
       <div class="legal-modal-header">
         <h3 class="legal-modal-title" id="modal-privacy-title">Política de Privacidade</h3>
@@ -3581,7 +3879,7 @@
     </div>
   </div>
 
-  <div class="legal-modal-backdrop" id="legal-modal-terms" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title">
+  <div class="legal-modal-backdrop" id="legal-modal-terms" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-terms-title">
     <div class="legal-modal">
       <div class="legal-modal-header">
         <h3 class="legal-modal-title" id="modal-terms-title">Termos de Uso</h3>
@@ -3679,7 +3977,7 @@
         const max = doc.scrollHeight - window.innerHeight;
         const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
         bar.style.width = `${pct.toFixed(1)}%`;
-        if (track) track.classList.toggle("is-visible", window.scrollY > 6);
+        if (track) track.classList.toggle("is-visible", window.scrollY > 4);
       };
 
       const onScroll = () => {
@@ -3801,10 +4099,18 @@
       const openLinks = document.querySelectorAll("[data-legal-modal]");
       const closeButtons = document.querySelectorAll("[data-close-modal]");
       const backdrops = document.querySelectorAll(".legal-modal-backdrop");
+      let lastTrigger = null;
 
-      const closeAll = () => {
-        backdrops.forEach((b) => b.classList.remove("open"));
+      const closeAll = (restoreFocus) => {
+        backdrops.forEach((b) => {
+          b.classList.remove("open");
+          b.setAttribute("aria-hidden", "true");
+        });
         document.body.style.overflow = "";
+        if (restoreFocus && lastTrigger) {
+          lastTrigger.focus({ preventScroll: true });
+          lastTrigger = null;
+        }
       };
 
       openLinks.forEach((link) => {
@@ -3813,25 +4119,49 @@
           const id = "legal-modal-" + link.getAttribute("data-legal-modal");
           const modal = document.getElementById(id);
           if (modal) {
-            closeAll();
+            closeAll(false);
+            lastTrigger = link;
             modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
             document.body.style.overflow = "hidden";
+            const closeBtn = modal.querySelector("[data-close-modal]");
+            if (closeBtn) closeBtn.focus({ preventScroll: true });
           }
         });
       });
 
-      closeButtons.forEach((btn) => btn.addEventListener("click", closeAll));
+      closeButtons.forEach((btn) => btn.addEventListener("click", () => closeAll(true)));
       backdrops.forEach((b) => {
         b.addEventListener("click", (e) => {
-          if (e.target === b) closeAll();
+          if (e.target === b) closeAll(true);
         });
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAll();
+        if (e.key === "Escape") closeAll(true);
       });
     })();
 
-    // 9. Bloqueio de seleção, cópia e menu de toque longo apenas no celular
+    // 9. Pausa animações contínuas fora da viewport (melhora FPS no mobile)
+    (function initViewportAnimationPause() {
+      if (!("IntersectionObserver" in window)) return;
+      const animatedEls = document.querySelectorAll(
+        ".cta-btn, .ticker-wrap, .hero-mockup-stage, .guarantee-seal-wrap, .summary-card-shell, .pilar-svg"
+      );
+      if (!animatedEls.length) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("anim-paused", !entry.isIntersecting);
+          });
+        },
+        { rootMargin: "120px 0px" }
+      );
+
+      animatedEls.forEach((el) => observer.observe(el));
+    })();
+
+    // 10. Bloqueio de seleção, cópia e menu de toque longo apenas no celular
     (function initMobileCopyGuard() {
       if (!window.matchMedia) return;
       const isTouchMobile = window.matchMedia("(hover: none) and (pointer: coarse)");
