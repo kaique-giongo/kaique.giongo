@@ -138,6 +138,26 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Desabilita seleção e cópia de textos apenas no celular (evita seleções acidentais ao rolar/tocar) */
+    @media (hover: none) and (pointer: coarse) {
+      html,
+      body,
+      body * {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+
+      body input,
+      body textarea,
+      body select,
+      body [contenteditable="true"] {
+        -webkit-user-select: text;
+        user-select: text;
+        -webkit-touch-callout: default;
+      }
+    }
+
     /* =====================================================
        BARRA FIXA DE PROGRESSO DE LEITURA
        ===================================================== */
@@ -3797,6 +3817,25 @@
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeAll();
+      });
+    })();
+
+    // 9. Bloqueio de seleção, cópia e menu de toque longo apenas no celular
+    (function initMobileCopyGuard() {
+      if (!window.matchMedia) return;
+      const isTouchMobile = window.matchMedia("(hover: none) and (pointer: coarse)");
+      const allowSelector = "input, textarea, select, [contenteditable='true'], wistia-player";
+
+      const shouldAllow = (target) => {
+        const el = target instanceof Element ? target : target && target.parentElement;
+        return Boolean(el && el.closest(allowSelector));
+      };
+
+      ["selectstart", "copy", "cut", "contextmenu"].forEach((evt) => {
+        document.addEventListener(evt, (e) => {
+          if (!isTouchMobile.matches || shouldAllow(e.target)) return;
+          e.preventDefault();
+        });
       });
     })();
   </script>
