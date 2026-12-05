@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350" role="img" aria-label="Etapa 01: Produto Campeão do Mês e Materiais Copia e Cola">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350" role="img" aria-label="Etapa 01: Low Ticket do Mês e Materiais Copia e Cola">
   <defs>
     <linearGradient id="p1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#060c1f"/>
@@ -33,7 +33,7 @@
   <circle cx="64" cy="24" r="5.5" fill="#28c76f" fill-opacity="0.8"/>
   <text x="534" y="29" text-anchor="end" fill="#8cc4ff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2">KIT COPIA E COLA</text>
 
-  <!-- Left Panel: Produto Campeão -->
+  <!-- Left Panel: Low Ticket do Mês -->
   <g transform="translate(20, 62)">
     <rect x="0" y="0" width="256" height="266" rx="16" fill="#0a1430" stroke="#4da3ff" stroke-opacity="0.32" stroke-width="1.5"/>
 
@@ -46,8 +46,8 @@
       <circle r="22" fill="#005ae3" fill-opacity="0.26" stroke="#00cfe8" stroke-width="2"/>
       <path d="M0-11 L3.2-3.8 L11-2.9 L5 2.1 L6.7 9.8 L0 5.6 L-6.7 9.8 L-5 2.1 L-11-2.9 L-3.2-3.8 Z" fill="#00cfe8"/>
     </g>
-    <text x="72" y="79" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="21" font-weight="800">PRODUTO</text>
-    <text x="72" y="103" fill="#00cfe8" font-family="'Space Grotesk', system-ui, sans-serif" font-size="21" font-weight="800">CAMPEÃO</text>
+    <text x="72" y="79" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="20" font-weight="800">LOW TICKET</text>
+    <text x="72" y="103" fill="#00cfe8" font-family="'Space Grotesk', system-ui, sans-serif" font-size="20" font-weight="800">DO MÊS</text>
 
     <!-- Rising ROAS Bars + Metric Badge -->
     <g transform="translate(18, 128)">
