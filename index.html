@@ -417,10 +417,6 @@
       box-shadow: 0 2px 12px rgba(0, 90, 227, 0.28);
     }
 
-    .sec-light-bg .guarantee-note {
-      color: #475569;
-    }
-
     /* =====================================================
        DIVISÓRIA LUMINOSA ENTRE SEÇÕES (SEM EXCESSO DE TICKER)
        ===================================================== */
@@ -638,24 +634,6 @@
       margin-top: 2px;
       white-space: nowrap;
       display: block;
-    }
-
-    .guarantee-note {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 14.5px;
-      color: #aeb8cc;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .guarantee-note svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
     }
 
     /* =====================================================
@@ -987,7 +965,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .wyg-card {
@@ -1246,10 +1224,6 @@
       order: 6;
     }
 
-    .proof-guarantee {
-      order: 7;
-    }
-
     /* =====================================================
        💡 SEÇÃO 05 — POR QUE CONCURSOS (Ícones SVG Duotone)
        ===================================================== */
@@ -1257,7 +1231,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 22px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .benefit-card {
@@ -1440,7 +1414,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .bonus-card {
@@ -1991,7 +1965,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .faq-item {
@@ -2354,6 +2328,11 @@
       }
 
       /* Seção 04 Tablet */
+      #sec-04 {
+        padding-top: 68px;
+        padding-bottom: 68px;
+      }
+
       .proof-phone-stage {
         max-width: 365px;
       }
@@ -2615,8 +2594,7 @@
         max-width: 1080px;
       }
 
-      #sec-03 > .cta-btn,
-      #sec-03 > .guarantee-note {
+      #sec-03 > .cta-btn {
         max-width: 700px;
       }
 
@@ -2685,11 +2663,6 @@
         width: 100%;
       }
 
-      .proof-guarantee {
-        width: 100%;
-        justify-content: center;
-      }
-
       .proof-phone-stage {
         max-width: 360px;
         margin: 0;
@@ -2700,8 +2673,7 @@
         max-width: 1020px;
       }
 
-      #sec-05 > .cta-btn,
-      #sec-05 > .guarantee-note {
+      #sec-05 > .cta-btn {
         max-width: 700px;
       }
 
@@ -2737,8 +2709,7 @@
         max-width: 1200px;
       }
 
-      #sec-09 > .cta-btn,
-      #sec-09 > .guarantee-note {
+      #sec-09 > .cta-btn {
         max-width: 700px;
       }
 
@@ -3153,10 +3124,6 @@
       <div class="cta-main-text">LIBERAR MEU ACESSO AGORA <span class="cta-arrow" aria-hidden="true">→</span></div>
       <div class="cta-sub-text">Apenas R$ 10,00 · Acesso Vitalício</div>
     </a>
-    <p class="guarantee-note reveal">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#4ade80" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/></svg>
-      Garantia Incondicional de 30 Dias
-    </p>
   </section>
 
   <!-- DIVISÓRIA LUMINOSA -->
@@ -3180,7 +3147,7 @@
         <div class="headline-divider proof-divider reveal"></div>
 
         <p class="proof-intro reveal">
-          Não é oferta antiga nem exemplo teórico. <strong>É exatamente essa oferta</strong> com página de vendas, criativos e passo a passo que será liberada na área de membros.
+          Não é oferta antiga nem exemplo teórico. <strong>É exatamente essa oferta</strong> do nicho de concurso com <strong>página de vendas e criativos</strong> que será <strong>liberada na área de membros</strong>.
         </p>
 
         <a
@@ -3193,10 +3160,6 @@
           <div class="cta-main-text">QUERO ESSA OFERTA POR R$ 10 <span class="cta-arrow" aria-hidden="true">→</span></div>
           <div class="cta-sub-text">Oferta de <span class="js-current-month-year">Dez/26</span> · Acesso Vitalício</div>
         </a>
-        <p class="guarantee-note proof-guarantee reveal">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#16a34a" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/></svg>
-          Garantia Incondicional de 30 Dias
-        </p>
       </div>
 
       <!-- Coluna do Print Utmify (Direita no Desktop / Logo após Headline no Mobile) -->
@@ -3311,10 +3274,6 @@
       <div class="cta-main-text">QUERO OPERAR EM CONCURSOS <span class="cta-arrow" aria-hidden="true">→</span></div>
       <div class="cta-sub-text">Apenas R$ 10,00 · Acesso Vitalício</div>
     </a>
-    <p class="guarantee-note reveal">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#16a34a" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/></svg>
-      Garantia Incondicional de 30 Dias
-    </p>
   </section>
 
   <!-- DIVISÓRIA LUMINOSA -->
@@ -3720,10 +3679,6 @@
       <div class="cta-main-text">SUBIR MINHA 1ª OPERAÇÃO <span class="cta-arrow" aria-hidden="true">→</span></div>
       <div class="cta-sub-text">Apenas R$ 10,00 · Acesso Vitalício</div>
     </a>
-    <p class="guarantee-note reveal">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#16a34a" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/></svg>
-      Garantia Incondicional de 30 Dias
-    </p>
   </section>
 
   <!-- DIVISÓRIA LUMINOSA -->
@@ -3794,10 +3749,6 @@
         <div class="cta-main-text">COPIAR ESSA ESTRUTURA <span class="cta-arrow" aria-hidden="true">→</span></div>
         <div class="cta-sub-text">Apenas R$ 10,00 · Acesso Vitalício</div>
       </a>
-      <p class="guarantee-note">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#4ade80" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/></svg>
-        Garantia Incondicional de 30 Dias
-      </p>
     </div>
   </section>
 
@@ -4104,10 +4055,6 @@
       <div class="cta-main-text">QUERO O DESAFIO POR R$ 10 <span class="cta-arrow" aria-hidden="true">→</span></div>
       <div class="cta-sub-text">Pagamento Único · Acesso Vitalício</div>
     </a>
-    <p class="guarantee-note reveal">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#16a34a" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/></svg>
-      Garantia Incondicional de 30 Dias
-    </p>
   </section>
   </main>
 

@@ -104,7 +104,7 @@ A página é **Mobile-First**, planejada para `360×640`, `390×844`, `768×1024
 - **Ordem no Hero (`#sec-01`) via CSS `order`:**  
   `1` Headline (`23px`) → `2` Mockup (`max-width: 440px`, `aspect-ratio: 960 / 448`) → `3` Subheadline (`15.5px`) → `4` CTA (`70px`) → `5` 3 Bullets (`flex-wrap: wrap` + `clamp`).
 - **Ordem na Prova Real (`#sec-04`) via CSS `order`:**  
-  `1` Eyebrow (`Operação Real · Mês/AA`) → `2` Headline → `3` Divider → `4` Print Utmify (`max-width: 336px`) → `5` Parágrafo → `6` CTA → `7` Garantia.
+  `1` Eyebrow (`Operação Real · Mês/AA`) → `2` Headline → `3` Divider → `4` Print Utmify (`max-width: 336px`) → `5` Parágrafo → `6` CTA.
 - **Destaque único no scroll:** `initMobileBenefitFocus()` destaca 1 `.benefit-card` por vez (`.mobile-active`) abaixo de `768px`.
 
 ### 5.2 Tablet (`768px` a `1023px`)
