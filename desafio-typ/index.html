@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Compra Aprovada · Grupo VIP — Desafio Copia e Cola</title>
+  <meta name="description" content="Parabéns! Sua inscrição no Desafio Copia e Cola foi confirmada. Entre agora direto no Grupo VIP no WhatsApp.">
+
+  <!-- Favicon (mesma identidade visual do Desafio Copia e Cola) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23005ae3'/><path d='M32 34h26v26H32z' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linejoin='round'/><path d='M44 46h26v26H44z' fill='%23005ae3' stroke='%2300cfe8' stroke-width='7' stroke-linejoin='round'/></svg>">
+
+  <!-- Scripts de Trackeamento (Utmify / Meta Pixel — Evento Purchase): insira seus scripts aqui -->
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    @property --beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      /* Paleta Oficial Utmify + Acabamento Premium (idêntica ao site do Desafio) */
+      --primary: #005ae3;
+      --primary-bright: #4da3ff;
+      --primary-light: #7abaff;
+      --accent-cyan: #00cfe8;
+      --success: #28c76f;
+      --success-bright: #4ade80;
+
+      /* Gradientes de texto e barra */
+      --gradient-principal: linear-gradient(90deg, #4da3ff 0%, #00cfe8 100%);
+      --gradient-brand-bar: linear-gradient(135deg, #003594 0%, #005ae3 50%, #003ea8 100%);
+
+      /* CTA Verde Conversão */
+      --gradient-cta-green: linear-gradient(135deg, #0c783b 0%, #16a34a 52%, #0a6833 100%);
+      --gradient-cta-green-hover: linear-gradient(135deg, #10944a 0%, #22c55e 52%, #0e7d3f 100%);
+
+      /* Superfícies Dark Navy */
+      --bg-dark: #040712;
+      --bg-brand-6: #070d24;
+      --bg-brand-8: #0b132e;
+      --bg-brand-10: #131d3b;
+      --card-dark-surface: linear-gradient(170deg, #0d1738 0%, #070e24 60%, #09152b 100%);
+      --text-white: #ffffff;
+      --text-muted: #cdd6e6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Proteção anti-seleção para imagens e SVGs no mobile */
+    img, svg {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      -webkit-tap-highlight-color: transparent;
+      pointer-events: none;
+    }
+
+    /* Linha Luminosa no Topo (assinatura do site) */
+    .hero-top-accent {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #003ea8 0%, #005ae3 32%, #00cfe8 70%, #28c76f 100%);
+      z-index: 100;
+    }
+
+    /* Palco de Dobra Única (100% centralizado na viewport) */
+    .typ-stage {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 16px;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 72% 52% at 50% 18%, rgba(0, 90, 227, 0.24), transparent 70%),
+        radial-gradient(ellipse 52% 40% at 50% 48%, rgba(0, 207, 232, 0.11), transparent 68%),
+        radial-gradient(ellipse 56% 38% at 50% 84%, rgba(40, 199, 111, 0.13), transparent 72%);
+    }
+
+    .typ-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(122, 186, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 20%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 20%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .typ-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Moldura com Feixe Orbital (mesmo padrão da Oferta Final) */
+    @keyframes borderBeamSpin {
+      from { --beam-angle: 0deg; }
+      to { --beam-angle: 360deg; }
+    }
+
+    .typ-card-shell {
+      position: relative;
+      width: 100%;
+      padding: 2px;
+      border-radius: 24px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        rgba(77, 163, 255, 0.22) 0deg,
+        rgba(0, 90, 227, 0.85) 65deg,
+        #00cfe8 115deg,
+        #4ade80 155deg,
+        rgba(77, 163, 255, 0.22) 215deg,
+        rgba(77, 163, 255, 0.18) 360deg
+      );
+      animation: borderBeamSpin 8s linear infinite;
+      box-shadow: 0 28px 70px -14px rgba(0, 0, 0, 0.74), 0 0 48px rgba(0, 90, 227, 0.24);
+    }
+
+    .typ-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border-radius: 22px;
+      background: var(--card-dark-surface);
+      padding: 26px 20px 24px;
+      text-align: center;
+      --mx: 50%;
+      --my: 0%;
+    }
+
+    .typ-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(122, 186, 255, 0.72) 35%, rgba(0, 207, 232, 0.95) 50%, rgba(122, 186, 255, 0.72) 65%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .typ-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(0, 207, 232, 0.11), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .typ-card:hover::after {
+      opacity: 1;
+    }
+
+    .typ-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Pílula de Confirmação */
+    @keyframes dotPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+      }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(40, 199, 111, 0.13);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: dotPulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* Emblema WhatsApp VIP */
+    .wa-emblem {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(0, 90, 227, 0.24) 0%, rgba(0, 207, 232, 0.16) 55%, rgba(40, 199, 111, 0.2) 100%);
+      border: 1px solid rgba(0, 207, 232, 0.42);
+      box-shadow: 0 0 28px rgba(0, 207, 232, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wa-emblem-main {
+      width: 34px;
+      height: 34px;
+    }
+
+    .wa-emblem-check {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      border: 2px solid #081129;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.5);
+    }
+
+    .wa-emblem-check svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Tipografia */
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(23px, 6.2vw, 31px);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 10px;
+    }
+
+    .txt-highlight {
+      background: var(--gradient-principal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .headline-divider {
+      width: 72px;
+      height: 3.5px;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+      background: var(--gradient-principal);
+      box-shadow: 0 0 14px rgba(0, 207, 232, 0.45);
+    }
+
+    .typ-sub {
+      font-size: clamp(14.5px, 3.8vw, 16.5px);
+      line-height: 1.48;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .typ-sub strong {
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    /* Botão CTA Verde Conversão (idêntico ao site do Desafio) */
+    @keyframes pulse-green {
+      0% {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 0 0 0 rgba(22, 163, 74, 0.48), 0 12px 28px -6px rgba(22, 163, 74, 0.52);
+      }
+      50% {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 0 10px rgba(22, 163, 74, 0), 0 16px 34px -4px rgba(40, 199, 111, 0.56);
+      }
+      100% {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 0 0 0 rgba(22, 163, 74, 0), 0 12px 28px -6px rgba(22, 163, 74, 0.52);
+      }
+    }
+
+    @keyframes ctaSheen {
+      0%, 74% {
+        transform: translateX(-140%) skewX(-24deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-24deg);
+      }
+    }
+
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 70px;
+      background: var(--gradient-cta-green);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 13px;
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      padding: 0 14px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+      animation: pulse-green 2.8s infinite;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      animation: ctaSheen 4.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-btn:hover {
+      background: var(--gradient-cta-green-hover);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 18px 38px -4px rgba(22, 163, 74, 0.58);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .cta-main-text {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(14.5px, 4.1vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .cta-main-text svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cta-btn:hover .cta-arrow {
+      transform: translateX(5px);
+    }
+
+    .cta-sub-text {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 500;
+      color: #ffffff;
+      opacity: 0.92;
+      margin-top: 2px;
+      white-space: nowrap;
+      display: block;
+    }
+
+    /* Rodapé interno discreto de apoio (e-mail + acesso) */
+    .typ-notes {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(122, 186, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .typ-note-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #aebcd6;
+      font-weight: 500;
+    }
+
+    .typ-note-item svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .typ-note-item strong {
+      color: #eaf1ff;
+      font-weight: 600;
+    }
+
+    /* Assinatura mínima */
+    .typ-brand-foot {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: #7d8ba8;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    /* Tablet & Desktop */
+    @media (min-width: 768px) {
+      .typ-stage {
+        padding: 28px 24px;
+      }
+
+      .typ-card {
+        padding: 38px 36px 32px;
+      }
+
+      .wa-emblem {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        margin-bottom: 18px;
+      }
+
+      .wa-emblem-main {
+        width: 38px;
+        height: 38px;
+      }
+
+      h1 {
+        font-size: 33px;
+      }
+
+      .cta-btn {
+        height: 76px;
+      }
+
+      .cta-main-text {
+        font-size: 19px;
+      }
+
+      .cta-sub-text {
+        font-size: 14px;
+      }
+
+      .typ-notes {
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+      }
+    }
+
+    /* Respeita preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-top-accent" aria-hidden="true"></div>
+
+  <main class="typ-stage">
+    <div class="typ-container">
+      <div class="typ-card-shell">
+        <div class="typ-card spotlight-card">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Compra Aprovada!</span>
+          </div>
+
+          <div class="wa-emblem" aria-hidden="true">
+            <svg class="wa-emblem-main" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3z" stroke="#4da3ff" stroke-width="1.9" fill="rgba(0, 207, 232, 0.14)" stroke-linejoin="round"/>
+              <path d="M9.4 9.2c-.2-.45-.4-.46-.6-.47h-.5c-.18 0-.46.07-.7.34-.24.27-.92.9-.92 2.2s.94 2.55 1.07 2.72c.13.18 1.82 2.9 4.5 3.95 2.22.88 2.67.7 3.15.66.48-.05 1.56-.64 1.78-1.25.22-.62.22-1.15.15-1.26-.06-.11-.24-.18-.5-.31-.26-.13-1.56-.77-1.8-.86-.24-.09-.42-.13-.6.13-.17.27-.68.86-.83 1.04-.15.17-.31.2-.57.06-.26-.13-1.12-.41-2.13-1.31-.79-.7-1.32-1.57-1.47-1.83-.15-.27-.02-.41.12-.54.12-.12.26-.31.4-.46.13-.15.17-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.43-.82-1.97z" fill="#00cfe8"/>
+            </svg>
+            <span class="wa-emblem-check">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2l3 3 6-6.2" stroke="#040712" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+
+          <h1>
+            Parabéns! Entre agora no <span class="txt-highlight">Grupo VIP no WhatsApp</span>
+          </h1>
+          <div class="headline-divider" aria-hidden="true"></div>
+
+          <p class="typ-sub">
+            Seu acesso ao <strong>Desafio Copia e Cola</strong> foi enviado no seu e-mail. Entre agora no grupo exclusivo de alunos.
+          </p>
+
+          <a
+            href="https://chat.whatsapp.com/SEU-LINK-AQUI"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-btn js-whatsapp-group-link"
+            aria-label="Entrar agora no Grupo VIP no WhatsApp do Desafio Copia e Cola"
+          >
+            <div class="cta-main-text">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9.4 9.2c-.2-.45-.4-.46-.6-.47h-.5c-.18 0-.46.07-.7.34-.24.27-.92.9-.92 2.2s.94 2.55 1.07 2.72c.13.18 1.82 2.9 4.5 3.95 2.22.88 2.67.7 3.15.66.48-.05 1.56-.64 1.78-1.25.22-.62.22-1.15.15-1.26-.06-.11-.24-.18-.5-.31-.26-.13-1.56-.77-1.8-.86-.24-.09-.42-.13-.6.13-.17.27-.68.86-.83 1.04-.15.17-.31.2-.57.06-.26-.13-1.12-.41-2.13-1.31-.79-.7-1.32-1.57-1.47-1.83-.15-.27-.02-.41.12-.54.12-.12.26-.31.4-.46.13-.15.17-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.43-.82-1.97z" fill="#ffffff"/>
+              </svg>
+              <span>ENTRAR NO GRUPO VIP</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </div>
+            <div class="cta-sub-text">Grupo Fechado · Bastidores</div>
+          </a>
+
+          <div class="typ-notes">
+            <div class="typ-note-item">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="#4da3ff" stroke-width="1.6"/>
+                <path d="M3.5 6l6.5 4.8L16.5 6" stroke="#00cfe8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Confira a caixa de <strong>SPAM</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="typ-brand-foot">© <span class="js-current-year">2026</span> Desafio Copia e Cola — Kaique Giongo</p>
+    </div>
+  </main>
+
+  <script>
+    // 1. Link direto do Grupo VIP no WhatsApp (substitua pelo link oficial do grupo)
+    const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/SEU-LINK-AQUI";
+    if (WHATSAPP_GROUP_URL) {
+      document.querySelectorAll(".js-whatsapp-group-link").forEach((link) => {
+        link.setAttribute("href", WHATSAPP_GROUP_URL);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+    }
+
+    // 2. Atualiza o ano automaticamente no fuso de Brasília
+    (function initCurrentYear() {
+      let fullYear = String(new Date().getFullYear());
+      try {
+        const parts = new Intl.DateTimeFormat("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          year: "numeric"
+        }).formatToParts(new Date());
+        const yPart = parts.find((p) => p.type === "year");
+        if (yPart) fullYear = yPart.value;
+      } catch (e) {}
+      document.querySelectorAll(".js-current-year").forEach((el) => {
+        el.textContent = fullYear;
+      });
+    })();
+
+    // 3. Efeito Spotlight seguindo o cursor no Desktop (mesmo do site principal)
+    (function initCardSpotlight() {
+      if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
+      document.querySelectorAll(".spotlight-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
