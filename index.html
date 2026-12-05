@@ -133,6 +133,7 @@
     }
 
     .hero-mockup-stage,
+    .proof-phone-stage,
     .zuck-img-wrap,
     .author-photo-wrap,
     .summary-left-col {
@@ -182,7 +183,8 @@
     .anim-paused #hero-mockup,
     .anim-paused .guarantee-seal-ring,
     .anim-paused .pilar-live-dot,
-    .anim-paused .pilar-radar-ring {
+    .anim-paused .pilar-radar-ring,
+    .anim-paused .proof-live-dot {
       animation-play-state: paused !important;
     }
 
@@ -359,6 +361,10 @@
     .sec-light-bg {
       background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 52%, #ffffff 100%);
       color: var(--text-dark);
+    }
+
+    .sec-light-bg.sec-tint-bg {
+      background: linear-gradient(180deg, #e7effd 0%, #f1f6ff 52%, #e7effd 100%);
     }
 
     .sec-light-bg::before {
@@ -653,7 +659,7 @@
     }
 
     /* =====================================================
-       FAIXA DE TEXTO ROLANTE (TICKER — 3 PONTOS ESTRATÉGICOS)
+       FAIXA DE TEXTO ROLANTE (TICKER — 4 PONTOS ESTRATÉGICOS)
        ===================================================== */
     @keyframes ticker {
       from { transform: translateX(0); }
@@ -1103,6 +1109,145 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
+    }
+
+    /* =====================================================
+       📊 SEÇÃO 04 — PROVA REAL DO LOW TICKET DO MÊS (UTMIFY)
+       ===================================================== */
+    .proof-desktop-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .proof-text-col,
+    .proof-media-col {
+      display: contents;
+    }
+
+    .proof-eyebrow {
+      order: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.1);
+      border: 1px solid rgba(22, 163, 74, 0.34);
+      color: #0e6b34;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+
+    .proof-live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.72);
+      flex-shrink: 0;
+      animation: pilarDotPulse 2.2s ease-in-out infinite;
+    }
+
+    .proof-headline {
+      order: 2;
+      text-wrap: balance;
+    }
+
+    .proof-divider {
+      order: 3;
+      margin-bottom: 26px;
+    }
+
+    .proof-phone-stage {
+      order: 4;
+      position: relative;
+      width: 100%;
+      max-width: 336px;
+      margin: 0 auto 26px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .proof-phone-stage::before {
+      content: "";
+      position: absolute;
+      inset: 8% -6% 12% -6%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 90, 227, 0.2) 0%, rgba(0, 207, 232, 0.14) 45%, rgba(40, 199, 111, 0.12) 68%, transparent 78%);
+      filter: blur(26px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .proof-phone-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 2px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(0, 207, 232, 0.78) 0%, rgba(0, 90, 227, 0.58) 48%, rgba(40, 199, 111, 0.78) 100%);
+      box-shadow: 0 28px 56px -14px rgba(4, 15, 48, 0.36), 0 0 32px rgba(0, 90, 227, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .proof-phone-frame {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #111312;
+    }
+
+    .proof-phone-bar {
+      height: 36px;
+      padding: 0 14px;
+      background: linear-gradient(180deg, #1b2236 0%, #101625 100%);
+      border-bottom: 1px solid rgba(122, 186, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .proof-phone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #dbeafe;
+      white-space: nowrap;
+    }
+
+    #utmify-proof-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .proof-intro {
+      order: 5;
+      font-size: 16.5px;
+      line-height: 1.5;
+      color: var(--text-dark-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .proof-cta-btn {
+      order: 6;
+    }
+
+    .proof-guarantee {
+      order: 7;
     }
 
     /* =====================================================
@@ -2208,6 +2353,20 @@
         border-color: rgba(0, 207, 232, 0.52);
       }
 
+      /* Seção 04 Tablet */
+      .proof-phone-stage {
+        max-width: 365px;
+      }
+
+      .proof-phone-shell:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 34px 66px -14px rgba(4, 15, 48, 0.4), 0 0 40px rgba(0, 207, 232, 0.18);
+      }
+
+      .proof-intro {
+        font-size: 18px;
+      }
+
       /* Seção 05 Tablet (Grid 2x3) */
       .benefits-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -2477,6 +2636,63 @@
 
       .wyg-desc {
         font-size: clamp(15.5px, 1.45vw, 16.5px);
+      }
+
+      /* Seção 04 Desktop — 2 colunas (Texto esquerda + Print Utmify direita) */
+      #sec-04 {
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+
+      #sec-04 > .proof-desktop-wrapper {
+        max-width: 1100px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 56px;
+      }
+
+      .proof-text-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1.18;
+        text-align: left;
+      }
+
+      .proof-media-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 0.82;
+      }
+
+      .proof-headline {
+        text-align: left;
+      }
+
+      .proof-divider {
+        margin: 0 0 22px 0;
+      }
+
+      .proof-intro {
+        text-align: left;
+        margin-bottom: 28px;
+      }
+
+      .proof-cta-btn {
+        width: 100%;
+      }
+
+      .proof-guarantee {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .proof-phone-stage {
+        max-width: 360px;
+        margin: 0;
       }
 
       /* Seção 05 Desktop — Grid 3x2 */
@@ -2766,7 +2982,7 @@
        ===================================================== -->
   <section id="sec-02" class="sec-light-bg">
     <div class="demo-desktop-wrapper reveal">
-      <!-- Container Esquerdo no Desktop: Vídeo Wistia em Moldura MacBook Clara -->
+      <!-- Container Esquerdo no Desktop: Vídeo Wistia em Moldura MacBook Escura -->
       <div class="demo-video-col">
         <div class="video-showcase-frame">
           <div class="video-frame-bar" aria-hidden="true">
@@ -2947,9 +3163,77 @@
   <div class="section-beam-divider" aria-hidden="true"></div>
 
   <!-- =====================================================
+       📊 SEÇÃO 04 — PROVA REAL DO LOW TICKET DO MÊS (UTMIFY)
+       ===================================================== -->
+  <section id="sec-04" class="sec-light-bg">
+    <div class="proof-desktop-wrapper">
+      <!-- Coluna de Texto (Esquerda no Desktop) -->
+      <div class="proof-text-col">
+        <div class="proof-eyebrow reveal">
+          <span class="proof-live-dot" aria-hidden="true"></span>
+          <span>Operação Real · <span class="js-current-month-year">Dez/26</span></span>
+        </div>
+
+        <h2 class="has-divider proof-headline reveal">
+          É esse <span class="txt-underline">Low Ticket</span> que você recebe em <span class="txt-highlight"><span class="js-current-month-year">Dez/26</span>:</span>
+        </h2>
+        <div class="headline-divider proof-divider reveal"></div>
+
+        <p class="proof-intro reveal">
+          Não é oferta antiga nem exemplo teórico. <strong>É exatamente essa oferta</strong> com página de vendas, criativos e passo a passo que será liberada na área de membros.
+        </p>
+
+        <a
+          href="https://dardanelos.mycartpanda.com/checkout/214706573:1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn cta-green proof-cta-btn js-checkout-link reveal"
+          aria-label="Acessar o Low Ticket do Mês por R$ 10,00"
+        >
+          <div class="cta-main-text">QUERO ESSA OFERTA POR R$ 10 <span class="cta-arrow" aria-hidden="true">→</span></div>
+          <div class="cta-sub-text">Oferta de <span class="js-current-month-year">Dez/26</span> · Acesso Vitalício</div>
+        </a>
+        <p class="guarantee-note proof-guarantee reveal">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#16a34a" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/></svg>
+          Garantia Incondicional de 30 Dias
+        </p>
+      </div>
+
+      <!-- Coluna do Print Utmify (Direita no Desktop / Logo após Headline no Mobile) -->
+      <div class="proof-media-col">
+        <div class="proof-phone-stage reveal">
+          <div class="proof-phone-shell">
+            <div class="proof-phone-frame">
+              <div class="proof-phone-bar" aria-hidden="true">
+                <span class="proof-phone-badge">
+                  <span class="proof-live-dot"></span>
+                  Utmify · <span class="js-current-month-year">Dez/26</span>
+                </span>
+              </div>
+              <img
+                src="./utmify.jpeg"
+                id="utmify-proof-img"
+                width="987"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                alt="Print do dashboard da Utmify da operação de Kaique Giongo referente ao Low Ticket do Mês"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER 02 (Entre Prova Real e Por Que Concursos) -->
+  <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"></div></div>
+
+  <!-- =====================================================
        💡 SEÇÃO 05 — POR QUE O NICHO DE CONCURSOS PÚBLICOS
        ===================================================== -->
-  <section id="sec-05" class="sec-light-bg">
+  <section id="sec-05" class="sec-light-bg sec-tint-bg">
     <h2 class="has-divider reveal">
       Por que o nicho de <span class="txt-underline">concursos</span> é a melhor porta de entrada no <span class="txt-highlight">Low Ticket:</span>
     </h2>
@@ -3097,7 +3381,7 @@
     </div>
   </section>
 
-  <!-- TICKER 02 (Estratégico no meio da página) -->
+  <!-- TICKER 03 (Estratégico no meio da página) -->
   <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"></div></div>
 
   <!-- =====================================================
@@ -3574,7 +3858,7 @@
     </a>
   </section>
 
-  <!-- TICKER 03 (Estratégico abrindo o Clímax da Oferta) -->
+  <!-- TICKER 04 (Estratégico abrindo o Clímax da Oferta) -->
   <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"></div></div>
 
   <!-- =====================================================
@@ -3937,7 +4221,7 @@
       return { monthYear, fullYear };
     })();
 
-    // 2. Popula os 3 Tickers Estratégicos
+    // 2. Popula os 4 Tickers Estratégicos
     (function initTickers() {
       const items = [
         "DESAFIO COPIA E COLA",
@@ -4145,7 +4429,7 @@
     (function initViewportAnimationPause() {
       if (!("IntersectionObserver" in window)) return;
       const animatedEls = document.querySelectorAll(
-        ".cta-btn, .ticker-wrap, .hero-mockup-stage, .guarantee-seal-wrap, .summary-card-shell, .pilar-svg"
+        ".cta-btn, .ticker-wrap, .hero-mockup-stage, #sec-04, .guarantee-seal-wrap, .summary-card-shell, .pilar-svg"
       );
       if (!animatedEls.length) return;
 
