@@ -184,7 +184,8 @@
     .anim-paused .guarantee-seal-ring,
     .anim-paused .pilar-live-dot,
     .anim-paused .pilar-radar-ring,
-    .anim-paused .proof-live-dot {
+    .anim-paused .proof-live-dot,
+    .anim-paused .zuck-showcase {
       animation-play-state: paused !important;
     }
 
@@ -1290,7 +1291,7 @@
     }
 
     /* =====================================================
-       ⏰ SEÇÃO 08 — MODINHAS VS OPERAÇÃO REAL (Zuck Limpo + Chips)
+       ⏰ SEÇÃO 08 — MODINHAS VS OPERAÇÃO REAL (Zuck Animado + Chips)
        ===================================================== */
     .urgency-section {
       text-align: center;
@@ -1355,6 +1356,14 @@
       align-items: center;
     }
 
+    @keyframes zuck-laugh {
+      0%, 100% { transform: rotate(2deg) scale(1); }
+      20% { transform: rotate(-2deg) scale(1.02); }
+      40% { transform: rotate(3deg) scale(1.01); }
+      60% { transform: rotate(-1deg) scale(1.03); }
+      80% { transform: rotate(2deg) scale(1.01); }
+    }
+
     .zuck-showcase {
       position: relative;
       max-width: 340px;
@@ -1364,12 +1373,13 @@
       border-radius: 20px;
       padding: 12px 12px 18px;
       box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 90, 227, 0.22);
-      transform: rotate(1.4deg);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      transform: rotate(2deg);
+      animation: zuck-laugh 2s ease-in-out infinite;
+      will-change: transform;
+      transition: border-color 0.35s ease;
     }
 
     .zuck-showcase:hover {
-      transform: rotate(0deg) translateY(-4px);
       border-color: rgba(0, 207, 232, 0.55);
     }
 
@@ -3325,7 +3335,7 @@
         </a>
       </div>
 
-      <!-- Coluna da Direita (Card Dark Tech limpo, sem tremor) -->
+      <!-- Coluna da Direita (Card Dark Tech com tremor automático) -->
       <div class="urgency-right">
         <div class="zuck-showcase">
           <div class="zuck-img-wrap">
@@ -4376,7 +4386,7 @@
     (function initViewportAnimationPause() {
       if (!("IntersectionObserver" in window)) return;
       const animatedEls = document.querySelectorAll(
-        ".cta-btn, .ticker-wrap, .hero-mockup-stage, #sec-04, .guarantee-seal-wrap, .summary-card-shell, .pilar-svg"
+        ".cta-btn, .ticker-wrap, .hero-mockup-stage, #sec-04, .urgency-right, .guarantee-seal-wrap, .summary-card-shell, .pilar-svg"
       );
       if (!animatedEls.length) return;
 
