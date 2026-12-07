@@ -1,0 +1,4374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#040712">
+  <title>Manual de Identidade Visual · Kaique Giongo — Design System v1.0</title>
+  <meta name="description" content="Manual oficial de identidade visual e Design System da marca Kaique Giongo: cores, gradientes, tipografia Space Grotesk + Plus Jakarta Sans, logotipos SVG, componentes UI, aplicações sociais e tokens copiáveis.">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Manual de Identidade Visual · Kaique Giongo">
+  <meta property="og:description" content="Design System oficial v1.0 — paleta Dark Navy + Azul Elétrico + Ciano + Verde Conversão, tipografia, SVGs, mockups de perfil e tokens prontos para copiar e colar.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon SVG — Monograma KG -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23005ae3'/%3E%3Cpath d='M22 29V71M42 29L23.5 50L42 71' fill='none' stroke='%23ffffff' stroke-width='6.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66' fill='none' stroke='%2300cfe8' stroke-width='6.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Preload Autor -->
+  <link rel="preload" as="image" href="./author.webp">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    @property --beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      /* Marca & Acentos */
+      --primary: #005ae3;
+      --primary-deep: #003ea8;
+      --primary-bar: #003594;
+      --primary-bright: #4da3ff;
+      --primary-light: #7abaff;
+      --accent-cyan: #00cfe8;
+      --accent-cyan-dark: #0088cc;
+      --accent-electric: #008cd6;
+
+      /* Conversão & Status */
+      --success: #28c76f;
+      --success-bright: #4ade80;
+      --success-soft: #86efac;
+      --danger-soft: #ff6b6b;
+
+      /* Gradientes */
+      --gradient-top-accent: linear-gradient(90deg, #003ea8 0%, #005ae3 32%, #00cfe8 70%, #28c76f 100%);
+      --gradient-principal: linear-gradient(90deg, #4da3ff 0%, #00cfe8 100%);
+      --gradient-principal-light: linear-gradient(90deg, #003ea8 0%, #005ae3 55%, #0088cc 100%);
+      --gradient-brand-bar: linear-gradient(135deg, #003594 0%, #005ae3 50%, #003ea8 100%);
+      --gradient-cta-green: linear-gradient(135deg, #0c783b 0%, #16a34a 52%, #0a6833 100%);
+      --gradient-cta-green-hover: linear-gradient(135deg, #10944a 0%, #22c55e 52%, #0e7d3f 100%);
+      --gradient-cta-electric: linear-gradient(135deg, #003ea8 0%, #005ae3 50%, #008cd6 100%);
+      --gradient-cta-electric-hover: linear-gradient(135deg, #004bc9 0%, #1a73ff 50%, #00a8e8 100%);
+      --gradient-price-green: linear-gradient(180deg, #86efac 0%, #28c76f 54%, #16a34a 100%);
+
+      /* Superfícies */
+      --bg-dark: #040712;
+      --bg-footer: #03050e;
+      --bg-brand-6: #070d24;
+      --bg-brand-8: #0b132e;
+      --bg-brand-10: #131d3b;
+      --card-dark-surface: linear-gradient(165deg, rgba(17, 27, 56, 0.86) 0%, rgba(8, 14, 34, 0.94) 100%);
+      --bg-light: #ffffff;
+      --bg-light-soft: #f5f9ff;
+      --bg-tint: #e7effd;
+      --bg-tint-mid: #f1f6ff;
+
+      /* Textos */
+      --text-white: #ffffff;
+      --text-muted: #cdd6e6;
+      --text-dark: #060d24;
+      --text-dark-muted: #334155;
+
+      /* Tipografia & Layout */
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sidebar-w: 256px;
+      --mobile-nav-h: 92px;
+      --radius-pill: 999px;
+      --radius-card: 18px;
+      --radius-card-lg: 22px;
+      --radius-cta: 13px;
+      --radius-highlight: 8px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--mobile-nav-h) + 12px);
+    }
+
+    @media (min-width: 1120px) {
+      html {
+        scroll-padding-top: 24px;
+      }
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.48;
+      letter-spacing: -0.005em;
+      overflow-x: clip;
+      scrollbar-color: #005ae3 #040712;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #005ae3, #00cfe8);
+      border-radius: 5px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2.5px solid #00cfe8;
+      outline-offset: 2px;
+    }
+
+    .sec-light-bg a:focus-visible,
+    .sec-light-bg button:focus-visible,
+    .sec-light-bg input:focus-visible,
+    .sec-light-bg textarea:focus-visible {
+      outline-color: #005ae3;
+    }
+
+    /* =====================================================
+       BARRA SUPERIOR LUMINOSA (4px) + PROGRESSO DE LEITURA
+       ===================================================== */
+    .top-accent-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-top-accent);
+      box-shadow: 0 2px 12px rgba(0, 207, 232, 0.4), 0 1px 6px rgba(0, 90, 227, 0.32);
+      z-index: 1200;
+      pointer-events: none;
+    }
+
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(4, 7, 18, 0.55);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 1201;
+      pointer-events: none;
+    }
+
+    .scroll-progress-track.is-visible {
+      opacity: 1;
+    }
+
+    .scroll-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #005ae3 0%, #00cfe8 65%, #4ade80 100%);
+      box-shadow: 0 0 12px rgba(0, 207, 232, 0.8);
+      transition: width 0.08s linear;
+    }
+
+    /* =====================================================
+       SHELL PRINCIPAL (SIDEBAR DESKTOP + HEADER MOBILE)
+       ===================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    @media (min-width: 1120px) {
+      .sidebar {
+        position: fixed;
+        top: 4px;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        background: #030611;
+        border-right: 1px solid rgba(77, 163, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+        padding: 22px 16px 18px;
+        z-index: 900;
+        overflow-y: auto;
+      }
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 6px 18px;
+      border-bottom: 1px solid rgba(77, 163, 255, 0.12);
+      margin-bottom: 14px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .sidebar-brand-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      box-shadow: 0 6px 18px -4px rgba(0, 90, 227, 0.55);
+    }
+
+    .sidebar-brand-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7abaff;
+      letter-spacing: 0.01em;
+    }
+
+    .sidebar-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: rgba(205, 214, 230, 0.48);
+      padding: 8px 10px 6px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8.5px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #a8bedd;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(0, 90, 227, 0.11);
+      color: #ffffff;
+    }
+
+    .nav-link.is-active {
+      background: linear-gradient(90deg, rgba(0, 90, 227, 0.24) 0%, rgba(0, 207, 232, 0.1) 100%);
+      color: #ffffff;
+      border-color: rgba(77, 163, 255, 0.34);
+    }
+
+    .nav-link .nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #00cfe8;
+      opacity: 0.72;
+      min-width: 18px;
+    }
+
+    .nav-link.is-active .nav-num {
+      opacity: 1;
+    }
+
+    .sidebar-actions {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(77, 163, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .side-btn-primary {
+      background: var(--gradient-cta-electric);
+      color: #ffffff;
+      border: 1px solid rgba(122, 186, 255, 0.5);
+    }
+
+    .side-btn-primary:hover {
+      background: var(--gradient-cta-electric-hover);
+      transform: translateY(-1px);
+    }
+
+    .side-btn-ghost {
+      background: rgba(17, 27, 56, 0.6);
+      color: #cdd6e6;
+      border: 1px solid rgba(77, 163, 255, 0.22);
+    }
+
+    .side-btn-ghost:hover {
+      background: rgba(0, 90, 227, 0.18);
+      color: #ffffff;
+      border-color: rgba(77, 163, 255, 0.45);
+    }
+
+    .sidebar-version {
+      margin-top: 10px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(205, 214, 230, 0.45);
+    }
+
+    /* Header sticky Mobile/Tablet */
+    .mobile-header {
+      position: fixed;
+      top: 4px;
+      left: 0;
+      right: 0;
+      background: rgba(4, 7, 18, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(77, 163, 255, 0.16);
+      z-index: 950;
+    }
+
+    @media (min-width: 1120px) {
+      .mobile-header {
+        display: none;
+      }
+    }
+
+    .mobile-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px 8px;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: #ffffff;
+      min-width: 0;
+    }
+
+    .mobile-brand svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .mobile-brand-text {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-brand-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #00cfe8;
+      background: rgba(0, 207, 232, 0.12);
+      border: 1px solid rgba(0, 207, 232, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .mobile-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mobile-copy-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(122, 186, 255, 0.45);
+      background: var(--gradient-cta-electric);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mobile-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 0 16px 10px;
+      scrollbar-width: none;
+    }
+
+    .mobile-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-pill {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #cdd6e6;
+      background: rgba(17, 27, 56, 0.72);
+      border: 1px solid rgba(77, 163, 255, 0.2);
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mobile-pill.is-active {
+      background: rgba(0, 90, 227, 0.34);
+      border-color: #00cfe8;
+      color: #ffffff;
+    }
+
+    /* Main Content Column */
+    .main-col {
+      width: 100%;
+      min-width: 0;
+      padding-top: var(--mobile-nav-h);
+    }
+
+    @media (min-width: 1120px) {
+      .main-col {
+        margin-left: var(--sidebar-w);
+        width: calc(100% - var(--sidebar-w));
+        padding-top: 4px;
+      }
+    }
+
+    /* =====================================================
+       ATMOSFERA DAS SEÇÕES (IDÊNTICA AO SITE OFICIAL)
+       ===================================================== */
+    section.brand-sec {
+      position: relative;
+      width: 100%;
+      overflow-x: clip;
+      padding: 64px 20px;
+    }
+
+    @media (min-width: 768px) {
+      section.brand-sec {
+        padding: 84px 36px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      section.brand-sec {
+        padding: 96px 56px;
+      }
+    }
+
+    section.brand-sec > .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .sec-dark-bg {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(0, 90, 227, 0.15), transparent 72%);
+      color: var(--text-white);
+    }
+
+    .sec-dark-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(122, 186, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 20%, transparent 100%);
+      mask-image: radial-gradient(ellipse 86% 78% at 50% 50%, #000 20%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #capa.sec-dark-bg {
+      padding-top: 56px;
+      padding-bottom: 72px;
+      background-image:
+        radial-gradient(ellipse 68% 58% at 50% 35%, rgba(0, 90, 227, 0.24), transparent 70%),
+        radial-gradient(ellipse 46% 36% at 62% 28%, rgba(0, 207, 232, 0.12), transparent 68%),
+        radial-gradient(ellipse 40% 30% at 24% 85%, rgba(40, 199, 111, 0.08), transparent 72%);
+    }
+
+    @media (min-width: 1120px) {
+      #capa.sec-dark-bg {
+        padding-top: 88px;
+        padding-bottom: 92px;
+      }
+    }
+
+    .sec-light-bg {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 52%, #ffffff 100%);
+      color: var(--text-dark);
+    }
+
+    .sec-light-bg.sec-tint-bg {
+      background: linear-gradient(180deg, #e7effd 0%, #f1f6ff 52%, #e7effd 100%);
+    }
+
+    .sec-light-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(0, 90, 227, 0.06) 1px, transparent 1px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 50%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 78% at 50% 50%, #000 30%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Divisória Luminosa Fina */
+    .section-beam-divider {
+      position: relative;
+      width: 100%;
+      height: 1px;
+      background: rgba(77, 163, 255, 0.16);
+      overflow: visible;
+      z-index: 3;
+    }
+
+    .section-beam-divider::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 78%);
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 90, 227, 0.62) 28%, #00cfe8 50%, rgba(0, 90, 227, 0.62) 72%, transparent 100%);
+      box-shadow: 0 0 16px rgba(0, 207, 232, 0.45);
+    }
+
+    /* Faixa Ticker Oficial */
+    .ticker-wrap {
+      width: 100%;
+      height: 44px;
+      background: var(--gradient-brand-bar);
+      border-top: 1px solid rgba(122, 186, 255, 0.35);
+      border-bottom: 1px solid rgba(0, 207, 232, 0.38);
+      box-shadow: 0 0 28px rgba(0, 90, 227, 0.24);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 42s linear infinite;
+    }
+
+    .ticker-block {
+      display: flex;
+      align-items: center;
+      width: max-content;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 18px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #00cfe8;
+      box-shadow: 0 0 8px #00cfe8;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================
+       TIPOGRAFIA & MICRO-ESTILOS DA MARCA
+       ===================================================== */
+    .sec-head {
+      margin-bottom: 40px;
+      max-width: 740px;
+    }
+
+    .sec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      background: rgba(0, 90, 227, 0.16);
+      border: 1px solid rgba(77, 163, 255, 0.34);
+      color: #7abaff;
+    }
+
+    .sec-light-bg .sec-eyebrow {
+      background: rgba(0, 90, 227, 0.08);
+      border-color: rgba(0, 90, 227, 0.22);
+      color: #003ea8;
+    }
+
+    .sec-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00cfe8;
+    }
+
+    .sec-light-bg .sec-eyebrow-dot {
+      background: #005ae3;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    h2.sec-title {
+      font-size: clamp(27px, 4vw, 40px);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .sec-light-bg h2.sec-title {
+      color: var(--text-dark);
+    }
+
+    .sec-lead {
+      font-size: 16.5px;
+      line-height: 1.52;
+      color: var(--text-muted);
+      max-width: 650px;
+    }
+
+    .sec-light-bg .sec-lead {
+      color: var(--text-dark-muted);
+    }
+
+    .headline-divider {
+      width: 84px;
+      height: 4px;
+      border-radius: 999px;
+      margin: 14px 0 18px;
+      background: var(--gradient-principal);
+      box-shadow: 0 0 14px rgba(0, 207, 232, 0.4);
+    }
+
+    .sec-light-bg .headline-divider {
+      background: var(--gradient-principal-light);
+      box-shadow: 0 2px 12px rgba(0, 90, 227, 0.25);
+    }
+
+    .txt-highlight {
+      background: var(--gradient-principal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sec-light-bg .txt-highlight,
+    .mode-light .txt-highlight {
+      background: var(--gradient-principal-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .circled-word {
+      position: relative;
+      display: inline-block;
+      padding: 0.02em 0.2em 0.04em;
+      margin: 0 0.06em;
+      white-space: nowrap;
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      z-index: 1;
+    }
+
+    .circled-word::after {
+      content: "";
+      position: absolute;
+      inset: -0.06em -0.15em -0.08em -0.15em;
+      border: 2.5px solid #00cfe8;
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(0, 207, 232, 0.35);
+      pointer-events: none;
+    }
+
+    .sec-light-bg .circled-word,
+    .mode-light .circled-word {
+      color: var(--text-dark);
+      -webkit-text-fill-color: var(--text-dark);
+    }
+
+    .sec-light-bg .circled-word::after,
+    .mode-light .circled-word::after {
+      border-color: #005ae3;
+      box-shadow: none;
+    }
+
+    .txt-underline {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .txt-underline::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: -4px;
+      height: 7px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q 100 1 197 8' fill='none' stroke='%2300cfe8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+      pointer-events: none;
+    }
+
+    .sec-light-bg .txt-underline::after,
+    .mode-light .txt-underline::after {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q 100 1 197 8' fill='none' stroke='%23005ae3' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    }
+
+    /* Restaura tokens luminosos em cards escuros aninhados dentro de seções claras */
+    .sec-light-bg .on-dark-surface .txt-highlight {
+      background: var(--gradient-principal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sec-light-bg .on-dark-surface .circled-word {
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+    }
+
+    .sec-light-bg .on-dark-surface .circled-word::after {
+      border-color: #00cfe8;
+      box-shadow: 0 0 12px rgba(0, 207, 232, 0.35);
+    }
+
+    .sec-light-bg .on-dark-surface .txt-underline::after {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q 100 1 197 8' fill='none' stroke='%2300cfe8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    }
+
+    .hero-highlight-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, #4da3ff 0%, #00cfe8 100%);
+      color: #040712;
+      -webkit-text-fill-color: #040712;
+      padding: 0.05em 0.28em 0.09em;
+      border-radius: 8px;
+      border: 1.5px solid rgba(224, 247, 255, 0.65);
+      box-shadow: 0 0 24px rgba(0, 207, 232, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.56);
+      line-height: 1.12;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    /* =====================================================
+       CARDS & SPOTLIGHT
+       ===================================================== */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      background: var(--card-dark-surface);
+      border: 1px solid rgba(77, 163, 255, 0.22);
+      border-radius: var(--radius-card);
+      box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.62);
+      transition: border-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(122, 186, 255, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 207, 232, 0.11), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .spotlight-card:hover::after {
+        opacity: 1;
+      }
+      .spotlight-card:hover {
+        border-color: rgba(0, 207, 232, 0.44);
+      }
+    }
+
+    .light-card {
+      min-width: 0;
+      background: #ffffff;
+      border: 1px solid rgba(0, 90, 227, 0.14);
+      border-radius: var(--radius-card);
+      box-shadow: 0 10px 28px -14px rgba(6, 13, 36, 0.12);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .light-card:hover {
+      border-color: rgba(0, 90, 227, 0.32);
+      box-shadow: 0 14px 34px -14px rgba(0, 90, 227, 0.18);
+    }
+
+    /* Feixe Orbital */
+    .orbital-shell {
+      position: relative;
+      padding: 2px;
+      border-radius: 22px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        rgba(77, 163, 255, 0.2) 0deg,
+        rgba(0, 90, 227, 0.85) 65deg,
+        #00cfe8 115deg,
+        #4ade80 155deg,
+        rgba(77, 163, 255, 0.2) 215deg,
+        rgba(77, 163, 255, 0.18) 360deg
+      );
+      animation: borderBeamSpin 8s linear infinite;
+      box-shadow: 0 26px 64px -18px rgba(0, 0, 0, 0.7);
+    }
+
+    .orbital-inner {
+      background: linear-gradient(168deg, #0d1738 0%, #070e24 62%, #09152b 100%);
+      border-radius: 20px;
+      padding: 26px 24px;
+    }
+
+    @keyframes borderBeamSpin {
+      from { --beam-angle: 0deg; }
+      to { --beam-angle: 360deg; }
+    }
+
+    /* =====================================================
+       BOTÕES CTA OFICIAIS (2 PALETAS)
+       ===================================================== */
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 12px 26px;
+      border-radius: var(--radius-cta);
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .cta-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: skewX(-20deg);
+      animation: ctaSheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ctaSheen {
+      0%, 72% { left: -75%; }
+      100% { left: 135%; }
+    }
+
+    .cta-green {
+      background: var(--gradient-cta-green);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 14px 32px -8px rgba(22, 163, 74, 0.55);
+    }
+
+    .cta-green:hover {
+      background: var(--gradient-cta-green-hover);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 18px 38px -6px rgba(34, 197, 94, 0.62);
+    }
+
+    .cta-electric {
+      background: var(--gradient-cta-electric);
+      border: 1px solid rgba(122, 186, 255, 0.62);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 14px 32px -8px rgba(0, 90, 227, 0.58);
+    }
+
+    .cta-electric:hover {
+      background: var(--gradient-cta-electric-hover);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 18px 40px -6px rgba(0, 90, 227, 0.66), 0 0 22px rgba(0, 207, 232, 0.3);
+    }
+
+    .cta-main {
+      position: relative;
+      z-index: 1;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .cta-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
+    }
+
+    .cta-btn:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    /* Micro botões utilitários */
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(77, 163, 255, 0.28);
+      background: rgba(0, 90, 227, 0.14);
+      color: #e6f0ff;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      background: rgba(0, 90, 227, 0.3);
+      border-color: #00cfe8;
+      color: #ffffff;
+    }
+
+    .sec-light-bg .mini-btn {
+      background: #eef4ff;
+      border-color: rgba(0, 90, 227, 0.22);
+      color: #003ea8;
+    }
+
+    .sec-light-bg .mini-btn:hover {
+      background: #005ae3;
+      border-color: #005ae3;
+      color: #ffffff;
+    }
+
+    .mini-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       00 · CAPA (HERO)
+       ===================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5.2vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 18.5px);
+      line-height: 1.52;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta-row .cta-btn {
+      flex: 1 1 210px;
+      max-width: 280px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #a8bedd;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-id-card {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .hero-id-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(77, 163, 255, 0.18);
+      margin-bottom: 18px;
+    }
+
+    .hero-avatar-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #005ae3, #00cfe8, #28c76f);
+      flex-shrink: 0;
+    }
+
+    .hero-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 2px solid #040712;
+    }
+
+    .hero-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .verified-svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .hero-handle {
+      font-size: 13px;
+      color: #7abaff;
+      font-weight: 600;
+    }
+
+    .hero-role-tag {
+      font-size: 12px;
+      color: #cdd6e6;
+      margin-top: 2px;
+    }
+
+    .hero-swatch-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .hero-swatch-chip {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .hero-swatch-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+    }
+
+    .hero-spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(4, 7, 18, 0.56);
+      border: 1px solid rgba(77, 163, 255, 0.12);
+    }
+
+    .hero-spec-key {
+      color: #9eb4d6;
+      font-weight: 600;
+    }
+
+    .hero-spec-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    /* =====================================================
+       GRIDS REUTILIZÁVEIS
+       ===================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .grid-2 > *, .grid-3 > *, .grid-4 > * {
+      min-width: 0;
+    }
+
+    /* =====================================================
+       01 · ESSÊNCIA & POSICIONAMENTO
+       ===================================================== */
+    .manifesto-box {
+      padding: 28px 26px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #060d24 0%, #0b132e 55%, #070d24 100%);
+      color: #ffffff;
+      border: 1px solid rgba(77, 163, 255, 0.28);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 44px -20px rgba(6, 13, 36, 0.45);
+    }
+
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.4vw, 36px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    .manifesto-sub {
+      color: #cdd6e6;
+      font-size: 15.5px;
+      max-width: 720px;
+    }
+
+    .pillar-card {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef4ff;
+      border: 1px solid rgba(0, 90, 227, 0.2);
+      color: #005ae3;
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .pillar-desc {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-dark-muted);
+    }
+
+    .eco-strip {
+      margin-top: 22px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .eco-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .eco-item {
+      padding-left: 14px;
+      border-left: 3px solid #005ae3;
+    }
+
+    .eco-item.is-cyan { border-left-color: #0088cc; }
+    .eco-item.is-green { border-left-color: #16a34a; }
+
+    .eco-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #005ae3;
+      margin-bottom: 4px;
+    }
+
+    .eco-item.is-green .eco-label { color: #0c783b; }
+
+    .eco-value {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .eco-note {
+      font-size: 13px;
+      color: var(--text-dark-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================
+       02 · MARCA & LOGOTIPOS SVG
+       ===================================================== */
+    .logo-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .logo-stage {
+      min-height: 158px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      position: relative;
+    }
+
+    .logo-stage.bg-dark-stage {
+      background: #040712;
+      background-image: radial-gradient(rgba(122, 186, 255, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .logo-stage.bg-light-stage {
+      background: #ffffff;
+      background-image: radial-gradient(rgba(0, 90, 227, 0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .logo-stage.bg-blue-stage {
+      background: linear-gradient(135deg, #003594 0%, #005ae3 55%, #003ea8 100%);
+    }
+
+    .logo-meta {
+      padding: 15px 18px;
+      border-top: 1px solid rgba(77, 163, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(7, 13, 36, 0.92);
+    }
+
+    .logo-meta-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .logo-meta-sub {
+      font-size: 12px;
+      color: #9eb4d6;
+    }
+
+    .logo-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clearspace-box {
+      margin-top: 22px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .clearspace-box {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .clearspace-diagram {
+      padding: 26px;
+      border-radius: 14px;
+      background: #040712;
+      border: 1px dashed rgba(0, 207, 232, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .clearspace-inner {
+      border: 1px solid rgba(77, 163, 255, 0.4);
+      padding: 16px 24px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cs-tag {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #00cfe8;
+      background: #040712;
+      padding: 0 5px;
+    }
+
+    /* =====================================================
+       03 · SISTEMA DE CORES & CONTRASTE WCAG
+       ===================================================== */
+    .ratio-bar-wrap {
+      padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+
+    .ratio-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(6, 13, 36, 0.14);
+      margin: 12px 0 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ratio-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 8px;
+    }
+
+    .ratio-legend {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-dark-muted);
+    }
+
+    @media (min-width: 768px) {
+      .ratio-legend {
+        grid-template-columns: 6fr 3fr 1.8fr;
+      }
+    }
+
+    .color-group-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .color-group-hint {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .swatch-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-color {
+      height: 86px;
+      width: 100%;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: none;
+      text-align: left;
+      transition: filter 0.15s ease;
+    }
+
+    .swatch-color:hover {
+      filter: brightness(1.06);
+    }
+
+    .swatch-color.has-light-border {
+      border-bottom: 1px solid rgba(6, 13, 36, 0.08);
+    }
+
+    .swatch-copy-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .swatch-body {
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .swatch-name {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .swatch-role {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    .swatch-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .tok-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #dbe4f0;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tok-chip:hover {
+      background: #005ae3;
+      color: #ffffff;
+      border-color: #005ae3;
+    }
+
+    /* Matriz WCAG */
+    .wcag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .wcag-item {
+      border-radius: 13px;
+      padding: 13px 14px;
+      border: 1px solid rgba(6, 13, 36, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wcag-sample {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .wcag-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .wcag-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .wcag-pass { background: #dcfce7; color: #14532d; }
+    .wcag-warn { background: #fef3c7; color: #78350f; }
+    .wcag-fail { background: #fee2e2; color: #7f1d1d; }
+
+    /* =====================================================
+       04 · GRADIENTES & ATMOSFERA
+       ===================================================== */
+    .grad-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .grad-preview {
+      height: 82px;
+      width: 100%;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 10px 12px;
+    }
+
+    .grad-body {
+      padding: 15px 17px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .grad-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .grad-stops {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #7abaff;
+    }
+
+    .grad-use {
+      font-size: 12.5px;
+      color: #cdd6e6;
+      margin-bottom: 6px;
+    }
+
+    .atmo-box {
+      height: 118px;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* =====================================================
+       05 · TIPOGRAFIA & PLAYGROUND
+       ===================================================== */
+    .type-specimen-card {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .type-big-aa {
+      font-size: 64px;
+      line-height: 1;
+      color: var(--text-dark);
+      letter-spacing: -0.035em;
+    }
+
+    .type-alpha {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #334155;
+      word-break: break-word;
+    }
+
+    .weight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .weight-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #f1f6ff;
+      border: 1px solid rgba(0, 90, 227, 0.18);
+      color: #060d24;
+    }
+
+    .type-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f5f9ff;
+      border-left: 3px solid #005ae3;
+      color: #1e293b;
+    }
+
+    .scale-table-wrap {
+      overflow-x: auto;
+      margin-top: 22px;
+    }
+
+    table.scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 13.5px;
+    }
+
+    table.scale-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #475569;
+      padding: 12px 16px;
+      border-bottom: 1px solid #dbe4f0;
+      background: #f8fbff;
+    }
+
+    table.scale-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #e7effd;
+      color: #060d24;
+      vertical-align: middle;
+    }
+
+    table.scale-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Playground tipográfico */
+    .playground-card {
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .playground-controls {
+      padding: 14px 18px;
+      background: #f8fbff;
+      border-bottom: 1px solid #dbe4f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      background: #e7effd;
+      gap: 2px;
+    }
+
+    .seg-group.on-dark {
+      background: rgba(17, 27, 56, 0.85);
+      border: 1px solid rgba(77, 163, 255, 0.22);
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-group.on-dark .seg-btn {
+      color: #a8bedd;
+    }
+
+    .seg-btn.is-active {
+      background: #005ae3;
+      color: #ffffff;
+    }
+
+    .playground-stage {
+      padding: 32px 26px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .playground-stage.pg-dark {
+      background: #040712;
+      background-image: radial-gradient(rgba(122, 186, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #ffffff;
+    }
+
+    .playground-stage.pg-light {
+      background: #ffffff;
+      background-image: radial-gradient(rgba(0, 90, 227, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #060d24;
+    }
+
+    .pg-editable-h {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      font-size: 36px;
+      outline: none;
+      margin-bottom: 12px;
+      border-radius: 8px;
+    }
+
+    .pg-editable-p {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.48;
+      letter-spacing: -0.005em;
+      font-size: 17.5px;
+      outline: none;
+      max-width: 680px;
+      border-radius: 8px;
+    }
+
+    .pg-dark .pg-editable-p { color: #cdd6e6; }
+    .pg-light .pg-editable-p { color: #334155; }
+
+    /* =====================================================
+       06 · COMPONENTES UI & MICRO-ESTILOS
+       ===================================================== */
+    .comp-lab {
+      border-radius: 20px;
+      padding: 26px 22px;
+      border: 1px solid rgba(77, 163, 255, 0.24);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .comp-lab.mode-dark {
+      background: #060c1f;
+      background-image: radial-gradient(rgba(122, 186, 255, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #ffffff;
+    }
+
+    .comp-lab.mode-light {
+      background: #ffffff;
+      background-image: radial-gradient(rgba(0, 90, 227, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #060d24;
+    }
+
+    .price-final-demo {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      background: var(--gradient-price-green);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .radius-chip-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+
+    .radius-visual {
+      width: 56px;
+      height: 44px;
+      background: rgba(0, 90, 227, 0.26);
+      border: 2px solid #00cfe8;
+    }
+
+    /* =====================================================
+       07 · APLICAÇÕES DE PERFIL & SOCIAL MEDIA
+       ===================================================== */
+    .ig-phone {
+      background: #040712;
+      color: #ffffff;
+      border-radius: 26px;
+      border: 2px solid rgba(77, 163, 255, 0.28);
+      padding: 20px 18px 22px;
+      box-shadow: 0 24px 56px -22px rgba(6, 13, 36, 0.55);
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .ig-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .ig-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .ig-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #005ae3 0%, #00cfe8 65%, #28c76f 100%);
+      flex-shrink: 0;
+    }
+
+    .ig-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #040712;
+      display: block;
+    }
+
+    .ig-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .ig-stat-num {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ig-stat-lbl {
+      font-size: 11px;
+      color: #a8bedd;
+    }
+
+    .ig-bio-block {
+      font-size: 13px;
+      line-height: 1.46;
+      color: #e6f0ff;
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    .ig-highlights-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(77, 163, 255, 0.14);
+    }
+
+    .ig-hl {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .ig-hl-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #070d24;
+      border: 1.5px solid rgba(77, 163, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-hl-name {
+      font-size: 9.5px;
+      color: #cdd6e6;
+      line-height: 1.15;
+    }
+
+    .hl-download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .hl-download-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hl-dl-card {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    /* Mockups de Carrossel 4:5 */
+    .slide-45 {
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 18px 40px -18px rgba(6, 13, 36, 0.35);
+    }
+
+    .slide-top-line {
+      height: 4px;
+      width: 100%;
+      background: var(--gradient-top-accent);
+      flex-shrink: 0;
+    }
+
+    .slide-inner {
+      flex: 1;
+      padding: 20px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      padding-top: 10px;
+    }
+
+    /* Reels 9:16 compact preview */
+    .reels-frame {
+      border-radius: 20px;
+      background: linear-gradient(165deg, #070d24 0%, #040712 100%);
+      border: 1.5px solid rgba(77, 163, 255, 0.3);
+      padding: 22px 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    /* =====================================================
+       08 · TOM DE VOZ & FAÇA / NÃO FAÇA
+       ===================================================== */
+    .do-dont-card {
+      padding: 22px 20px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .do-card {
+      background: linear-gradient(165deg, rgba(12, 120, 59, 0.16) 0%, rgba(8, 14, 34, 0.95) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.34);
+    }
+
+    .dont-card {
+      background: linear-gradient(165deg, rgba(255, 107, 107, 0.13) 0%, rgba(8, 14, 34, 0.95) 100%);
+      border: 1px solid rgba(255, 107, 107, 0.34);
+    }
+
+    .dd-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #d6e2f5;
+    }
+
+    .dd-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.46;
+    }
+
+    .dd-badge {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .dd-badge.ok { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+    .dd-badge.no { background: rgba(255, 107, 107, 0.2); color: #ff6b6b; }
+
+    /* =====================================================
+       09 · CENTRAL COPIAR & COLAR (CODE BLOCKS)
+       ===================================================== */
+    .code-panel {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #040712;
+      border: 1px solid rgba(0, 90, 227, 0.26);
+      box-shadow: 0 20px 44px -20px rgba(6, 13, 36, 0.35);
+    }
+
+    .code-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #070d24;
+      border-bottom: 1px solid rgba(77, 163, 255, 0.18);
+    }
+
+    .code-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .code-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #a8bedd;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .code-tab:hover {
+      color: #ffffff;
+      background: rgba(77, 163, 255, 0.1);
+    }
+
+    .code-tab.is-active {
+      background: #005ae3;
+      color: #ffffff;
+      border-color: rgba(122, 186, 255, 0.45);
+    }
+
+    pre.code-pre {
+      margin: 0;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: #e6f0ff;
+      overflow-x: auto;
+      max-height: 460px;
+      overflow-y: auto;
+      white-space: pre;
+    }
+
+    /* =====================================================
+       RODAPÉ
+       ===================================================== */
+    footer.brand-footer {
+      background: var(--bg-footer);
+      color: #a8bedd;
+      padding: 44px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(77, 163, 255, 0.14);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .footer-sub {
+      font-size: 13.5px;
+      color: #7abaff;
+      margin-bottom: 14px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(205, 214, 230, 0.56);
+    }
+
+    /* =====================================================
+       TOAST GLOBAL DE CÓPIA
+       ===================================================== */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 2000;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #070d24;
+      color: #ffffff;
+      border: 1px solid rgba(74, 222, 128, 0.6);
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.7), 0 0 18px rgba(40, 199, 111, 0.25);
+      font-size: 13px;
+      font-weight: 700;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .toast.is-open {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .anim-paused,
+    .anim-paused::before,
+    .anim-paused .ticker-track {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track, .cta-btn::before, .orbital-shell { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media print {
+      .sidebar, .mobile-header, .top-accent-line, .scroll-progress-track, .toast, .ticker-wrap, .mini-btn, .cta-btn::before {
+        display: none !important;
+      }
+      .main-col {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding-top: 0 !important;
+      }
+      section.brand-sec {
+        padding: 28px 18px !important;
+        break-inside: avoid-page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Linha luminosa fixa no topo (4px) + progresso de leitura -->
+  <div class="top-accent-line" aria-hidden="true"></div>
+  <div class="scroll-progress-track" id="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header Sticky Mobile / Tablet -->
+  <header class="mobile-header">
+    <div class="mobile-header-top">
+      <a href="#capa" class="mobile-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#005ae3"/>
+          <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="mobile-brand-text">Kaique Giongo</span>
+        <span class="mobile-brand-badge">v1.0</span>
+      </a>
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-copy-btn" data-copy-prompt>Copiar Prompt IA</button>
+      </div>
+    </div>
+    <nav class="mobile-pills" aria-label="Navegação do manual">
+      <a href="#capa" class="mobile-pill is-active">00 Capa</a>
+      <a href="#essencia" class="mobile-pill">01 Essência</a>
+      <a href="#marca" class="mobile-pill">02 Marca</a>
+      <a href="#cores" class="mobile-pill">03 Cores</a>
+      <a href="#gradientes" class="mobile-pill">04 Gradientes</a>
+      <a href="#tipografia" class="mobile-pill">05 Tipografia</a>
+      <a href="#componentes" class="mobile-pill">06 Componentes</a>
+      <a href="#perfil" class="mobile-pill">07 Perfil</a>
+      <a href="#voz" class="mobile-pill">08 Voz &amp; Regras</a>
+      <a href="#tokens" class="mobile-pill">09 Tokens</a>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Fixa Desktop -->
+    <aside class="sidebar" aria-label="Sumário do Design System">
+      <a href="#capa" class="sidebar-brand">
+        <svg class="sidebar-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#005ae3"/>
+          <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="sidebar-brand-title">Kaique Giongo</div>
+          <div class="sidebar-brand-sub">Design System · Marca</div>
+        </div>
+      </a>
+
+      <div class="sidebar-group-label">Fundamentos</div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a href="#capa" class="nav-link is-active"><span class="nav-num">00</span>Capa &amp; Visão Geral</a>
+        <a href="#essencia" class="nav-link"><span class="nav-num">01</span>Essência da Marca</a>
+        <a href="#marca" class="nav-link"><span class="nav-num">02</span>Marca &amp; SVGs</a>
+        <a href="#cores" class="nav-link"><span class="nav-num">03</span>Cores &amp; Contraste</a>
+        <a href="#gradientes" class="nav-link"><span class="nav-num">04</span>Gradientes &amp; Texturas</a>
+        <a href="#tipografia" class="nav-link"><span class="nav-num">05</span>Tipografia</a>
+
+        <div class="sidebar-group-label" style="margin-top:8px;">Aplicação</div>
+        <a href="#componentes" class="nav-link"><span class="nav-num">06</span>Componentes UI</a>
+        <a href="#perfil" class="nav-link"><span class="nav-num">07</span>Perfil &amp; Social Media</a>
+        <a href="#voz" class="nav-link"><span class="nav-num">08</span>Voz &amp; Regras de Uso</a>
+        <a href="#tokens" class="nav-link"><span class="nav-num">09</span>Central Copiar &amp; Colar</a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button type="button" class="side-btn side-btn-primary" data-copy-prompt>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar Prompt IA
+        </button>
+        <button type="button" class="side-btn side-btn-ghost" onclick="window.print()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir / Salvar PDF
+        </button>
+      </div>
+      <div class="sidebar-version">v1.0 · <span class="js-month-year">Dez/2026</span></div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-col">
+
+      <!-- ===================================================
+           00 · CAPA (HERO)
+           =================================================== -->
+      <section id="capa" class="brand-sec sec-dark-bg">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="sec-eyebrow">
+                <span class="sec-eyebrow-dot"></span>
+                Brand Book &amp; Design System · v1.0
+              </div>
+              <h1 class="hero-title">
+                Identidade Visual oficial da marca <span class="circled-word">Kaique</span> <span class="hero-highlight-pill">Giongo.</span>
+              </h1>
+              <p class="hero-sub">
+                Sistema visual completo para <span class="txt-highlight">perfil, conteúdo, criativos e páginas de alta conversão</span>. Todos os códigos HEX, gradientes, fontes, SVGs, bios e tokens prontos para <strong>copiar e colar em 1 clique</strong>.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#cores" class="cta-btn cta-green">
+                  <span class="cta-main">Explorar o Manual <span class="cta-arrow" aria-hidden="true">→</span></span>
+                  <span class="cta-sub">10 capítulos · Clique e copie</span>
+                </a>
+                <button type="button" class="cta-btn cta-electric" data-copy-prompt>
+                  <span class="cta-main">Copiar Prompt IA <span class="cta-arrow" aria-hidden="true">→</span></span>
+                  <span class="cta-sub">Brief completo para IA / Canva</span>
+                </button>
+              </div>
+
+              <div class="hero-meta-strip">
+                <span class="hero-meta-item">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00cfe8" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Atualizado em <span class="js-month-year">Dez/2026</span>
+                </span>
+                <span class="hero-meta-item">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4da3ff" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 4v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V7l8-4z"/></svg>
+                  Contraste WCAG validado
+                </span>
+                <span class="hero-meta-item">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4ade80" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  SVGs &amp; Tokens exportáveis
+                </span>
+              </div>
+            </div>
+
+            <!-- Cartão Orbital Resumo da Marca -->
+            <div class="hero-id-card">
+              <div class="orbital-shell js-anim-observe">
+                <div class="orbital-inner">
+                  <div class="hero-id-head">
+                    <div class="hero-avatar-ring">
+                      <img src="./author.webp" alt="Kaique Giongo" width="500" height="500" loading="eager" fetchpriority="high">
+                    </div>
+                    <div>
+                      <div class="hero-name-row">
+                        <span class="hero-name">Kaique Giongo</span>
+                        <svg class="verified-svg" viewBox="-1 -1 42 42" fill="none" aria-label="Verificado" role="img">
+                          <path d="M34.36 15.33 C40.14 18.39 40.14 21.61 34.36 24.67 C37.24 30.53 35.34 33.14 28.88 32.22 C27.76 38.65 24.69 39.65 20.00 35.10 C15.31 39.65 12.24 38.65 11.12 32.22 C4.66 33.14 2.76 30.53 5.64 24.67 C-0.14 21.61 -0.14 18.39 5.64 15.33 C2.76 9.47 4.66 6.86 11.12 7.78 C12.24 1.35 15.31 0.35 20.00 4.90 C24.69 0.35 27.76 1.35 28.88 7.78 C35.34 6.86 37.24 9.47 34.36 15.33Z" fill="#0095F6"/>
+                          <path d="M12.8 20.4l4.7 4.7 10-10.2" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <div class="hero-handle">@kaique.giongo</div>
+                      <div class="hero-role-tag">Low Ticket de Concursos</div>
+                    </div>
+                  </div>
+
+                  <div class="hero-swatch-bar" title="Clique em uma cor para copiar o HEX">
+                    <button type="button" class="hero-swatch-chip" style="background:#040712;" data-copy="#040712" aria-label="Copiar #040712"></button>
+                    <button type="button" class="hero-swatch-chip" style="background:#005AE3;" data-copy="#005AE3" aria-label="Copiar #005AE3"></button>
+                    <button type="button" class="hero-swatch-chip" style="background:#4DA3FF;" data-copy="#4DA3FF" aria-label="Copiar #4DA3FF"></button>
+                    <button type="button" class="hero-swatch-chip" style="background:#00CFE8;" data-copy="#00CFE8" aria-label="Copiar #00CFE8"></button>
+                    <button type="button" class="hero-swatch-chip" style="background:#28C76F;" data-copy="#28C76F" aria-label="Copiar #28C76F"></button>
+                  </div>
+
+                  <div class="hero-spec-list">
+                    <div class="hero-spec-row">
+                      <span class="hero-spec-key">Display</span>
+                      <span class="hero-spec-val">Space Grotesk · 700–800</span>
+                    </div>
+                    <div class="hero-spec-row">
+                      <span class="hero-spec-key">Corpo / UI</span>
+                      <span class="hero-spec-val">Plus Jakarta Sans · 400–800</span>
+                    </div>
+                    <div class="hero-spec-row">
+                      <span class="hero-spec-key">Base Dark</span>
+                      <span class="hero-spec-val">#040712 · #0B132E</span>
+                    </div>
+                    <div class="hero-spec-row">
+                      <span class="hero-spec-key">Base Light</span>
+                      <span class="hero-spec-val">#FFFFFF · #E7EFFD</span>
+                    </div>
+                    <div class="hero-spec-row">
+                      <span class="hero-spec-key">Estética</span>
+                      <span class="hero-spec-val">Tech · SaaS · Utmify DNA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Faixa Ticker Oficial -->
+      <div class="ticker-wrap js-anim-observe" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+
+      <!-- ===================================================
+           01 · ESSÊNCIA & POSICIONAMENTO
+           =================================================== -->
+      <section id="essencia" class="brand-sec sec-light-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>01 · Essência da Marca</div>
+            <h2 class="sec-title">Posicionamento &amp; <span class="txt-highlight">DNA Visual</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              A marca <strong>Kaique Giongo</strong> comunica operação real, clareza de dashboard e execução replicável. O visual foge de clichês extravagantes para transmitir confiança técnica e velocidade.
+            </p>
+          </div>
+
+          <div class="manifesto-box on-dark-surface reveal">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#00cfe8;">
+              Mantra Oficial da Marca
+            </div>
+            <div class="manifesto-quote">
+              “Menos teoria, <span class="txt-underline">mais execução</span>.”
+            </div>
+            <p class="manifesto-sub">
+              Cada post, página, criativo ou aula existe para mostrar o que está rodando hoje no campo de batalha — com estética limpa, contraste forte e próximo passo óbvio.
+            </p>
+          </div>
+
+          <div class="grid-4 reveal">
+            <article class="light-card pillar-card">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+              </div>
+              <h3 class="pillar-title">Direto ao Ponto</h3>
+              <p class="pillar-desc">Copy enxuta, sem rodeios e sem jargão vazio. Hierarquia que permite entender a ideia principal em 2 segundos.</p>
+            </article>
+
+            <article class="light-card pillar-card">
+              <div class="pillar-icon" style="color:#0088cc;background:#ecfeff;border-color:rgba(0,136,204,0.22);">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              </div>
+              <h3 class="pillar-title">Prova em Campo</h3>
+              <p class="pillar-desc">Autoridade construída com +20 ofertas ativas, métricas reais e bastidores transparentes — nunca promessas milagrosas.</p>
+            </article>
+
+            <article class="light-card pillar-card">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              </div>
+              <h3 class="pillar-title">Estética Dashboard</h3>
+              <p class="pillar-desc">DNA visual inspirado em SaaS de performance (Dark Navy profundo, azul elétrico, ciano cirúrgico e verde de conversão).</p>
+            </article>
+
+            <article class="light-card pillar-card">
+              <div class="pillar-icon" style="color:#0c783b;background:#ecfdf5;border-color:rgba(22,163,74,0.24);">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </div>
+              <h3 class="pillar-title">Replicável</h3>
+              <p class="pillar-desc">Design modular pensado para escalar rápido em páginas, carrosséis, Reels, anúncios e novas ofertas sem perder unidade.</p>
+            </article>
+          </div>
+
+          <div class="light-card eco-strip reveal">
+            <div class="eco-item">
+              <div class="eco-label">Marca Pessoal (Guarda-Chuva)</div>
+              <div class="eco-value">Kaique Giongo</div>
+              <div class="eco-note">@kaique.giongo · Perfil, conteúdo e autoridade</div>
+            </div>
+            <div class="eco-item is-cyan">
+              <div class="eco-label">Especialidade / Território</div>
+              <div class="eco-value">Low Ticket de Concursos</div>
+              <div class="eco-note">Assinatura: Kaique Giongo · Low Ticket de Concursos</div>
+            </div>
+            <div class="eco-item is-green">
+              <div class="eco-label">Oferta Âncora</div>
+              <div class="eco-value">Desafio Copia e Cola</div>
+              <div class="eco-note">Low Ticket do Mês + Aulas + Grupo VIP no WhatsApp</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           02 · MARCA & ASSINATURAS SVG
+           =================================================== -->
+      <section id="marca" class="brand-sec sec-dark-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>02 · Marca &amp; Assinaturas</div>
+            <h2 class="sec-title">Monograma, Wordmark &amp; <span class="txt-highlight">Ativos SVG</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              Versões vetoriais prontas para colar no <strong>Figma</strong> ou baixar em <code>.svg</code> para subir no <strong>Canva, CapCut e páginas web</strong>. Construídas com a mesma geometria arredondada (<code>rx=22</code>) e traço uniforme (<code>6.8–7px</code>).
+            </p>
+          </div>
+
+          <!-- Grid de Wordmarks -->
+          <div class="grid-2 reveal" style="margin-bottom:20px;">
+            <div class="spotlight-card logo-card">
+              <div class="logo-stage bg-dark-stage" id="svg-wrap-wordmark-dark"></div>
+              <div class="logo-meta">
+                <div>
+                  <div class="logo-meta-title">Assinatura Horizontal · Dark</div>
+                  <div class="logo-meta-sub">Uso principal em fundos #040712 / #0B132E</div>
+                </div>
+                <div class="logo-actions">
+                  <button type="button" class="mini-btn" data-svg-copy="wordmark-dark">Copiar SVG</button>
+                  <button type="button" class="mini-btn" data-svg-dl="wordmark-dark" data-filename="kaique-giongo-logo-dark.svg">Baixar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-card logo-card">
+              <div class="logo-stage bg-light-stage" id="svg-wrap-wordmark-light"></div>
+              <div class="logo-meta">
+                <div>
+                  <div class="logo-meta-title">Assinatura Horizontal · Light</div>
+                  <div class="logo-meta-sub">Uso principal em fundos #FFFFFF / #E7EFFD</div>
+                </div>
+                <div class="logo-actions">
+                  <button type="button" class="mini-btn" data-svg-copy="wordmark-light">Copiar SVG</button>
+                  <button type="button" class="mini-btn" data-svg-dl="wordmark-light" data-filename="kaique-giongo-logo-light.svg">Baixar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid de Monogramas e Símbolo Ecossistema -->
+          <div class="grid-4 reveal">
+            <div class="spotlight-card logo-card">
+              <div class="logo-stage bg-dark-stage" id="svg-wrap-kg-primary"></div>
+              <div class="logo-meta">
+                <div>
+                  <div class="logo-meta-title">Monograma KG · Azul</div>
+                  <div class="logo-meta-sub">Favicon / avatar / app</div>
+                </div>
+                <div class="logo-actions">
+                  <button type="button" class="mini-btn" data-svg-copy="kg-primary">SVG</button>
+                  <button type="button" class="mini-btn" data-svg-dl="kg-primary" data-filename="kg-monograma-azul.svg">↓</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-card logo-card">
+              <div class="logo-stage bg-blue-stage" id="svg-wrap-kg-dark"></div>
+              <div class="logo-meta">
+                <div>
+                  <div class="logo-meta-title">Monograma KG · Dark</div>
+                  <div class="logo-meta-sub">Selo sobre azul / claro</div>
+                </div>
+                <div class="logo-actions">
+                  <button type="button" class="mini-btn" data-svg-copy="kg-dark">SVG</button>
+                  <button type="button" class="mini-btn" data-svg-dl="kg-dark" data-filename="kg-monograma-dark.svg">↓</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-card logo-card">
+              <div class="logo-stage bg-light-stage" id="svg-wrap-kg-mono"></div>
+              <div class="logo-meta">
+                <div>
+                  <div class="logo-meta-title">Monograma KG · Mono</div>
+                  <div class="logo-meta-sub">Marca d’água / impressão</div>
+                </div>
+                <div class="logo-actions">
+                  <button type="button" class="mini-btn" data-svg-copy="kg-mono">SVG</button>
+                  <button type="button" class="mini-btn" data-svg-dl="kg-mono" data-filename="kg-monograma-mono.svg">↓</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-card logo-card">
+              <div class="logo-stage bg-dark-stage" id="svg-wrap-copia-cola"></div>
+              <div class="logo-meta">
+                <div>
+                  <div class="logo-meta-title">Ícone Copia e Cola</div>
+                  <div class="logo-meta-sub">Símbolo oficial do site</div>
+                </div>
+                <div class="logo-actions">
+                  <button type="button" class="mini-btn" data-svg-copy="copia-cola">SVG</button>
+                  <button type="button" class="mini-btn" data-svg-dl="copia-cola" data-filename="icone-copia-e-cola.svg">↓</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Área de Proteção e Redução Mínima -->
+          <div class="spotlight-card clearspace-box reveal">
+            <div class="clearspace-diagram">
+              <span class="cs-tag" style="top:6px;left:50%;transform:translateX(-50%);">0.5× altura (respiro mínimo)</span>
+              <span class="cs-tag" style="bottom:6px;left:50%;transform:translateX(-50%);">0.5×</span>
+              <div class="clearspace-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="42" height="42" aria-hidden="true">
+                  <rect width="100" height="100" rx="22" fill="#005ae3"/>
+                  <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div style="text-align:left;line-height:1.12;">
+                  <div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-0.025em;">Kaique Giongo</div>
+                  <div style="font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#00cfe8;">Low Ticket de Concursos</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <h3 style="font-size:19px;color:#ffffff;">Área de Proteção &amp; Tamanho Mínimo</h3>
+              <p style="font-size:14px;color:#cdd6e6;line-height:1.52;">
+                Preserve uma margem livre equivalente a <strong>metade da altura do monograma (0.5×)</strong> ao redor da assinatura completa. Nunca distorça proporções, aplique sombras borradas pesadas ou troque o ciano por outra cor neon.
+              </p>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px;">
+                <div style="padding:11px 13px;border-radius:10px;background:rgba(4,7,18,0.65);border:1px solid rgba(77,163,255,0.18);">
+                  <div style="font-family:var(--font-mono);font-size:11px;color:#00cfe8;font-weight:700;">MONOGRAMA KG</div>
+                  <div style="font-size:15px;font-weight:800;color:#ffffff;margin-top:2px;">Mín. 16×16 px</div>
+                  <div style="font-size:11.5px;color:#9eb4d6;">Favicon / avatar mini</div>
+                </div>
+                <div style="padding:11px 13px;border-radius:10px;background:rgba(4,7,18,0.65);border:1px solid rgba(77,163,255,0.18);">
+                  <div style="font-family:var(--font-mono);font-size:11px;color:#4da3ff;font-weight:700;">WORDMARK COMPLETO</div>
+                  <div style="font-size:15px;font-weight:800;color:#ffffff;margin-top:2px;">Mín. 140 px larg.</div>
+                  <div style="font-size:11.5px;color:#9eb4d6;">Headers / rodapé / posts</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           03 · SISTEMA DE CORES & CONTRASTE WCAG
+           =================================================== -->
+      <section id="cores" class="brand-sec sec-light-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>03 · Sistema de Cores</div>
+            <h2 class="sec-title">Paleta Oficial &amp; <span class="txt-highlight">Contraste WCAG</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              Clique diretamente no <strong>bloco de cor</strong> ou em qualquer chip (<code>HEX</code>, <code>RGB</code>, <code>var()</code>) para copiar na hora para o Canva, Figma, CapCut ou CSS.
+            </p>
+          </div>
+
+          <!-- Regra 60 / 30 / 10 -->
+          <div class="light-card ratio-bar-wrap reveal">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-family:var(--font-display);font-size:16px;color:var(--text-dark);">Proporção Recomendada (Regra 60 / 30 / 10)</strong>
+              <span style="font-size:12.5px;color:#475569;font-weight:600;">Alternância equilibrada entre Dark Navy e Branco</span>
+            </div>
+            <div class="ratio-bar" aria-label="Proporção 60% base, 30% marca e cards, 10% acentos e conversão">
+              <div class="ratio-seg" style="width:42%;background:#040712;color:#ffffff;">42% Dark</div>
+              <div class="ratio-seg" style="width:18%;background:#ffffff;color:#060d24;border-right:1px solid #dbe4f0;">18% Light</div>
+              <div class="ratio-seg" style="width:18%;background:#0b132e;color:#cdd6e6;">18% Navy</div>
+              <div class="ratio-seg" style="width:12%;background:#005ae3;color:#ffffff;">12%</div>
+              <div class="ratio-seg" style="width:5%;background:#00cfe8;color:#040712;">5%</div>
+              <div class="ratio-seg" style="width:5%;background:#28c76f;color:#040712;">5%</div>
+            </div>
+            <div class="ratio-legend">
+              <div><strong>60% Base:</strong> Dark Navy (<code>#040712</code>) em capas/autoridade ou Branco/Gelo (<code>#FFFFFF</code> / <code>#E7EFFD</code>) em provas e ensino.</div>
+              <div><strong>30% Estrutura:</strong> Cards Navy (<code>#0B132E</code>), Azul Marca (<code>#005AE3</code>) e Azul Brilho (<code>#4DA3FF</code>).</div>
+              <div><strong>10% Acento:</strong> Ciano (<code>#00CFE8</code>) e Verde (<code>#28C76F</code>) só no que importa.</div>
+            </div>
+          </div>
+
+          <!-- Grupos dinâmicos de swatches -->
+          <div id="colors-root" class="reveal"></div>
+
+          <!-- Matriz de Contraste WCAG -->
+          <div style="margin-top:42px;" class="reveal">
+            <h3 class="color-group-title">
+              <span>Matriz de Contraste Validada (WCAG 2.1)</span>
+              <span class="color-group-hint">Calculada matematicamente · AA ≥ 4.5:1 · AAA ≥ 7.0:1</span>
+            </h3>
+            <div class="wcag-grid" id="wcag-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           04 · GRADIENTES & ATMOSFERA
+           =================================================== -->
+      <section id="gradientes" class="brand-sec sec-dark-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>04 · Gradientes &amp; Atmosfera</div>
+            <h2 class="sec-title">Gradientes, Luz &amp; <span class="txt-highlight">Texturas de Fundo</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              O diferencial visual da marca está na profundidade: fundos nunca são chapados. Clique para copiar o código CSS ou os stops exatos para montar no Canva/Figma.
+            </p>
+          </div>
+
+          <div class="grid-3 reveal" id="gradients-grid"></div>
+
+          <!-- 3 Texturas / Atmosferas -->
+          <h3 style="font-size:19px;color:#ffffff;margin:38px 0 14px;" class="reveal">Atmosferas de Seção &amp; Slides</h3>
+          <div class="grid-3 reveal">
+            <div class="spotlight-card" style="padding:14px;">
+              <div class="atmo-box" style="background-color:#040712;background-image:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,90,227,0.28), transparent 72%), radial-gradient(rgba(122,186,255,0.22) 1px, transparent 1px);background-size:100% 100%, 20px 20px;border:1px solid rgba(77,163,255,0.25);">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#00cfe8;">.sec-dark-bg</span>
+                <span style="font-family:var(--font-display);font-size:15px;font-weight:800;color:#ffffff;">Dark Navy + Dot-Grid 28px</span>
+              </div>
+              <p style="font-size:12.5px;color:#cdd6e6;margin-top:10px;line-height:1.45;">
+                Base <code>#040712</code> + pontos <code>rgba(122,186,255,0.14)</code> + brilho radial azul no topo. Ideal para capas, hero e autoridade.
+              </p>
+            </div>
+
+            <div class="spotlight-card" style="padding:14px;">
+              <div class="atmo-box" style="background-color:#ffffff;background-image:radial-gradient(rgba(0,90,227,0.12) 1px, transparent 1px);background-size:18px 18px;border:1px solid #dbe4f0;">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#005ae3;">.sec-light-bg</span>
+                <span style="font-family:var(--font-display);font-size:15px;font-weight:800;color:#060d24;">Branco Aéreo + Dot-Grid 26px</span>
+              </div>
+              <p style="font-size:12.5px;color:#cdd6e6;margin-top:10px;line-height:1.45;">
+                Gradiente <code>#FFFFFF → #F5F9FF → #FFFFFF</code> + pontos <code>rgba(0,90,227,0.06)</code>. Ideal para prints, provas, vídeo e leitura longa.
+              </p>
+            </div>
+
+            <div class="spotlight-card" style="padding:14px;">
+              <div class="atmo-box" style="background:linear-gradient(180deg, #e7effd 0%, #f1f6ff 52%, #e7effd 100%);border:1px solid rgba(0,90,227,0.22);">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#003ea8;">.sec-tint-bg</span>
+                <span style="font-family:var(--font-display);font-size:15px;font-weight:800;color:#060d24;">Azul-Gelo (Separação Clara)</span>
+              </div>
+              <p style="font-size:12.5px;color:#cdd6e6;margin-top:10px;line-height:1.45;">
+                Gradiente <code>#E7EFFD → #F1F6FF → #E7EFFD</code>. Usado quando duas seções claras ficam vizinhas (recebe cards escuros em contraste).
+              </p>
+            </div>
+          </div>
+
+          <!-- Assinatura Linha 4px e Divisória -->
+          <div class="spotlight-card reveal" style="padding:20px 22px;margin-top:20px;display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <strong style="font-size:14px;color:#ffffff;">Linha Luminosa Superior (4px) — usar no topo de sites e capas de carrossel</strong>
+                <button type="button" class="mini-btn" data-copy="linear-gradient(90deg, #003ea8 0%, #005ae3 32%, #00cfe8 70%, #28c76f 100%)">Copiar CSS</button>
+              </div>
+              <div style="height:4px;width:100%;border-radius:999px;background:var(--gradient-top-accent);box-shadow:0 2px 14px rgba(0,207,232,0.5);"></div>
+            </div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                <strong style="font-size:14px;color:#ffffff;">Divisória Luminosa Fina (.section-beam-divider) — transição entre seções</strong>
+                <button type="button" class="mini-btn" data-copy="linear-gradient(90deg, transparent 0%, rgba(0, 90, 227, 0.6) 28%, #00cfe8 50%, rgba(0, 90, 227, 0.6) 72%, transparent 100%)">Copiar CSS</button>
+              </div>
+              <div style="position:relative;height:2px;width:100%;background:rgba(77,163,255,0.14);">
+                <div style="margin:0 auto;width:72%;height:2px;background:linear-gradient(90deg, transparent 0%, rgba(0,90,227,0.6) 28%, #00cfe8 50%, rgba(0,90,227,0.6) 72%, transparent 100%);box-shadow:0 0 14px rgba(0,207,232,0.5);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           05 · TIPOGRAFIA & PLAYGROUND
+           =================================================== -->
+      <section id="tipografia" class="brand-sec sec-light-bg sec-tint-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>05 · Sistema Tipográfico</div>
+            <h2 class="sec-title">Dupla Oficial: <span class="txt-highlight">Geométrica + Legível</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              Apenas <strong>2 famílias gratuitas do Google Fonts</strong> (também nativas no Canva e Figma). <strong>Space Grotesk</strong> entrega personalidade tech nos títulos; <strong>Plus Jakarta Sans</strong> garante leitura veloz no mobile.
+            </p>
+          </div>
+
+          <div class="grid-2 reveal">
+            <!-- Space Grotesk -->
+            <article class="light-card type-specimen-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#005ae3;text-transform:uppercase;letter-spacing:0.08em;">Fonte Primária · Display / Títulos</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="mini-btn" data-copy="Space Grotesk">Copiar nome</button>
+                  <a class="mini-btn" href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Google Fonts ↗</a>
+                </div>
+              </div>
+              <div class="type-big-aa" style="font-family:var(--font-display);font-weight:700;">Aa Bb 09</div>
+              <div style="font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--text-dark);letter-spacing:-0.025em;">Space Grotesk</div>
+              <p class="type-alpha" style="font-family:var(--font-display);font-weight:700;">
+                ABCDEFGHIJKLM NOPQRSTUVWXYZ<br>
+                abcdefghijklm nopqrstuvwxyz · 0123456789 R$ % →
+              </p>
+              <div class="weight-pills">
+                <span class="weight-pill" style="font-family:var(--font-display);font-weight:700;">Bold 700</span>
+                <span class="weight-pill" style="font-family:var(--font-display);font-weight:800;">ExtraBold 800 (CSS)</span>
+                <span class="weight-pill">line-height: 1.18</span>
+                <span class="weight-pill">tracking: -0.025em</span>
+              </div>
+              <div class="type-note">
+                <strong>Nota prática (Canva/Figma):</strong> o arquivo oficial do Google Fonts entrega até <strong>700 Bold</strong> (no CSS do site o peso 800 é sintetizado pelo navegador). Use sempre <strong>Bold (700)</strong> em peças gráficas.
+              </div>
+            </article>
+
+            <!-- Plus Jakarta Sans -->
+            <article class="light-card type-specimen-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#0088cc;text-transform:uppercase;letter-spacing:0.08em;">Fonte Secundária · Corpo / UI / Botões</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="mini-btn" data-copy="Plus Jakarta Sans">Copiar nome</button>
+                  <a class="mini-btn" href="https://fonts.google.com/specimen/Plus+Jakarta+Sans" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Google Fonts ↗</a>
+                </div>
+              </div>
+              <div class="type-big-aa" style="font-family:var(--font-body);font-weight:800;">Aa Bb 09</div>
+              <div style="font-family:var(--font-body);font-size:24px;font-weight:800;color:var(--text-dark);letter-spacing:-0.01em;">Plus Jakarta Sans</div>
+              <p class="type-alpha" style="font-family:var(--font-body);font-weight:500;">
+                ABCDEFGHIJKLM NOPQRSTUVWXYZ<br>
+                abcdefghijklm nopqrstuvwxyz · 0123456789 R$ % →
+              </p>
+              <div class="weight-pills">
+                <span class="weight-pill" style="font-weight:400;">400 Regular</span>
+                <span class="weight-pill" style="font-weight:500;">500 Medium</span>
+                <span class="weight-pill" style="font-weight:600;">600 SemiBold</span>
+                <span class="weight-pill" style="font-weight:700;">700 Bold</span>
+                <span class="weight-pill" style="font-weight:800;">800 ExtraBold</span>
+              </div>
+              <div class="type-note" style="border-left-color:#0088cc;">
+                <strong>Reservas em apps (sem upload de .TTF):</strong> Instagram Stories → <em>Modern / Strong</em> (títulos) e <em>Clean</em> (corpo). CapCut → <em>Montserrat Bold</em> / <em>Inter</em> (preferencialmente suba os arquivos <code>.ttf</code> oficiais).
+              </div>
+            </article>
+          </div>
+
+          <!-- Tabela de Escala Web & Social -->
+          <div class="light-card scale-table-wrap reveal">
+            <table class="scale-table">
+              <thead>
+                <tr>
+                  <th>Nível / Uso</th>
+                  <th>Família &amp; Peso</th>
+                  <th>Web (Mobile / Desk)</th>
+                  <th>Post 1080×1350</th>
+                  <th>Entrelinha / Tracking</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Eyebrow / Tag</strong></td>
+                  <td>Plus Jakarta Sans · 700 (CAPS)</td>
+                  <td><code>11–12.5px</code></td>
+                  <td><code>22–26px</code></td>
+                  <td><code>1.2 · +0.08em</code></td>
+                </tr>
+                <tr>
+                  <td><strong>H1 · Capa / Hero</strong></td>
+                  <td>Space Grotesk · 700–800</td>
+                  <td><code>23–48px</code></td>
+                  <td><code>68–84px</code></td>
+                  <td><code>1.14 · -0.025em</code></td>
+                </tr>
+                <tr>
+                  <td><strong>H2 · Seção / Slide</strong></td>
+                  <td>Space Grotesk · 700–800</td>
+                  <td><code>27–38px</code></td>
+                  <td><code>52–62px</code></td>
+                  <td><code>1.18 · -0.025em</code></td>
+                </tr>
+                <tr>
+                  <td><strong>H3 · Subtítulo / Card</strong></td>
+                  <td>Space Grotesk · 700</td>
+                  <td><code>19–22px</code></td>
+                  <td><code>34–40px</code></td>
+                  <td><code>1.22 · -0.02em</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Corpo / Leitura</strong></td>
+                  <td>Plus Jakarta Sans · 400–500</td>
+                  <td><code>16–18px</code></td>
+                  <td><code>28–34px</code></td>
+                  <td><code>1.48 · -0.005em</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Botão CTA (1ª linha)</strong></td>
+                  <td>Plus Jakarta Sans · 800 (CAPS)</td>
+                  <td><code>14.5–18px</code></td>
+                  <td><code>28–32px</code></td>
+                  <td><code>1.15 · +0.02em</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Rodapé / @arroba</strong></td>
+                  <td>Plus Jakarta Sans · 500–600</td>
+                  <td><code>12–13.5px</code></td>
+                  <td><code>20–24px</code></td>
+                  <td><code>1.4 · 0em</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Playground Interativo -->
+          <div class="light-card playground-card reveal">
+            <div class="playground-controls">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <strong style="font-family:var(--font-display);font-size:14px;color:var(--text-dark);">Playground Tipográfico</strong>
+                <span style="font-size:12px;color:#475569;">Clique no texto abaixo para editar ao vivo</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <label style="font-size:12px;font-weight:700;color:#334155;display:inline-flex;align-items:center;gap:7px;">
+                  Tamanho H1
+                  <input id="pg-size" type="range" min="24" max="54" value="36" style="accent-color:#005ae3;width:92px;">
+                  <span id="pg-size-val" style="font-family:var(--font-mono);font-size:11.5px;min-width:34px;">36px</span>
+                </label>
+                <div class="seg-group" role="group" aria-label="Tema do playground">
+                  <button type="button" class="seg-btn is-active" data-pg-theme="dark">Dark</button>
+                  <button type="button" class="seg-btn" data-pg-theme="light">Light</button>
+                </div>
+              </div>
+            </div>
+            <div class="playground-stage pg-dark" id="playground-stage">
+              <div class="pg-editable-h" id="pg-h" contenteditable="true" spellcheck="false">
+                Se você sabe copiar e colar, você consegue executar com consistência.
+              </div>
+              <div class="pg-editable-p" contenteditable="true" spellcheck="false">
+                Aqui eu não falo de teoria. Compartilho os bastidores reais das mais de 20 ofertas ativas no nicho de concursos públicos — páginas, criativos, tráfego no Meta Ads e métricas na Utmify.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           06 · COMPONENTES UI & MICRO-ESTILOS
+           =================================================== -->
+      <section id="componentes" class="brand-sec sec-dark-bg">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:36px;" class="reveal">
+            <div class="sec-head" style="margin-bottom:0;">
+              <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>06 · Micro-Estilos &amp; UI</div>
+              <h2 class="sec-title">Componentes &amp; <span class="txt-highlight">Assinaturas Visuais</span></h2>
+              <div class="headline-divider"></div>
+              <p class="sec-lead">
+                Alterne entre fundo <strong>Dark</strong> e <strong>Light</strong> para ver exatamente como cada destaque tipográfico adapta o contraste.
+              </p>
+            </div>
+            <div class="seg-group on-dark" role="group" aria-label="Alternar fundo do laboratório de componentes">
+              <button type="button" class="seg-btn is-active" data-lab-mode="dark">Fundo Escuro (#040712)</button>
+              <button type="button" class="seg-btn" data-lab-mode="light">Fundo Claro (#FFFFFF)</button>
+            </div>
+          </div>
+
+          <!-- Destaques Tipográficos -->
+          <div class="comp-lab mode-dark reveal" id="comp-lab">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.7;margin-bottom:14px;">
+              4 Destaques Tipográficos (alterne para manter ritmo — nunca todos na mesma linha)
+            </div>
+            <div class="grid-2" style="gap:18px;">
+              <div style="padding:18px;border-radius:14px;border:1px solid rgba(77,163,255,0.22);">
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;margin-bottom:8px;">
+                  Palavra <span class="circled-word">circulada</span>
+                </div>
+                <div style="font-size:12.5px;opacity:0.8;">
+                  Contorno oval <code>2.5px</code> · <code>#00CFE8</code> no escuro / <code>#005AE3</code> no claro. Se seguida de vírgula, adicione <code>margin-right: 0.16em</code>.
+                </div>
+              </div>
+
+              <div style="padding:18px;border-radius:14px;border:1px solid rgba(77,163,255,0.22);">
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;margin-bottom:8px;">
+                  Sublinhado <span class="txt-underline">orgânico</span>
+                </div>
+                <div style="font-size:12.5px;opacity:0.8;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <span>Curva SVG inline em <code>#00CFE8</code> / <code>#005AE3</code>.</span>
+                  <span style="display:inline-flex;gap:5px;">
+                    <button type="button" class="mini-btn" data-svg-copy="underline-dark" style="color:#ffffff;background:#005ae3;border-color:#4da3ff;">SVG Dark</button>
+                    <button type="button" class="mini-btn" data-svg-copy="underline-light" style="color:#ffffff;background:#003ea8;border-color:#4da3ff;">SVG Light</button>
+                  </span>
+                </div>
+              </div>
+
+              <div style="padding:18px;border-radius:14px;border:1px solid rgba(77,163,255,0.22);">
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;margin-bottom:8px;">
+                  Faixa <span class="hero-highlight-pill">highlight pill</span>
+                </div>
+                <div style="font-size:12.5px;opacity:0.8;">
+                  Gradiente <code>#4DA3FF → #00CFE8</code> com texto <code>#040712</code> (contraste AAA 10.62:1) e cantos <code>8–10px</code>.
+                </div>
+              </div>
+
+              <div style="padding:18px;border-radius:14px;border:1px solid rgba(77,163,255,0.22);">
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;margin-bottom:8px;">
+                  Texto em <span class="txt-highlight">gradiente</span>
+                </div>
+                <div style="font-size:12.5px;opacity:0.8;">
+                  Dark: <code>#4DA3FF → #00CFE8</code> · Light: <code>#003EA8 → #005AE3 → #0088CC</code> (garante legibilidade no branco).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 Paletas de CTA + Semântica de Preço -->
+          <div class="grid-3 reveal" style="margin-top:20px;">
+            <div class="spotlight-card" style="padding:22px;display:flex;flex-direction:column;gap:14px;">
+              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#4ade80;text-transform:uppercase;">CTA 01 · .cta-green</div>
+              <button type="button" class="cta-btn cta-green" style="width:100%;" data-copy="linear-gradient(135deg, #0c783b 0%, #16a34a 52%, #0a6833 100%)">
+                <span class="cta-main">QUERO COMEÇAR <span class="cta-arrow">→</span></span>
+                <span class="cta-sub">Pagamento Único · Acesso Vitalício</span>
+              </button>
+              <p style="font-size:13px;color:#cdd6e6;line-height:1.48;">
+                <strong>Onde usar:</strong> Hero principal, todas as seções/slides claros e página de obrigado. Assinatura dominante de conversão.
+              </p>
+            </div>
+
+            <div class="spotlight-card" style="padding:22px;display:flex;flex-direction:column;gap:14px;">
+              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#4da3ff;text-transform:uppercase;">CTA 02 · .cta-electric</div>
+              <button type="button" class="cta-btn cta-electric" style="width:100%;" data-copy="linear-gradient(135deg, #003ea8 0%, #005ae3 50%, #008cd6 100%)">
+                <span class="cta-main">ACESSAR AGORA <span class="cta-arrow">→</span></span>
+                <span class="cta-sub">Apenas R$ 10,00 · Acesso Vitalício</span>
+              </button>
+              <p style="font-size:13px;color:#cdd6e6;line-height:1.48;">
+                <strong>Onde usar:</strong> Seções escuras abaixo do Hero e no card de oferta final — evita competir visualmente com o preço verde.
+              </p>
+            </div>
+
+            <div class="spotlight-card" style="padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#00cfe8;text-transform:uppercase;">Semântica de Preço &amp; Status</div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(4,7,18,0.55);">
+                <span style="font-size:13px;color:#cdd6e6;">De <span style="color:#ff6b6b;text-decoration:line-through;font-weight:800;">R$ 794,00</span></span>
+                <span style="font-size:12px;font-weight:800;color:#4ade80;">✓ INCLUSO</span>
+              </div>
+              <div class="price-final-demo">R$ 10,00</div>
+              <p style="font-size:12px;color:#9eb4d6;">
+                Riscado: <code>#FF6B6B</code> · Incluso: <code>#4ADE80</code> · Preço final: gradiente <code>#86EFAC → #28C76F → #16A34A</code>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Escala de Border Radius -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:20px;" class="reveal">
+            <div class="spotlight-card radius-chip-box">
+              <div class="radius-visual" style="border-radius:8px;"></div>
+              <strong style="font-family:var(--font-mono);font-size:13px;color:#ffffff;">8–10px</strong>
+              <span style="font-size:12px;color:#9eb4d6;">Highlight pill / chips</span>
+            </div>
+            <div class="spotlight-card radius-chip-box">
+              <div class="radius-visual" style="border-radius:13px;"></div>
+              <strong style="font-family:var(--font-mono);font-size:13px;color:#ffffff;">13px</strong>
+              <span style="font-size:12px;color:#9eb4d6;">Botões CTA</span>
+            </div>
+            <div class="spotlight-card radius-chip-box">
+              <div class="radius-visual" style="border-radius:18px;"></div>
+              <strong style="font-family:var(--font-mono);font-size:13px;color:#ffffff;">18px</strong>
+              <span style="font-size:12px;color:#9eb4d6;">Cards padrão</span>
+            </div>
+            <div class="spotlight-card radius-chip-box">
+              <div class="radius-visual" style="border-radius:22px;"></div>
+              <strong style="font-family:var(--font-mono);font-size:13px;color:#ffffff;">22px</strong>
+              <span style="font-size:12px;color:#9eb4d6;">Ícone / card orbital</span>
+            </div>
+            <div class="spotlight-card radius-chip-box">
+              <div class="radius-visual" style="border-radius:999px;"></div>
+              <strong style="font-family:var(--font-mono);font-size:13px;color:#ffffff;">999px</strong>
+              <span style="font-size:12px;color:#9eb4d6;">Pills, tags e círculos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           07 · APLICAÇÕES DE PERFIL & SOCIAL MEDIA
+           =================================================== -->
+      <section id="perfil" class="brand-sec sec-light-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>07 · Perfil &amp; Social Media</div>
+            <h2 class="sec-title">Aplicação Real no <span class="txt-highlight">Instagram &amp; Conteúdo</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              Teste as <strong>3 opções de bio</strong> ao vivo no simulador, copie o nome SEO, baixe as <strong>6 capas de destaque em SVG</strong> e siga os modelos de carrossel <code>4:5</code> e legendas de Reels.
+            </p>
+          </div>
+
+          <div class="grid-2 reveal" style="align-items:start;">
+            <!-- Simulador de Perfil Instagram -->
+            <div class="ig-phone">
+              <div class="ig-top-bar">
+                <span style="display:inline-flex;align-items:center;gap:5px;">
+                  kaique.giongo
+                  <svg width="15" height="15" viewBox="-1 -1 42 42" fill="none" aria-hidden="true">
+                    <path d="M34.36 15.33 C40.14 18.39 40.14 21.61 34.36 24.67 C37.24 30.53 35.34 33.14 28.88 32.22 C27.76 38.65 24.69 39.65 20.00 35.10 C15.31 39.65 12.24 38.65 11.12 32.22 C4.66 33.14 2.76 30.53 5.64 24.67 C-0.14 21.61 -0.14 18.39 5.64 15.33 C2.76 9.47 4.66 6.86 11.12 7.78 C12.24 1.35 15.31 0.35 20.00 4.90 C24.69 0.35 27.76 1.35 28.88 7.78 C35.34 6.86 37.24 9.47 34.36 15.33Z" fill="#0095F6"/>
+                    <path d="M12.8 20.4l4.7 4.7 10-10.2" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:#00cfe8;">PREVIEW</span>
+              </div>
+
+              <div class="ig-profile-row">
+                <div class="ig-avatar">
+                  <img src="./author.webp" alt="Avatar Kaique Giongo" width="500" height="500" loading="lazy">
+                </div>
+                <div class="ig-stats">
+                  <div>
+                    <div class="ig-stat-num">+20</div>
+                    <div class="ig-stat-lbl">Ofertas</div>
+                  </div>
+                  <div>
+                    <div class="ig-stat-num">100%</div>
+                    <div class="ig-stat-lbl">Operação</div>
+                  </div>
+                  <div>
+                    <div class="ig-stat-num">VIP</div>
+                    <div class="ig-stat-lbl">Grupo WA</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-weight:800;font-size:13.5px;color:#ffffff;margin-bottom:4px;">Kaique Giongo | Low Ticket de Concursos</div>
+              <div class="ig-bio-block" id="ig-bio-preview"></div>
+              <div style="font-size:12.5px;font-weight:700;color:#4da3ff;margin-bottom:12px;">🔗 kaiquegiongo.com.br/desafio</div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="text-align:center;padding:7px;border-radius:8px;background:#005ae3;color:#ffffff;font-size:12px;font-weight:700;">Seguir</div>
+                <div style="text-align:center;padding:7px;border-radius:8px;background:#0b132e;border:1px solid rgba(77,163,255,0.28);color:#ffffff;font-size:12px;font-weight:700;">Mensagem</div>
+              </div>
+
+              <div class="ig-highlights-row" id="ig-hl-preview"></div>
+            </div>
+
+            <!-- Controles de Bio + Download das 6 Capas de Destaque -->
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="light-card" style="padding:20px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                  <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">Nome de Exibição (SEO)</strong>
+                  <button type="button" class="mini-btn" data-copy="Kaique Giongo | Low Ticket de Concursos">Copiar nome</button>
+                </div>
+                <div style="font-family:var(--font-mono);font-size:12.5px;padding:9px 12px;border-radius:8px;background:#f5f9ff;border:1px solid #dbe4f0;color:#060d24;">
+                  Kaique Giongo | Low Ticket de Concursos
+                </div>
+              </div>
+
+              <div class="light-card" style="padding:20px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                  <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">Opções de Bio Prontas</strong>
+                  <div class="seg-group" role="group" aria-label="Escolher opção de bio">
+                    <button type="button" class="seg-btn is-active" data-bio-idx="0">Opção 1</button>
+                    <button type="button" class="seg-btn" data-bio-idx="1">Opção 2</button>
+                    <button type="button" class="seg-btn" data-bio-idx="2">Opção 3</button>
+                  </div>
+                </div>
+                <div id="bio-label" style="font-size:12px;font-weight:700;color:#005ae3;margin-bottom:6px;"></div>
+                <pre id="bio-text-box" style="font-family:var(--font-body);font-size:13.5px;line-height:1.5;white-space:pre-wrap;padding:12px 14px;border-radius:10px;background:#f5f9ff;border:1px solid #dbe4f0;color:#060d24;margin-bottom:10px;"></pre>
+                <button type="button" class="mini-btn" id="copy-active-bio">Copiar esta Bio</button>
+              </div>
+
+              <div class="light-card" style="padding:20px;">
+                <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">6 Capas de Destaque Oficiais (1080×1080 SVG)</strong>
+                <p style="font-size:12.5px;color:#475569;margin-top:3px;">Baixe cada <code>.svg</code> e suba direto no Canva ou Figma em alta resolução.</p>
+                <div class="hl-download-grid" id="hl-download-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockups de Carrossel 4:5 -->
+          <h3 class="color-group-title reveal" style="margin-top:42px;">
+            <span>Padrão de Carrossel (1080×1350 · 4:5)</span>
+            <span class="color-group-hint">Alternância Dark → Light → Dark</span>
+          </h3>
+          <div class="grid-3 reveal">
+            <!-- Slide 1: Capa Dark -->
+            <div class="slide-45 on-dark-surface" style="background:#040712;background-image:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,90,227,0.28), transparent 72%), radial-gradient(rgba(122,186,255,0.16) 1px, transparent 1px);background-size:100% 100%, 18px 18px;color:#ffffff;">
+              <div class="slide-top-line"></div>
+              <div class="slide-inner">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(0,90,227,0.22);border:1px solid rgba(77,163,255,0.4);color:#7abaff;">SLIDE 01 · CAPA</span>
+                  <span style="font-family:var(--font-mono);font-size:10px;color:#00cfe8;">1/7</span>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-display);font-size:24px;font-weight:800;line-height:1.14;letter-spacing:-0.025em;margin-bottom:10px;">
+                    Por que <span class="circled-word" style="font-size:23px;">concursos</span> é o melhor nicho de <span class="hero-highlight-pill" style="font-size:21px;padding:1px 7px;border-radius:6px;">low ticket.</span>
+                  </div>
+                  <p style="font-size:12px;color:#cdd6e6;line-height:1.45;">Bastidores reais de quem roda +20 ofertas ativas todo mês — sem teoria.</p>
+                </div>
+                <div class="slide-foot" style="border-top:1px solid rgba(77,163,255,0.16);color:#a8bedd;">
+                  <span>@kaique.giongo</span>
+                  <span style="color:#00cfe8;">Arrasta →</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Conteúdo Light / Prova -->
+            <div class="slide-45" style="background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 60%,#ffffff 100%);color:#060d24;border:1px solid #dbe4f0;">
+              <div class="slide-top-line"></div>
+              <div class="slide-inner">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef4ff;border:1px solid rgba(0,90,227,0.2);color:#003ea8;">SLIDE 02 · CONTEÚDO</span>
+                  <span style="font-family:var(--font-mono);font-size:10px;color:#005ae3;">2/7</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-family:var(--font-display);font-size:20px;font-weight:800;line-height:1.18;color:#060d24;">
+                    Demanda <span style="background:var(--gradient-principal-light);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">recorrente</span> o ano inteiro.
+                  </div>
+                  <div style="width:52px;height:3px;border-radius:999px;background:var(--gradient-principal-light);"></div>
+                  <div style="background:#0b132e;color:#ffffff;padding:13px 14px;border-radius:12px;border:1px solid rgba(77,163,255,0.28);font-size:12px;line-height:1.45;">
+                    <div style="font-family:var(--font-mono);font-size:10px;color:#4ade80;font-weight:700;margin-bottom:4px;">● EDITAL PUBLICADO = URGÊNCIA REAL</div>
+                    Você não precisa convencer o aluno a querer passar — o edital já criou o prazo.
+                  </div>
+                </div>
+                <div class="slide-foot" style="border-top:1px solid #e2e8f0;color:#475569;">
+                  <span>@kaique.giongo</span>
+                  <span style="color:#005ae3;">02 / 07 →</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: CTA Final -->
+            <div class="slide-45" style="background:#040712;background-image:radial-gradient(ellipse 80% 50% at 50% 80%, rgba(40,199,111,0.18), transparent 72%), radial-gradient(rgba(122,186,255,0.14) 1px, transparent 1px);background-size:100% 100%, 18px 18px;color:#ffffff;">
+              <div class="slide-top-line"></div>
+              <div class="slide-inner">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(40,199,111,0.16);border:1px solid rgba(74,222,128,0.38);color:#4ade80;">SLIDE FINAL · CTA</span>
+                  <span style="font-family:var(--font-mono);font-size:10px;color:#4ade80;">7/7</span>
+                </div>
+                <div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;">
+                  <div style="font-family:var(--font-display);font-size:21px;font-weight:800;line-height:1.18;">
+                    Quer copiar minha <span style="color:#00cfe8;">oferta do mês?</span>
+                  </div>
+                  <p style="font-size:12px;color:#cdd6e6;line-height:1.45;">Salve este post e comente <strong style="color:#4ade80;">“DESAFIO”</strong> ou acesse o link da bio.</p>
+                  <div style="width:100%;padding:11px 14px;border-radius:10px;background:var(--gradient-cta-green);border:1px solid rgba(74,222,128,0.5);font-size:12px;font-weight:800;letter-spacing:0.02em;">
+                    ACESSE O LINK DA BIO →
+                  </div>
+                </div>
+                <div class="slide-foot" style="border-top:1px solid rgba(77,163,255,0.16);color:#a8bedd;">
+                  <span>Kaique Giongo</span>
+                  <span style="color:#cdd6e6;">Salve &amp; envie</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Padrão de Legendas Reels / CapCut -->
+          <div class="light-card reveal" style="margin-top:22px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:center;">
+            <div class="reels-frame">
+              <div style="display:flex;justify-content:center;">
+                <span style="padding:5px 12px;border-radius:8px;background:linear-gradient(90deg,#4da3ff,#00cfe8);color:#040712;font-family:var(--font-display);font-size:12px;font-weight:800;">
+                  GANCHO FIXO NO TOPO (REELS)
+                </span>
+              </div>
+              <div style="text-align:center;font-family:var(--font-body);font-size:20px;font-weight:800;line-height:1.28;text-shadow:0 3px 12px rgba(0,0,0,0.9);">
+                PARE DE <span style="color:#ff6b6b;">INVENTAR</span> DO ZERO.<br>
+                USE UM <span style="color:#00cfe8;">LOW TICKET</span><br>
+                VALIDADO <span style="color:#4ade80;">HOJE.</span>
+              </div>
+              <div style="text-align:center;font-family:var(--font-mono);font-size:10.5px;color:#9eb4d6;">
+                Safe zone central · Plus Jakarta Sans 800
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <h4 style="font-size:18px;color:var(--text-dark);">Sistema de Legendas (Reels / Shorts / CapCut)</h4>
+              <p style="font-size:14px;color:var(--text-dark-muted);line-height:1.5;">
+                Use sempre a cor certa para guiar o olho em vídeos curtos:
+              </p>
+              <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:#1e293b;">
+                <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#ffffff;border:1px solid #94a3b8;vertical-align:middle;margin-right:7px;"></span><strong>#FFFFFF</strong> — Texto base (com sombra preta suave)</div>
+                <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#00cfe8;vertical-align:middle;margin-right:7px;"></span><strong>#00CFE8</strong> — Conceito-chave, método ou ação</div>
+                <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4ade80;vertical-align:middle;margin-right:7px;"></span><strong>#4ADE80</strong> — Resultado, prova, preço ou sim</div>
+                <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#ff6b6b;vertical-align:middle;margin-right:7px;"></span><strong>#FF6B6B</strong> — Erro, objeção, custo alto ou alerta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           08 · TOM DE VOZ & REGRAS DE USO
+           =================================================== -->
+      <section id="voz" class="brand-sec sec-dark-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>08 · Voz, Nomenclatura &amp; Regras</div>
+            <h2 class="sec-title">Consistência Verbal &amp; <span class="txt-highlight">O que Evitar</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              Diretrizes práticas para manter a mesma identidade tanto na comunicação quanto no design — já alinhadas ao compliance de <strong>Meta Ads e CDC</strong>.
+            </p>
+          </div>
+
+          <div class="grid-2 reveal" style="margin-bottom:20px;">
+            <div class="do-dont-card do-card">
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#4ade80;">✓ Faça assim (Visual &amp; Copy)</div>
+              <ul class="dd-list">
+                <li><span class="dd-badge ok">✓</span><span>Use sempre <strong>#040712</strong> (Dark Navy) com dot-grid sutil no lugar de preto chapado.</span></li>
+                <li><span class="dd-badge ok">✓</span><span>Use <strong>#005AE3 / #003EA8</strong> para destaques e sublinhados sobre fundos claros.</span></li>
+                <li><span class="dd-badge ok">✓</span><span>Mantenha <code>line-height</code> entre <strong>1.45 e 1.52</strong> em textos corridos.</span></li>
+                <li><span class="dd-badge ok">✓</span><span>Fale com nomes padronizados: <strong>“Low Ticket do Mês”</strong>, <strong>“Grupo VIP no WhatsApp”</strong> e <strong>“Kaique Giongo · Low Ticket de Concursos”</strong>.</span></li>
+                <li><span class="dd-badge ok">✓</span><span>Trate valores (ex.: R$ 50/dia) e prazos (2 a 3 dias) como <strong>referência de meta/implementação</strong>.</span></li>
+                <li><span class="dd-badge ok">✓</span><span>Textos de CTA curtos (<strong>≤ 29 caracteres</strong>) com seta <code>→</code> e 1 foco por botão.</span></li>
+              </ul>
+            </div>
+
+            <div class="do-dont-card dont-card">
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:#ff6b6b;">✗ Nunca faça</div>
+              <ul class="dd-list">
+                <li><span class="dd-badge no">✗</span><span>Não use <strong>#000000</strong> chapado, dourado, roxo neon ou gradientes arco-íris.</span></li>
+                <li><span class="dd-badge no">✗</span><span>Não escreva texto <strong>#00CFE8</strong> sobre fundo branco (contraste 1.89:1 — reprovado).</span></li>
+                <li><span class="dd-badge no">✗</span><span>Não use <code>word-spacing</code> negativo nem entrelinha apertada (<code>&lt; 1.4</code>) em parágrafos.</span></li>
+                <li><span class="dd-badge no">✗</span><span>Não misture fontes cursivas, serifadas ou mais de 2 famílias no mesmo material.</span></li>
+                <li><span class="dd-badge no">✗</span><span>Não chame a oferta de “Produto Campeão” ou “Produto do Mês”.</span></li>
+                <li><span class="dd-badge no">✗</span><span>Não prometa ganho garantido nem invente bônus/suporte individual inexistentes.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pílulas de Nomenclatura Oficial -->
+          <div class="spotlight-card reveal" style="padding:22px;">
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:800;color:#ffffff;margin-bottom:12px;">
+              Termos Oficiais (clique para copiar)
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="mini-btn" data-copy="Kaique Giongo · Low Ticket de Concursos">Kaique Giongo · Low Ticket de Concursos</button>
+              <button type="button" class="mini-btn" data-copy="Desafio Copia e Cola">Desafio Copia e Cola</button>
+              <button type="button" class="mini-btn" data-copy="Low Ticket do Mês">Low Ticket do Mês</button>
+              <button type="button" class="mini-btn" data-copy="Grupo VIP no WhatsApp">Grupo VIP no WhatsApp</button>
+              <button type="button" class="mini-btn" data-copy="Menos teoria, mais execução.">Menos teoria, mais execução.</button>
+              <button type="button" class="mini-btn" data-copy="Aqui eu não falo de teoria.">Aqui eu não falo de teoria.</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           09 · CENTRAL COPIAR & COLAR (TOKENS & PROMPT IA)
+           =================================================== -->
+      <section id="tokens" class="brand-sec sec-light-bg">
+        <div class="container">
+          <div class="sec-head reveal">
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>09 · Central Copiar &amp; Colar</div>
+            <h2 class="sec-title">Tokens, Paleta &amp; <span class="txt-highlight">Prompt Mestre</span></h2>
+            <div class="headline-divider"></div>
+            <p class="sec-lead">
+              Escolha o formato abaixo para copiar em 1 clique ou baixar o arquivo pronto (<code>.txt</code>, <code>.css</code>, <code>.json</code>).
+            </p>
+          </div>
+
+          <div class="code-panel reveal">
+            <div class="code-panel-head">
+              <div class="code-tabs" role="tablist" aria-label="Formatos exportáveis">
+                <button type="button" class="code-tab is-active" data-code-tab="prompt">Prompt Mestre IA</button>
+                <button type="button" class="code-tab" data-code-tab="palette">HEX + RGB (Canva)</button>
+                <button type="button" class="code-tab" data-code-tab="css">CSS :root</button>
+                <button type="button" class="code-tab" data-code-tab="json">JSON Tokens</button>
+                <button type="button" class="code-tab" data-code-tab="fonts">Google Fonts HTML</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="mini-btn" id="btn-copy-code" style="background:#005ae3;color:#ffffff;border-color:#4da3ff;">Copiar tudo</button>
+                <button type="button" class="mini-btn" id="btn-dl-code" style="background:rgba(17,27,56,0.9);color:#e6f0ff;border-color:rgba(77,163,255,0.34);">Baixar arquivo</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="code-pre"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rodapé -->
+      <footer class="brand-footer">
+        <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#005ae3"/>
+            <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="footer-brand" style="margin:0;">Kaique Giongo</span>
+        </div>
+        <p class="footer-sub">Design System &amp; Manual de Identidade Visual · v1.0</p>
+        <p style="margin-bottom:12px;">
+          <a href="#capa" style="color:#00cfe8;text-decoration:none;font-size:12.5px;font-weight:700;">Voltar ao topo ↑</a>
+        </p>
+        <p class="footer-copy">© <span class="js-year">2026</span> Kaique Giongo · Low Ticket de Concursos</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Global -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-msg">Copiado!</span>
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================
+         DATA DINÂMICA (America/Sao_Paulo)
+         ===================================================== */
+      try {
+        const now = new Date();
+        const year = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", year: "numeric" }).format(now);
+        const monthRaw = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", month: "short" }).format(now).replace(".", "");
+        const month = monthRaw.charAt(0).toUpperCase() + monthRaw.slice(1);
+        document.querySelectorAll(".js-year").forEach(el => el.textContent = year);
+        document.querySelectorAll(".js-month-year").forEach(el => el.textContent = month + "/" + year);
+      } catch (_) {}
+
+      /* =====================================================
+         UTILITÁRIOS: COPY + DOWNLOAD + TOAST
+         ===================================================== */
+      const toastEl = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      let toastTimer = null;
+
+      function showToast(label) {
+        toastMsg.textContent = label;
+        toastEl.classList.add("is-open");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-open"), 2000);
+      }
+
+      function copyText(text, label) {
+        const done = () => showToast(label ? "Copiado: " + label : "Copiado para a área de transferência!");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Baixado: " + filename);
+      }
+
+      /* =====================================================
+         TICKER OFICIAL
+         ===================================================== */
+      const tickerItems = [
+        "KAIQUE GIONGO",
+        "DESIGN SYSTEM V1.0",
+        "SPACE GROTESK · PLUS JAKARTA SANS",
+        "DARK NAVY #040712",
+        "AZUL MARCA #005AE3",
+        "CIANO ACENTO #00CFE8",
+        "VERDE CONVERSÃO #28C76F",
+        "LOW TICKET DE CONCURSOS",
+        "MENOS TEORIA · MAIS EXECUÇÃO",
+        "DESAFIO COPIA E COLA"
+      ];
+      const tickerTrack = document.getElementById("ticker-track");
+      const blockHTML = '<div class="ticker-block">' +
+        tickerItems.map(t => `<span class="ticker-item">${t}<span class="ticker-dot"></span></span>`).join("") +
+        "</div>";
+      tickerTrack.innerHTML = blockHTML + blockHTML;
+
+      /* =====================================================
+         SVGs OFICIAIS DA MARCA (EXPORTÁVEIS)
+         ===================================================== */
+      const SVGS = {
+        "kg-primary": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" rx="22" fill="#005ae3"/>
+  <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
+        "kg-dark": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect x="1.5" y="1.5" width="97" height="97" rx="21" fill="#040712" stroke="#4da3ff" stroke-opacity="0.45" stroke-width="3"/>
+  <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
+        "kg-mono": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" rx="22" fill="#060d24"/>
+  <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
+        "copia-cola": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" rx="22" fill="#005ae3"/>
+  <path d="M32 34h26v26H32z" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M44 46h26v26H44z" fill="#005ae3" stroke="#00cfe8" stroke-width="7" stroke-linejoin="round"/>
+</svg>`,
+        "wordmark-dark": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96">
+  <g transform="translate(8, 12) scale(0.72)">
+    <rect width="100" height="100" rx="22" fill="#005ae3"/>
+    <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="98" y="48" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#ffffff">Kaique Giongo</text>
+  <text x="100" y="72" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#00cfe8">LOW TICKET DE CONCURSOS</text>
+</svg>`,
+        "wordmark-light": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96">
+  <g transform="translate(8, 12) scale(0.72)">
+    <rect width="100" height="100" rx="22" fill="#005ae3"/>
+    <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="98" y="48" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#060d24">Kaique Giongo</text>
+  <text x="100" y="72" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#005ae3">LOW TICKET DE CONCURSOS</text>
+</svg>`,
+        "underline-dark": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 12" preserveAspectRatio="none">
+  <path d="M3 9 Q 100 1 197 8" fill="none" stroke="#00cfe8" stroke-width="3.5" stroke-linecap="round"/>
+</svg>`,
+        "underline-light": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 12" preserveAspectRatio="none">
+  <path d="M3 9 Q 100 1 197 8" fill="none" stroke="#005ae3" stroke-width="3.5" stroke-linecap="round"/>
+</svg>`
+      };
+
+      ["wordmark-dark", "wordmark-light"].forEach(id => {
+        const el = document.getElementById("svg-wrap-" + id);
+        el.innerHTML = SVGS[id];
+        const svg = el.querySelector("svg");
+        svg.style.maxWidth = "100%";
+        svg.style.height = "auto";
+        svg.style.maxHeight = "76px";
+      });
+      ["kg-primary", "kg-dark", "kg-mono", "copia-cola"].forEach(id => {
+        const el = document.getElementById("svg-wrap-" + id);
+        el.innerHTML = SVGS[id];
+        const svg = el.querySelector("svg");
+        svg.style.width = "82px";
+        svg.style.height = "82px";
+      });
+
+      /* =====================================================
+         PALETA DE CORES (03)
+         ===================================================== */
+      const COLOR_GROUPS = [
+        {
+          title: "Marca & Acentos Elétricos",
+          hint: "Estruturas, destaques, bordas e botões azuis",
+          items: [
+            { name: "Azul Marca", hex: "#005AE3", rgb: "rgb(0, 90, 227)", css: "var(--primary)", role: "Primária oficial, ícones e CTA azul", darkText: false },
+            { name: "Azul Profundo", hex: "#003EA8", rgb: "rgb(0, 62, 168)", css: "var(--primary-deep)", role: "Gradientes no claro e barras", darkText: false },
+            { name: "Azul Brilho", hex: "#4DA3FF", rgb: "rgb(77, 163, 255)", css: "var(--primary-bright)", role: "Destaque no dark, ícones e brilho", darkText: true },
+            { name: "Azul Claro", hex: "#7ABAFF", rgb: "rgb(122, 186, 255)", css: "var(--primary-light)", role: "Bordas sutis e dot-grid escuro", darkText: true },
+            { name: "Ciano Acento", hex: "#00CFE8", rgb: "rgb(0, 207, 232)", css: "var(--accent-cyan)", role: "Círculo, sublinhado e linha luminosa", darkText: true },
+            { name: "Azul Barra", hex: "#003594", rgb: "rgb(0, 53, 148)", css: "var(--primary-bar)", role: "Base da faixa ticker horizontal", darkText: false },
+            { name: "Azul Ciano (Light)", hex: "#0088CC", rgb: "rgb(0, 136, 204)", css: "var(--accent-cyan-dark)", role: "Ponta do gradiente no fundo claro", darkText: false },
+            { name: "Azul Elétrico", hex: "#008CD6", rgb: "rgb(0, 140, 214)", css: "var(--accent-electric)", role: "Ponta do gradiente .cta-electric", darkText: false }
+          ]
+        },
+        {
+          title: "Conversão & Semântica",
+          hint: "Verde exclusivo para ação/prova · Vermelho só para riscado/erro",
+          items: [
+            { name: "Verde Sucesso", hex: "#28C76F", rgb: "rgb(40, 199, 111)", css: "var(--success)", role: "Selos, preço final e linha topo", darkText: true },
+            { name: "Verde Brilho", hex: "#4ADE80", rgb: "rgb(74, 222, 128)", css: "var(--success-bright)", role: "Checks, 'Incluso' e legenda Reels", darkText: true },
+            { name: "Verde CTA Centro", hex: "#16A34A", rgb: "rgb(22, 163, 74)", css: "#16a34a", role: "Corpo do botão .cta-green", darkText: false },
+            { name: "Verde CTA Base", hex: "#0C783B", rgb: "rgb(12, 120, 59)", css: "#0c783b", role: "Início do gradiente .cta-green", darkText: false },
+            { name: "Verde CTA Escuro", hex: "#0A6833", rgb: "rgb(10, 104, 51)", css: "#0a6833", role: "Final do gradiente .cta-green", darkText: false },
+            { name: "Verde Claro Preço", hex: "#86EFAC", rgb: "rgb(134, 239, 172)", css: "var(--success-soft)", role: "Topo do gradiente de preço", darkText: true },
+            { name: "Alerta / Riscado", hex: "#FF6B6B", rgb: "rgb(255, 107, 107)", css: "var(--danger-soft)", role: "Preço antigo, dor e alerta", darkText: true }
+          ]
+        },
+        {
+          title: "Superfícies & Textos (Dark e Light)",
+          hint: "Alternância de profundidade e máxima legibilidade",
+          items: [
+            { name: "Dark Principal", hex: "#040712", rgb: "rgb(4, 7, 18)", css: "var(--bg-dark)", role: "Fundo escuro base e theme-color", darkText: false },
+            { name: "Dark Rodapé", hex: "#03050E", rgb: "rgb(3, 5, 14)", css: "var(--bg-footer)", role: "Rodapé profundo e sidebar", darkText: false },
+            { name: "Navy Profundo", hex: "#070D24", rgb: "rgb(7, 13, 36)", css: "var(--bg-brand-6)", role: "Camada interna de cards", darkText: false },
+            { name: "Navy Card", hex: "#0B132E", rgb: "rgb(11, 19, 46)", css: "var(--bg-brand-8)", role: "Superfície padrão de card escuro", darkText: false },
+            { name: "Navy Elevado", hex: "#131D3B", rgb: "rgb(19, 29, 59)", css: "var(--bg-brand-10)", role: "Hover / card em destaque", darkText: false },
+            { name: "Branco Puro", hex: "#FFFFFF", rgb: "rgb(255, 255, 255)", css: "var(--bg-light)", role: "Fundo claro e texto no dark", darkText: true, lightBorder: true },
+            { name: "Branco Gelo", hex: "#F5F9FF", rgb: "rgb(245, 249, 255)", css: "var(--bg-light-soft)", role: "Centro suave de seções claras", darkText: true, lightBorder: true },
+            { name: "Azul Gelo (Tint)", hex: "#E7EFFD", rgb: "rgb(231, 239, 253)", css: "var(--bg-tint)", role: "Separação entre seções claras", darkText: true, lightBorder: true },
+            { name: "Texto Muted (Dark)", hex: "#CDD6E6", rgb: "rgb(205, 214, 230)", css: "var(--text-muted)", role: "Parágrafos sobre fundo escuro", darkText: true, lightBorder: true },
+            { name: "Texto Escuro", hex: "#060D24", rgb: "rgb(6, 13, 36)", css: "var(--text-dark)", role: "Títulos e negritos no fundo claro", darkText: false },
+            { name: "Texto Muted (Light)", hex: "#334155", rgb: "rgb(51, 65, 85)", css: "var(--text-dark-muted)", role: "Parágrafos sobre fundo claro", darkText: false }
+          ]
+        }
+      ];
+
+      const colorsRoot = document.getElementById("colors-root");
+      colorsRoot.innerHTML = COLOR_GROUPS.map(group => `
+        <h3 class="color-group-title">
+          <span>${group.title}</span>
+          <span class="color-group-hint">${group.hint}</span>
+        </h3>
+        <div class="grid-4">
+          ${group.items.map(c => {
+            const labelColor = c.darkText ? "#060d24" : "#ffffff";
+            const badgeBg = c.darkText ? "rgba(6,13,36,0.1)" : "rgba(255,255,255,0.16)";
+            return `
+              <div class="light-card swatch-card">
+                <button type="button" class="swatch-color ${c.lightBorder ? "has-light-border" : ""}" style="background:${c.hex};color:${labelColor};" data-copy="${c.hex}" aria-label="Copiar HEX ${c.hex} (${c.name})">
+                  <span style="font-family:var(--font-mono);font-size:13px;font-weight:800;">${c.hex}</span>
+                  <span class="swatch-copy-hint" style="background:${badgeBg};color:${labelColor};">COPIAR</span>
+                </button>
+                <div class="swatch-body">
+                  <div class="swatch-name">${c.name}</div>
+                  <div class="swatch-role">${c.role}</div>
+                  <div class="swatch-tokens">
+                    <button type="button" class="tok-chip" data-copy="${c.hex}">${c.hex}</button>
+                    <button type="button" class="tok-chip" data-copy="${c.rgb}">RGB</button>
+                    ${c.css.startsWith("var(") ? `<button type="button" class="tok-chip" data-copy="${c.css}">${c.css.replace("var(", "").replace(")", "")}</button>` : ""}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      /* Matriz WCAG (valores exatos calculados em Node) */
+      const WCAG_PAIRS = [
+        { fg: "#FFFFFF", bg: "#040712", ratio: "20.11:1", status: "AAA", cls: "wcag-pass", text: "Título no Dark" },
+        { fg: "#CDD6E6", bg: "#040712", ratio: "13.75:1", status: "AAA", cls: "wcag-pass", text: "Corpo no Dark" },
+        { fg: "#4ADE80", bg: "#040712", ratio: "11.54:1", status: "AAA", cls: "wcag-pass", text: "Incluso / Check" },
+        { fg: "#00CFE8", bg: "#040712", ratio: "10.62:1", status: "AAA", cls: "wcag-pass", text: "Ciano no Dark" },
+        { fg: "#040712", bg: "#00CFE8", ratio: "10.62:1", status: "AAA", cls: "wcag-pass", text: "Highlight Pill" },
+        { fg: "#4DA3FF", bg: "#040712", ratio: "7.66:1", status: "AAA", cls: "wcag-pass", text: "Azul Brilho" },
+        { fg: "#FF6B6B", bg: "#040712", ratio: "7.25:1", status: "AAA", cls: "wcag-pass", text: "R$ 794,00" },
+        { fg: "#060D24", bg: "#FFFFFF", ratio: "19.25:1", status: "AAA", cls: "wcag-pass", text: "Título no Light" },
+        { fg: "#334155", bg: "#FFFFFF", ratio: "10.35:1", status: "AAA", cls: "wcag-pass", text: "Corpo no Light" },
+        { fg: "#003EA8", bg: "#FFFFFF", ratio: "9.31:1", status: "AAA", cls: "wcag-pass", text: "Azul Profundo" },
+        { fg: "#005AE3", bg: "#FFFFFF", ratio: "5.88:1", status: "AA", cls: "wcag-pass", text: "Destaque Light" },
+        { fg: "#FFFFFF", bg: "#0C783B", ratio: "5.58:1", status: "AA", cls: "wcag-pass", text: "CTA Verde Base" },
+        { fg: "#FFFFFF", bg: "#16A34A", ratio: "3.30:1", status: "AA Bold", cls: "wcag-warn", text: "CTA Verde Centro" },
+        { fg: "#00CFE8", bg: "#FFFFFF", ratio: "1.89:1", status: "EVITAR", cls: "wcag-fail", text: "Ciano no Branco" }
+      ];
+
+      document.getElementById("wcag-grid").innerHTML = WCAG_PAIRS.map(p => `
+        <div class="wcag-item" style="background:${p.bg};color:${p.fg};">
+          <div class="wcag-sample">${p.text}</div>
+          <div class="wcag-foot">
+            <span style="opacity:0.9;">${p.fg} / ${p.bg}</span>
+            <span class="wcag-badge ${p.cls}">${p.ratio} · ${p.status}</span>
+          </div>
+        </div>
+      `).join("");
+
+      /* =====================================================
+         GRADIENTES (04)
+         ===================================================== */
+      const GRADIENTS = [
+        {
+          name: "Destaque Texto (Dark)",
+          angle: "90°",
+          stops: "#4DA3FF (0%) → #00CFE8 (100%)",
+          css: "linear-gradient(90deg, #4da3ff 0%, #00cfe8 100%)",
+          use: "Palavras-chave, highlight pill e divisória sobre fundo escuro."
+        },
+        {
+          name: "Destaque Texto (Light)",
+          angle: "90°",
+          stops: "#003EA8 (0%) → #005AE3 (55%) → #0088CC (100%)",
+          css: "linear-gradient(90deg, #003ea8 0%, #005ae3 55%, #0088cc 100%)",
+          use: "Destaques de texto e divisórias sobre fundo branco/gelo."
+        },
+        {
+          name: "CTA Verde Conversão",
+          angle: "135°",
+          stops: "#0C783B (0%) → #16A34A (52%) → #0A6833 (100%)",
+          css: "linear-gradient(135deg, #0c783b 0%, #16a34a 52%, #0a6833 100%)",
+          use: "Botão principal no Hero, seções claras e página de obrigado."
+        },
+        {
+          name: "CTA Azul Elétrico",
+          angle: "135°",
+          stops: "#003EA8 (0%) → #005AE3 (50%) → #008CD6 (100%)",
+          css: "linear-gradient(135deg, #003ea8 0%, #005ae3 50%, #008cd6 100%)",
+          use: "Botões sobre seções escuras e no card de oferta final."
+        },
+        {
+          name: "Faixa Ticker / Barra",
+          angle: "135°",
+          stops: "#003594 (0%) → #005AE3 (50%) → #003EA8 (100%)",
+          css: "linear-gradient(135deg, #003594 0%, #005ae3 50%, #003ea8 100%)",
+          use: "Tickers horizontais, banners de aviso e separadores."
+        },
+        {
+          name: "Preço Final Verde",
+          angle: "180°",
+          stops: "#86EFAC (0%) → #28C76F (54%) → #16A34A (100%)",
+          css: "linear-gradient(180deg, #86efac 0%, #28c76f 54%, #16a34a 100%)",
+          use: "Exclusivo para números grandes de preço final e métricas-chave."
+        }
+      ];
+
+      document.getElementById("gradients-grid").innerHTML = GRADIENTS.map(g => `
+        <div class="spotlight-card grad-card">
+          <button type="button" class="grad-preview" style="background:${g.css};" data-copy="${g.css}" aria-label="Copiar CSS do gradiente ${g.name}">
+            <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(4,7,18,0.58);color:#ffffff;">${g.angle} · COPIAR CSS</span>
+          </button>
+          <div class="grad-body">
+            <div class="grad-title">${g.name}</div>
+            <div class="grad-stops">${g.stops}</div>
+            <div class="grad-use">${g.use}</div>
+            <div style="display:flex;gap:6px;margin-top:auto;">
+              <button type="button" class="mini-btn" data-copy="${g.css}">CSS</button>
+              <button type="button" class="mini-btn" data-copy="${g.stops}">Stops (Canva)</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      /* =====================================================
+         INSTAGRAM BIOS & 6 CAPAS DE DESTAQUE SVG (07)
+         ===================================================== */
+      const BIOS = [
+        {
+          label: "Opção 1 — Direta / Operação (padrão do site)",
+          text: "Sem teoria. Operação real.\n+20 ofertas ativas no nicho de concursos\nBastidores de tráfego, páginas e low ticket\nCopie minha oferta do mês por R$ 10 👇"
+        },
+        {
+          label: "Opção 2 — Enxuta / Autoridade",
+          text: "Low Ticket de Concursos na prática\n+20 ofertas rodando todo mês\nMeta Ads · Utmify · Execução direta\nAcesse o Desafio Copia e Cola 👇"
+        },
+        {
+          label: "Opção 3 — Foco no Desafio",
+          text: "Se você sabe copiar e colar, você consegue executar.\n+20 ofertas ativas em concursos públicos\nLow Ticket do Mês + Aulas + Grupo VIP 👇"
+        }
+      ];
+
+      const bioPreview = document.getElementById("ig-bio-preview");
+      const bioBox = document.getElementById("bio-text-box");
+      const bioLabel = document.getElementById("bio-label");
+      let activeBio = 0;
+
+      function setBio(idx) {
+        activeBio = idx;
+        bioPreview.textContent = BIOS[idx].text;
+        bioBox.textContent = BIOS[idx].text;
+        bioLabel.textContent = BIOS[idx].label;
+        document.querySelectorAll("[data-bio-idx]").forEach(btn => {
+          btn.classList.toggle("is-active", Number(btn.dataset.bioIdx) === idx);
+        });
+      }
+      document.querySelectorAll("[data-bio-idx]").forEach(btn => {
+        btn.addEventListener("click", () => setBio(Number(btn.dataset.bioIdx)));
+      });
+      document.getElementById("copy-active-bio").addEventListener("click", () => {
+        copyText(BIOS[activeBio].text, "Bio Opção " + (activeBio + 1));
+      });
+      setBio(0);
+
+      const HIGHLIGHTS = [
+        {
+          id: "comece-aqui",
+          name: "Comece",
+          full: "Comece Aqui",
+          color: "#00cfe8",
+          icon: `<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="#00cfe8" stroke-width="1.9" stroke-linejoin="round" fill="none"/>`
+        },
+        {
+          id: "provas",
+          name: "Provas",
+          full: "Provas",
+          color: "#4ade80",
+          icon: `<path d="M3 17l5.5-5.5 4 4L21 7" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 7h5v5" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+        },
+        {
+          id: "concursos",
+          name: "Concursos",
+          full: "Concursos",
+          color: "#4da3ff",
+          icon: `<circle cx="12" cy="12" r="8" stroke="#4da3ff" stroke-width="1.9" fill="none"/><circle cx="12" cy="12" r="4" stroke="#4da3ff" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="1.4" fill="#00cfe8"/>`
+        },
+        {
+          id: "bastidores",
+          name: "Bastidores",
+          full: "Bastidores",
+          color: "#00cfe8",
+          icon: `<rect x="3" y="4" width="18" height="13" rx="2" stroke="#00cfe8" stroke-width="1.9" fill="none"/><path d="M8 20h8M12 17v3M9 9l-2 1.8L9 12.6M15 9l2 1.8-2 1.8" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+        },
+        {
+          id: "desafio",
+          name: "Desafio",
+          full: "Desafio",
+          color: "#00cfe8",
+          icon: `<rect x="6" y="6" width="9" height="9" rx="1.5" stroke="#ffffff" stroke-width="1.9" fill="none"/><rect x="10" y="10" width="9" height="9" rx="1.5" fill="#070d24" stroke="#00cfe8" stroke-width="1.9"/>`
+        },
+        {
+          id: "duvidas",
+          name: "Dúvidas",
+          full: "Dúvidas",
+          color: "#4da3ff",
+          icon: `<circle cx="12" cy="12" r="9" stroke="#4da3ff" stroke-width="1.9" fill="none"/><path d="M9.5 9.4a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.6" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" fill="none"/><circle cx="12" cy="17.1" r="1" fill="#00cfe8"/>`
+        }
+      ];
+
+      function buildHighlightSVG(hl) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <radialGradient id="g-${hl.id}" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#005ae3" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#040712" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="ring-${hl.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005ae3"/>
+      <stop offset="60%" stop-color="#00cfe8"/>
+      <stop offset="100%" stop-color="${hl.color}"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="#040712"/>
+  <rect width="1080" height="1080" fill="url(#g-${hl.id})"/>
+  <circle cx="540" cy="540" r="360" fill="#070d24" stroke="url(#ring-${hl.id})" stroke-width="18"/>
+  <g transform="translate(324, 324) scale(18)">
+    ${hl.icon}
+  </g>
+</svg>`;
+      }
+
+      document.getElementById("ig-hl-preview").innerHTML = HIGHLIGHTS.map(h => `
+        <div class="ig-hl">
+          <div class="ig-hl-circle">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">${h.icon}</svg>
+          </div>
+          <span class="ig-hl-name">${h.name}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("hl-download-grid").innerHTML = HIGHLIGHTS.map(h => `
+        <div class="light-card hl-dl-card" style="box-shadow:none;background:#f8fbff;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#040712;border:2px solid #005ae3;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">${h.icon}</svg>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:#060d24;">${h.full}</span>
+          <button type="button" class="mini-btn" data-hl-dl="${h.id}" style="padding:4px 9px;font-size:11px;">Baixar SVG</button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-hl-dl]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hl = HIGHLIGHTS.find(x => x.id === btn.dataset.hlDl);
+          if (hl) downloadFile(`destaque-${hl.id}-kaique-giongo.svg`, buildHighlightSVG(hl), "image/svg+xml;charset=utf-8");
+        });
+      });
+
+      /* =====================================================
+         CENTRAL COPIAR & COLAR (09)
+         ===================================================== */
+      const CODE_SNIPPETS = {
+        prompt: {
+          filename: "prompt-identidade-kaique-giongo.txt",
+          mime: "text/plain;charset=utf-8",
+          content: `IDENTIDADE DE MARCA — KAIQUE GIONGO · LOW TICKET DE CONCURSOS
+Design System Oficial v1.0 (Estética Tech Dark Navy + Azul Elétrico + Ciano + Verde Conversão)
+
+1. ESSÊNCIA & POSICIONAMENTO
+- Marca pessoal: Kaique Giongo (@kaique.giongo)
+- Assinatura oficial: Kaique Giongo · Low Ticket de Concursos
+- Oferta âncora: Desafio Copia e Cola
+- Mantra: "Menos teoria, mais execução."
+- Arquétipo visual: Operador tech real (estética de dashboard/SaaS estilo Utmify — zero visual de guru extravagante).
+- Personalidade: Pragmático, transparente, ágil, validado em campo, acessível.
+
+2. TOM DE VOZ & COMPLIANCE
+- Frases curtas, diretas e concretas ("Aqui eu não falo de teoria").
+- Nomenclatura padrão: "Low Ticket do Mês" (nunca "Produto Campeão"), "Grupo VIP no WhatsApp", "Desafio Copia e Cola".
+- Tratar valores (ex.: R$ 50/dia) e prazos (2 a 3 dias) como referência de meta/implementação, nunca garantia de ganho. Não inventar bônus nem suporte individual inexistente.
+
+3. REGRA DE CORES (60 / 30 / 10)
+- 60% Base: Dark Navy #040712 (capas/autoridade) OU Branco/Gelo #FFFFFF / #F5F9FF / #E7EFFD (provas/ensino).
+- 30% Estrutura: Cards Navy #0B132E / #131D3B, Azul Marca #005AE3, Azul Brilho #4DA3FF.
+- 10% Acento: Ciano #00CFE8 (círculos, sublinhados, linhas) e Verde #28C76F / #16A34A / #4ADE80 (exclusivo para CTAs, checks e preço final).
+- Vermelho suave #FF6B6B: apenas preço riscado, erro ou alerta.
+
+4. TIPOGRAFIA
+- Títulos / Headlines: Space Grotesk Bold (700) [CSS: 700–800] · line-height 1.18 · tracking -0.025em.
+- Corpo / Legendas / Botões: Plus Jakarta Sans (400, 500, 600, 700, 800) · line-height 1.48 · tracking -0.005em.
+- NUNCA usar word-spacing negativo nem line-height < 1.4 em parágrafos.
+
+5. ASSINATURAS VISUAIS
+- Linha luminosa no topo (4px): #003EA8 -> #005AE3 -> #00CFE8 -> #28C76F.
+- Fundo com dot-grid sutil (28px no dark / 26px no light) + brilho radial azul.
+- Destaques alternados: palavra circulada (#00CFE8 no dark / #005AE3 no light), sublinhado orgânico curvado SVG, faixa highlight pill (#4DA3FF -> #00CFE8, texto #040712, raio 8–10px) e texto gradiente (#4DA3FF -> #00CFE8 no dark / #003EA8 -> #005AE3 -> #0088CC no light).
+- Botões CTA (raio 13px, CAPS + seta →): Verde (#0C783B -> #16A34A -> #0A6833) no Hero e fundos claros; Azul elétrico (#003EA8 -> #005AE3 -> #008CD6) em fundos escuros secundários e próximo a preços verdes.
+
+6. O QUE NUNCA FAZER
+- Não usar preto chapado #000000, dourado, roxo neon ou fontes cursivas/serifadas.
+- Não usar texto #00CFE8 sobre fundo branco (contraste 1.89:1 — usar #005AE3).
+- Não misturar mais de 2 famílias tipográficas.`
+        },
+        palette: {
+          filename: "paleta-kaique-giongo.txt",
+          mime: "text/plain;charset=utf-8",
+          content: `=== MARCA & ACENTOS ===
+Azul Marca (Primária):   #005AE3 | rgb(0, 90, 227)
+Azul Profundo:           #003EA8 | rgb(0, 62, 168)
+Azul Barra (Ticker):     #003594 | rgb(0, 53, 148)
+Azul Brilho:             #4DA3FF | rgb(77, 163, 255)
+Azul Claro (Bordas):     #7ABAFF | rgb(122, 186, 255)
+Ciano Acento:            #00CFE8 | rgb(0, 207, 232)
+Azul Ciano (Light):      #0088CC | rgb(0, 136, 204)
+Azul Elétrico Ponta:     #008CD6 | rgb(0, 140, 214)
+
+=== CONVERSÃO & SEMÂNTICA ===
+Verde Sucesso:           #28C76F | rgb(40, 199, 111)
+Verde Brilho (Checks):   #4ADE80 | rgb(74, 222, 128)
+Verde Claro (Preço):     #86EFAC | rgb(134, 239, 172)
+Verde CTA Centro:        #16A34A | rgb(22, 163, 74)
+Verde CTA Base:          #0C783B | rgb(12, 120, 59)
+Verde CTA Escuro:        #0A6833 | rgb(10, 104, 51)
+Alerta / Preço Riscado:  #FF6B6B | rgb(255, 107, 107)
+
+=== FUNDOS ESCUROS (DARK MODE) ===
+Dark Principal:          #040712 | rgb(4, 7, 18)
+Dark Rodapé:             #03050E | rgb(3, 5, 14)
+Navy Profundo:           #070D24 | rgb(7, 13, 36)
+Navy Card:               #0B132E | rgb(11, 19, 46)
+Navy Card Elevado:       #131D3B | rgb(19, 29, 59)
+
+=== FUNDOS CLAROS (LIGHT MODE) ===
+Branco Puro:             #FFFFFF | rgb(255, 255, 255)
+Branco Gelo:             #F5F9FF | rgb(245, 249, 255)
+Azul Gelo (Tint):        #E7EFFD | rgb(231, 239, 253)
+Azul Gelo Centro:        #F1F6FF | rgb(241, 246, 255)
+
+=== TEXTOS ===
+Texto Branco (Dark):     #FFFFFF | rgb(255, 255, 255)
+Texto Muted (Dark):      #CDD6E6 | rgb(205, 214, 230)
+Texto Escuro (Light):    #060D24 | rgb(6, 13, 36)
+Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
+        },
+        css: {
+          filename: "tokens-kaique-giongo.css",
+          mime: "text/css;charset=utf-8",
+          content: `:root {
+  /* Marca & Acentos */
+  --primary: #005ae3;
+  --primary-deep: #003ea8;
+  --primary-bar: #003594;
+  --primary-bright: #4da3ff;
+  --primary-light: #7abaff;
+  --accent-cyan: #00cfe8;
+  --accent-cyan-dark: #0088cc;
+  --accent-electric: #008cd6;
+
+  /* Conversão & Status */
+  --success: #28c76f;
+  --success-bright: #4ade80;
+  --success-soft: #86efac;
+  --danger-soft: #ff6b6b;
+
+  /* Superfícies */
+  --bg-dark: #040712;
+  --bg-footer: #03050e;
+  --bg-brand-6: #070d24;
+  --bg-brand-8: #0b132e;
+  --bg-brand-10: #131d3b;
+  --bg-light: #ffffff;
+  --bg-light-soft: #f5f9ff;
+  --bg-tint: #e7effd;
+  --bg-tint-mid: #f1f6ff;
+
+  /* Textos */
+  --text-white: #ffffff;
+  --text-muted: #cdd6e6;
+  --text-dark: #060d24;
+  --text-dark-muted: #334155;
+
+  /* Gradientes */
+  --gradient-top-accent: linear-gradient(90deg, #003ea8 0%, #005ae3 32%, #00cfe8 70%, #28c76f 100%);
+  --gradient-principal: linear-gradient(90deg, #4da3ff 0%, #00cfe8 100%);
+  --gradient-principal-light: linear-gradient(90deg, #003ea8 0%, #005ae3 55%, #0088cc 100%);
+  --gradient-brand-bar: linear-gradient(135deg, #003594 0%, #005ae3 50%, #003ea8 100%);
+  --gradient-cta-green: linear-gradient(135deg, #0c783b 0%, #16a34a 52%, #0a6833 100%);
+  --gradient-cta-electric: linear-gradient(135deg, #003ea8 0%, #005ae3 50%, #008cd6 100%);
+  --gradient-price-green: linear-gradient(180deg, #86efac 0%, #28c76f 54%, #16a34a 100%);
+  --card-dark-surface: linear-gradient(165deg, rgba(17, 27, 56, 0.86) 0%, rgba(8, 14, 34, 0.94) 100%);
+
+  /* Tipografia & Raios */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --radius-highlight: 8px;
+  --radius-cta: 13px;
+  --radius-card: 18px;
+  --radius-card-lg: 22px;
+  --radius-pill: 999px;
+}`
+        },
+        json: {
+          filename: "tokens-kaique-giongo.json",
+          mime: "application/json;charset=utf-8",
+          content: JSON.stringify({
+            brand: {
+              name: "Kaique Giongo",
+              handle: "@kaique.giongo",
+              tagline: "Low Ticket de Concursos",
+              flagship: "Desafio Copia e Cola",
+              mantra: "Menos teoria, mais execução.",
+              version: "1.0"
+            },
+            colors: {
+              primary: "#005AE3",
+              primaryDeep: "#003EA8",
+              primaryBar: "#003594",
+              primaryBright: "#4DA3FF",
+              primaryLight: "#7ABAFF",
+              accentCyan: "#00CFE8",
+              accentCyanDark: "#0088CC",
+              accentElectric: "#008CD6",
+              success: "#28C76F",
+              successBright: "#4ADE80",
+              successSoft: "#86EFAC",
+              ctaGreen: ["#0C783B", "#16A34A", "#0A6833"],
+              ctaElectric: ["#003EA8", "#005AE3", "#008CD6"],
+              dangerSoft: "#FF6B6B",
+              bgDark: "#040712",
+              bgFooter: "#03050E",
+              bgNavyDeep: "#070D24",
+              bgNavyCard: "#0B132E",
+              bgNavyElevated: "#131D3B",
+              bgLight: "#FFFFFF",
+              bgLightSoft: "#F5F9FF",
+              bgTint: "#E7EFFD",
+              bgTintMid: "#F1F6FF",
+              textWhite: "#FFFFFF",
+              textMuted: "#CDD6E6",
+              textDark: "#060D24",
+              textDarkMuted: "#334155"
+            },
+            typography: {
+              display: { family: "Space Grotesk", weights: [700, 800], lineHeight: 1.18, letterSpacing: "-0.025em" },
+              body: { family: "Plus Jakarta Sans", weights: [400, 500, 600, 700, 800], lineHeight: 1.48, letterSpacing: "-0.005em" }
+            },
+            radius: {
+              highlight: "8px",
+              cta: "13px",
+              card: "18px",
+              cardFeatured: "22px",
+              pill: "999px"
+            }
+          }, null, 2)
+        },
+        fonts: {
+          filename: "google-fonts-kaique-giongo.html",
+          mime: "text/html;charset=utf-8",
+          content: `<!-- Cole dentro do <head> da sua página -->
+<meta name="theme-color" content="#040712">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">`
+        }
+      };
+
+      const codePre = document.getElementById("code-pre");
+      let activeCodeTab = "prompt";
+
+      function setCodeTab(key) {
+        activeCodeTab = key;
+        codePre.textContent = CODE_SNIPPETS[key].content;
+        document.querySelectorAll("[data-code-tab]").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.codeTab === key);
+        });
+      }
+      document.querySelectorAll("[data-code-tab]").forEach(btn => {
+        btn.addEventListener("click", () => setCodeTab(btn.dataset.codeTab));
+      });
+      document.getElementById("btn-copy-code").addEventListener("click", () => {
+        copyText(CODE_SNIPPETS[activeCodeTab].content, CODE_SNIPPETS[activeCodeTab].filename);
+      });
+      document.getElementById("btn-dl-code").addEventListener("click", () => {
+        const s = CODE_SNIPPETS[activeCodeTab];
+        downloadFile(s.filename, s.content, s.mime);
+      });
+      setCodeTab("prompt");
+
+      /* =====================================================
+         EVENTOS GLOBAIS DE CÓPIA / DOWNLOAD
+         ===================================================== */
+      document.addEventListener("click", (e) => {
+        const promptBtn = e.target.closest("[data-copy-prompt]");
+        if (promptBtn) {
+          copyText(CODE_SNIPPETS.prompt.content, "Prompt Mestre IA");
+          return;
+        }
+        const svgCopy = e.target.closest("[data-svg-copy]");
+        if (svgCopy) {
+          const key = svgCopy.dataset.svgCopy;
+          if (SVGS[key]) copyText(SVGS[key], "SVG (" + key + ")");
+          return;
+        }
+        const svgDl = e.target.closest("[data-svg-dl]");
+        if (svgDl) {
+          const key = svgDl.dataset.svgDl;
+          const file = svgDl.dataset.filename || (key + ".svg");
+          if (SVGS[key]) downloadFile(file, SVGS[key], "image/svg+xml;charset=utf-8");
+          return;
+        }
+        const copyEl = e.target.closest("[data-copy]");
+        if (copyEl) {
+          const val = copyEl.dataset.copy;
+          copyText(val, val.length > 34 ? val.slice(0, 34) + "…" : val);
+        }
+      });
+
+      /* =====================================================
+         PLAYGROUND TIPOGRÁFICO & LAB DE COMPONENTES
+         ===================================================== */
+      const pgStage = document.getElementById("playground-stage");
+      const pgH = document.getElementById("pg-h");
+      const pgSize = document.getElementById("pg-size");
+      const pgSizeVal = document.getElementById("pg-size-val");
+
+      pgSize.addEventListener("input", () => {
+        pgH.style.fontSize = pgSize.value + "px";
+        pgSizeVal.textContent = pgSize.value + "px";
+      });
+
+      document.querySelectorAll("[data-pg-theme]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dark = btn.dataset.pgTheme === "dark";
+          pgStage.classList.toggle("pg-dark", dark);
+          pgStage.classList.toggle("pg-light", !dark);
+          document.querySelectorAll("[data-pg-theme]").forEach(b => b.classList.toggle("is-active", b === btn));
+        });
+      });
+
+      const compLab = document.getElementById("comp-lab");
+      document.querySelectorAll("[data-lab-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dark = btn.dataset.labMode === "dark";
+          compLab.classList.toggle("mode-dark", dark);
+          compLab.classList.toggle("mode-light", !dark);
+          document.querySelectorAll("[data-lab-mode]").forEach(b => b.classList.toggle("is-active", b === btn));
+        });
+      });
+
+      /* =====================================================
+         SPOTLIGHT DESKTOP
+         ===================================================== */
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".spotlight-card").forEach(card => {
+          card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+            card.style.setProperty("--my", (e.clientY - r.top) + "px");
+          });
+        });
+      }
+
+      /* =====================================================
+         SCROLL PROGRESS + ACTIVE NAV + REVEAL + PAUSA OFF-SCREEN
+         ===================================================== */
+      const progressTrack = document.getElementById("scroll-progress-track");
+      const progressBar = document.getElementById("scroll-progress-bar");
+      const sections = Array.from(document.querySelectorAll("section.brand-sec[id]"));
+      const sideLinks = Array.from(document.querySelectorAll(".sidebar-nav .nav-link"));
+      const mobPills = Array.from(document.querySelectorAll(".mobile-pills .mobile-pill"));
+
+      function onScroll() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressTrack.classList.toggle("is-visible", y > 4);
+        progressBar.style.width = Math.min(100, (y / max) * 100) + "%";
+
+        let currentId = sections[0].id;
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 180) currentId = sec.id;
+        }
+        sideLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + currentId));
+        mobPills.forEach(a => {
+          const active = a.getAttribute("href") === "#" + currentId;
+          a.classList.toggle("is-active", active);
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if ("IntersectionObserver" in window) {
+        const revealObs = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-visible");
+              revealObs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: "0px 0px -30px 0px" });
+        document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+        const animObs = new IntersectionObserver((entries) => {
+          entries.forEach(en => en.target.classList.toggle("anim-paused", !en.isIntersecting));
+        }, { rootMargin: "120px 0px" });
+        document.querySelectorAll(".js-anim-observe, .cta-btn").forEach(el => animObs.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
