@@ -2187,6 +2187,187 @@
       justify-content: space-between;
     }
 
+    /* YouTube Thumbnails 16:9 (1280x720) */
+    .yt-stage {
+      border-radius: 20px;
+      padding: 22px 20px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .yt-stage.yt-dark {
+      background: #0f0f0f;
+      border: 1px solid #262626;
+      color: #f1f5f9;
+    }
+
+    .yt-stage.yt-light {
+      background: #f8fafc;
+      border: 1px solid #dbe4f0;
+      color: #0f172a;
+    }
+
+    .yt-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .yt-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      container-type: inline-size;
+      user-select: none;
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .yt-card:hover .yt-thumb {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 42px -14px rgba(0, 90, 227, 0.35);
+    }
+
+    .yt-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-top-accent);
+      z-index: 4;
+    }
+
+    .yt-kg-badge {
+      position: absolute;
+      top: 6%;
+      left: 4%;
+      z-index: 4;
+      width: 8.2cqi;
+      height: 8.2cqi;
+      display: inline-flex;
+      line-height: 0;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .yt-kg-badge svg {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .yt-duration {
+      position: absolute;
+      right: 2.8%;
+      bottom: 4.5%;
+      z-index: 5;
+      padding: 0.7cqi 1.6cqi;
+      border-radius: 1cqi;
+      background: rgba(0, 0, 0, 0.84);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 2.7cqi;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .yt-safe-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .yt-stage.show-safe .yt-safe-overlay {
+      opacity: 1;
+    }
+
+    .yt-safe-frame {
+      position: absolute;
+      inset: 5% 4%;
+      border: 1.5px dashed rgba(0, 207, 232, 0.85);
+      border-radius: 6px;
+    }
+
+    .yt-safe-danger {
+      position: absolute;
+      right: 1.8%;
+      bottom: 2.6%;
+      width: 16%;
+      height: 14%;
+      background: rgba(255, 107, 107, 0.32);
+      border: 1.5px dashed #ff6b6b;
+      border-radius: 5px;
+    }
+
+    .yt-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    .yt-meta-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(77, 163, 255, 0.5);
+    }
+
+    .yt-meta-title {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 3px;
+    }
+
+    .yt-dark .yt-meta-title { color: #f8fafc; }
+    .yt-light .yt-meta-title { color: #060d24; }
+
+    .yt-meta-sub {
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .yt-dark .yt-meta-sub { color: #a1a1aa; }
+    .yt-light .yt-meta-sub { color: #475569; }
+
+    .yt-spec-card {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .yt-spec-k {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #005ae3;
+    }
+
+    .yt-spec-v {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .yt-spec-d {
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--text-dark-muted);
+    }
+
     /* =====================================================
        08 · TOM DE VOZ & FAÇA / NÃO FAÇA
        ===================================================== */
@@ -3304,10 +3485,10 @@
         <div class="container">
           <div class="sec-head reveal">
             <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>07 · Perfil &amp; Social Media</div>
-            <h2 class="sec-title">Aplicação Real no <span class="txt-highlight">Instagram &amp; Conteúdo</span></h2>
+            <h2 class="sec-title">Aplicação Real no <span class="txt-highlight">Instagram &amp; YouTube</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
-              Veja a <strong>prévia oficial do perfil</strong> no simulador, copie o nome e a bio, baixe as <strong>3 capas de destaque em SVG</strong> e siga os modelos de carrossel <code>4:5</code> e legendas de Reels.
+              Veja a <strong>prévia oficial do perfil</strong> no simulador, copie o nome e a bio, baixe as <strong>3 capas de destaque em SVG</strong> e siga os padrões de carrossel <code>4:5</code>, legendas de Reels e <strong>thumbnails do YouTube <code>16:9</code></strong>.
             </p>
           </div>
 
@@ -3579,6 +3760,269 @@
                 <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4ade80;vertical-align:middle;margin-right:7px;"></span><strong>#4ADE80</strong> — Resultado, prova, preço ou sim</div>
                 <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#ff6b6b;vertical-align:middle;margin-right:7px;"></span><strong>#FF6B6B</strong> — Erro, objeção, custo alto ou alerta</div>
               </div>
+            </div>
+          </div>
+
+          <!-- Inspirações de Capas para YouTube (1280x720 · 16:9) -->
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:46px 0 14px;" class="reveal">
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--text-dark);line-height:1.2;">
+                Inspirações de Capas — YouTube (1280×720 · 16:9)
+              </h3>
+              <p style="font-size:13px;color:#475569;margin-top:3px;">
+                4 arquétipos de alto contraste (máx. 2–4 palavras) simulados no feed real do YouTube.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
+                <input type="checkbox" id="yt-safe-toggle" style="accent-color:#005ae3;cursor:pointer;">
+                Áreas seguras
+              </label>
+              <div class="seg-group" role="group" aria-label="Tema do feed do YouTube">
+                <button type="button" class="seg-btn is-active" data-yt-feed="dark">Feed Dark</button>
+                <button type="button" class="seg-btn" data-yt-feed="light">Feed Light</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="yt-stage yt-dark reveal" id="yt-feed-stage">
+            <div class="grid-2" style="gap:22px;">
+
+              <!-- Thumb 01: Bastidores & Métricas (KG Verde) -->
+              <article class="yt-card">
+                <div class="yt-thumb" style="background:#040712;background-image:radial-gradient(ellipse 65% 75% at 80% 52%, rgba(40,199,111,0.28), transparent 68%), radial-gradient(ellipse 55% 60% at 15% 15%, rgba(0,90,227,0.25), transparent 70%), radial-gradient(rgba(122,186,255,0.16) 1px, transparent 1px);background-size:100% 100%, 100% 100%, 16px 16px;">
+                  <div class="yt-accent-bar"></div>
+                  <!-- Marca d'água KG -->
+                  <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:22%;top:6%;width:52cqi;height:52cqi;opacity:0.06;pointer-events:none;">
+                    <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#4ade80" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="yt-kg-badge" data-kg-inline="kg-green" data-kg-size="40"></span>
+
+                  <div style="position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1.12fr 0.88fr;align-items:center;padding:12% 4.5% 6%;gap:2.5cqi;">
+                    <div style="display:flex;flex-direction:column;gap:1.4cqi;">
+                      <span style="font-family:var(--font-mono);font-size:2.4cqi;font-weight:700;letter-spacing:0.12em;color:#86efac;">BASTIDORES REAIS</span>
+                      <div style="font-family:var(--font-display);font-size:9.6cqi;font-weight:800;line-height:0.96;letter-spacing:-0.035em;color:#ffffff;text-transform:uppercase;">
+                        +20<br>
+                        <span style="background:linear-gradient(180deg,#86efac 0%,#28c76f 60%,#16a34a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">OFERTAS</span><br>
+                        NO AR
+                      </div>
+                      <!-- Seta curva apontando para o dashboard -->
+                      <svg viewBox="0 0 120 34" aria-hidden="true" style="width:22cqi;height:auto;margin-top:0.5cqi;margin-left:18cqi;">
+                        <path d="M4 26 Q 58 2 110 14" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M98 6 L112 14 L100 24" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+
+                    <!-- Mini Dashboard SaaS -->
+                    <div style="background:linear-gradient(165deg,rgba(17,27,56,0.94),rgba(7,13,36,0.98));border:1.5px solid rgba(74,222,128,0.48);border-radius:3cqi;padding:3.4cqi;transform:rotate(-2.4deg);box-shadow:0 16px 34px -10px rgba(0,0,0,0.8), 0 0 24px rgba(40,199,111,0.22);">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2cqi;">
+                        <span style="font-family:var(--font-mono);font-size:2.1cqi;font-weight:700;color:#4ade80;">● AO VIVO</span>
+                        <span style="font-family:var(--font-mono);font-size:1.9cqi;color:#7abaff;">PAINEL</span>
+                      </div>
+                      <div style="font-family:var(--font-display);font-size:5.6cqi;font-weight:800;line-height:1;color:#ffffff;margin-bottom:0.8cqi;">OPERAÇÃO</div>
+                      <div style="font-family:var(--font-mono);font-size:2.2cqi;font-weight:700;color:#86efac;margin-bottom:2.8cqi;">ESCALA ATIVA ▲</div>
+                      <svg viewBox="0 0 140 52" aria-hidden="true" style="width:100%;height:auto;display:block;">
+                        <rect x="4" y="34" width="16" height="18" rx="3" fill="#005ae3" opacity="0.65"/>
+                        <rect x="27" y="27" width="16" height="25" rx="3" fill="#005ae3"/>
+                        <rect x="50" y="22" width="16" height="30" rx="3" fill="#4da3ff"/>
+                        <rect x="73" y="16" width="16" height="36" rx="3" fill="#00cfe8"/>
+                        <rect x="96" y="10" width="16" height="42" rx="3" fill="#28c76f"/>
+                        <rect x="119" y="3" width="16" height="49" rx="3" fill="#4ade80"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <span class="yt-duration">14:32</span>
+                  <div class="yt-safe-overlay"><div class="yt-safe-frame"></div><div class="yt-safe-danger"></div></div>
+                </div>
+                <div class="yt-meta-row">
+                  <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
+                  <div>
+                    <div class="yt-meta-title">Como organizo +20 ofertas de low ticket rodando ao mesmo tempo</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Bastidores &amp; Métricas · KG Verde</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Thumb 02: Autoridade / Rosto + Promessa (KG Azul) -->
+              <article class="yt-card">
+                <div class="yt-thumb" style="background:#040712;background-image:radial-gradient(ellipse 58% 85% at 76% 48%, rgba(0,90,227,0.52), transparent 68%), radial-gradient(ellipse 40% 55% at 74% 38%, rgba(0,207,232,0.22), transparent 65%), radial-gradient(rgba(122,186,255,0.16) 1px, transparent 1px);background-size:100% 100%, 100% 100%, 16px 16px;">
+                  <div class="yt-accent-bar"></div>
+                  <!-- Foto Kaique com fade lateral limpo -->
+                  <div style="position:absolute;top:0;right:0;bottom:0;width:54%;z-index:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 20%, #000 44%, #000 100%);mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 20%, #000 44%, #000 100%);">
+                    <img src="./author.webp" alt="Kaique Giongo" width="500" height="500" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:contrast(1.06) saturate(1.02);">
+                    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,90,227,0.18) 0%, transparent 45%, rgba(4,7,18,0.68) 100%);"></div>
+                  </div>
+                  <!-- Marca d'água KG -->
+                  <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:-4%;bottom:-8%;width:48cqi;height:48cqi;opacity:0.065;pointer-events:none;z-index:1;">
+                    <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#7abaff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="yt-kg-badge" data-kg-inline="kg-primary" data-kg-size="40"></span>
+
+                  <div style="position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:12% 42% 6% 4.8%;gap:1.8cqi;">
+                    <div style="font-family:var(--font-display);font-size:9.8cqi;font-weight:800;line-height:0.98;letter-spacing:-0.035em;color:#ffffff;text-transform:uppercase;text-shadow:0 4px 18px rgba(4,7,18,0.8);">
+                      O NICHO<br>
+                      <span style="display:inline-block;margin-top:1.2cqi;padding:0.8cqi 2.2cqi 1.1cqi;border-radius:1.8cqi;background:linear-gradient(90deg,#4da3ff,#00cfe8);color:#040712;font-size:8.4cqi;box-shadow:0 0 22px rgba(0,207,232,0.45);">ESQUECIDO</span>
+                    </div>
+                    <span style="font-family:var(--font-mono);font-size:2.4cqi;font-weight:700;letter-spacing:0.1em;color:#cdd6e6;text-shadow:0 2px 8px rgba(4,7,18,0.9);">
+                      CONCURSOS · LOW TICKET
+                    </span>
+                  </div>
+
+                  <span class="yt-duration">11:08</span>
+                  <div class="yt-safe-overlay"><div class="yt-safe-frame"></div><div class="yt-safe-danger"></div></div>
+                </div>
+                <div class="yt-meta-row">
+                  <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
+                  <div>
+                    <div class="yt-meta-title">Por que concursos públicos é o nicho mais previsível no low ticket</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Autoridade &amp; Rosto · KG Azul</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Thumb 03: Contraste / Split VS (KG Vazado) -->
+              <article class="yt-card">
+                <div class="yt-thumb" style="background:#040712;">
+                  <div class="yt-accent-bar"></div>
+                  <!-- Split esquerdo (vermelho) e direito (verde) -->
+                  <div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;">
+                    <div style="background:radial-gradient(ellipse 90% 80% at 30% 50%, rgba(255,107,107,0.24), transparent 72%), #090611;border-right:1px solid rgba(255,255,255,0.14);"></div>
+                    <div style="background:radial-gradient(ellipse 90% 80% at 72% 50%, rgba(40,199,111,0.26), transparent 72%), #041016;"></div>
+                  </div>
+                  <!-- Marca d'água KG central -->
+                  <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48cqi;height:48cqi;opacity:0.055;pointer-events:none;">
+                    <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ff6b6b" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#4ade80" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="yt-kg-badge" data-kg-inline="kg-outline" data-kg-size="40"></span>
+
+                  <!-- Selo VS central -->
+                  <div style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;width:10.5cqi;height:10.5cqi;border-radius:50%;background:#040712;border:2px solid rgba(255,255,255,0.45);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:3.6cqi;font-weight:800;color:#ffffff;box-shadow:0 0 24px rgba(0,0,0,0.85);">
+                    VS
+                  </div>
+
+                  <div style="position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;">
+                    <div style="padding:12% 10% 6% 6%;display:flex;flex-direction:column;align-items:center;gap:1.5cqi;">
+                      <span style="font-family:var(--font-mono);font-size:2.4cqi;font-weight:800;color:#ff6b6b;letter-spacing:0.08em;">✗ COMPLEXO</span>
+                      <div style="font-family:var(--font-display);font-size:9cqi;font-weight:800;line-height:0.96;letter-spacing:-0.03em;color:#fca5a5;text-decoration:line-through;text-decoration-thickness:0.75cqi;text-decoration-color:#ff6b6b;">
+                        JEITO<br>CARO
+                      </div>
+                      <span style="font-family:var(--font-mono);font-size:2.2cqi;color:rgba(255,255,255,0.55);">MESES TESTANDO</span>
+                    </div>
+                    <div style="padding:12% 6% 6% 10%;display:flex;flex-direction:column;align-items:center;gap:1.5cqi;">
+                      <span style="font-family:var(--font-mono);font-size:2.4cqi;font-weight:800;color:#4ade80;letter-spacing:0.08em;">✓ VALIDADO</span>
+                      <div style="font-family:var(--font-display);font-size:9cqi;font-weight:800;line-height:0.96;letter-spacing:-0.03em;color:#ffffff;text-shadow:0 0 22px rgba(74,222,128,0.35);">
+                        JEITO<br><span style="color:#4ade80;">DIRETO</span>
+                      </div>
+                      <span style="font-family:var(--font-mono);font-size:2.2cqi;color:#86efac;">EXECUÇÃO RÁPIDA</span>
+                    </div>
+                  </div>
+
+                  <span class="yt-duration">09:45</span>
+                  <div class="yt-safe-overlay"><div class="yt-safe-frame"></div><div class="yt-safe-danger"></div></div>
+                </div>
+                <div class="yt-meta-row">
+                  <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
+                  <div>
+                    <div class="yt-meta-title">Pare de complicar sua operação (jeito caro vs. jeito direto)</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Contraste / Mito · KG Vazado</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Thumb 04: Tutorial Fundo Claro — Quebra de Padrão (KG Dark) -->
+              <article class="yt-card">
+                <div class="yt-thumb" style="background:linear-gradient(135deg,#ffffff 0%,#f1f6ff 55%,#e7effd 100%);background-image:radial-gradient(rgba(0,90,227,0.11) 1px, transparent 1px), linear-gradient(135deg,#ffffff 0%,#f1f6ff 55%,#e7effd 100%);background-size:15px 15px, 100% 100%;">
+                  <div class="yt-accent-bar"></div>
+                  <!-- Marca d'água KG -->
+                  <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:20%;bottom:-12%;width:52cqi;height:52cqi;opacity:0.06;pointer-events:none;">
+                    <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#060d24" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#005ae3" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="yt-kg-badge" data-kg-inline="kg-dark" data-kg-size="40"></span>
+
+                  <div style="position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1.08fr 0.92fr;align-items:center;padding:12% 4.5% 6%;gap:2.5cqi;">
+                    <div style="display:flex;flex-direction:column;gap:2cqi;">
+                      <span style="font-family:var(--font-mono);font-size:2.3cqi;font-weight:800;letter-spacing:0.1em;color:#005ae3;">PASSO A PASSO</span>
+                      <div style="font-family:var(--font-display);font-size:10.2cqi;font-weight:800;line-height:0.95;letter-spacing:-0.035em;color:#060d24;text-transform:uppercase;">
+                        DO ZERO<br>
+                        <span style="position:relative;display:inline-block;color:#005ae3;">
+                          AO AR
+                          <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:-2%;right:-2%;bottom:-12%;width:104%;height:1.8cqi;">
+                            <path d="M3 9 Q 100 1 197 8" fill="none" stroke="#005ae3" stroke-width="4.5" stroke-linecap="round"/>
+                          </svg>
+                        </span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:1.4cqi;margin-top:1cqi;font-family:var(--font-mono);font-size:2.1cqi;font-weight:800;color:#334155;">
+                        <span style="padding:0.4cqi 1.3cqi;border-radius:999px;background:#060d24;color:#ffffff;">1</span>
+                        <span>→</span>
+                        <span style="padding:0.4cqi 1.3cqi;border-radius:999px;background:#005ae3;color:#ffffff;">2</span>
+                        <span>→</span>
+                        <span style="padding:0.4cqi 1.3cqi;border-radius:999px;background:#16a34a;color:#ffffff;">3</span>
+                        <span style="margin-left:0.5cqi;color:#060d24;">NA PRÁTICA</span>
+                      </div>
+                    </div>
+
+                    <!-- Wireframe Browser / Página -->
+                    <div style="background:#070d24;border-radius:2.6cqi;overflow:hidden;border:1.5px solid rgba(0,90,227,0.35);transform:rotate(2.2deg);box-shadow:0 18px 34px -12px rgba(6,13,36,0.42);">
+                      <div style="padding:1.6cqi 2.4cqi;background:#040712;display:flex;align-items:center;gap:1cqi;border-bottom:1px solid rgba(77,163,255,0.18);">
+                        <span style="width:1.4cqi;height:1.4cqi;border-radius:50%;background:#ff5f56;"></span>
+                        <span style="width:1.4cqi;height:1.4cqi;border-radius:50%;background:#ffbd2e;"></span>
+                        <span style="width:1.4cqi;height:1.4cqi;border-radius:50%;background:#27c93f;"></span>
+                        <span style="margin-left:auto;font-family:var(--font-mono);font-size:1.6cqi;color:#7abaff;">index.html</span>
+                      </div>
+                      <div style="height:2px;background:var(--gradient-top-accent);"></div>
+                      <div style="padding:3.2cqi 2.8cqi;display:flex;flex-direction:column;gap:1.8cqi;">
+                        <div style="width:42%;height:1.2cqi;border-radius:999px;background:#00cfe8;opacity:0.85;"></div>
+                        <div style="width:92%;height:2cqi;border-radius:999px;background:#ffffff;"></div>
+                        <div style="width:68%;height:2cqi;border-radius:999px;background:#7abaff;"></div>
+                        <div style="width:84%;height:1.1cqi;border-radius:999px;background:rgba(205,214,230,0.35);"></div>
+                        <div style="margin-top:0.8cqi;padding:1.6cqi;border-radius:1.4cqi;background:linear-gradient(135deg,#0c783b,#16a34a);text-align:center;font-family:var(--font-body);font-size:2cqi;font-weight:800;color:#ffffff;letter-spacing:0.04em;">
+                          NO AR →
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <span class="yt-duration">18:20</span>
+                  <div class="yt-safe-overlay"><div class="yt-safe-frame"></div><div class="yt-safe-danger"></div></div>
+                </div>
+                <div class="yt-meta-row">
+                  <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
+                  <div>
+                    <div class="yt-meta-title">Passo a passo: colocando sua primeira página de low ticket no ar</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Tutorial Claro · Quebra de padrão no feed dark · KG Dark</div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Specs Rápidas YouTube -->
+          <div class="grid-4 reveal" style="margin-top:14px;">
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Formato</span>
+              <span class="yt-spec-v">1280×720 px</span>
+              <span class="yt-spec-d">Proporção <code>16:9</code> (JPG/PNG &lt; 2 MB). Exporte em <code>2560×1440</code> no Figma se quiser nitidez extra.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Texto na Capa</span>
+              <span class="yt-spec-v">2 a 4 palavras</span>
+              <span class="yt-spec-d"><strong>Space Grotesk Bold</strong> (<code>110–155px</code>). Complemente o título — nunca repita a mesma frase.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Zona de Perigo</span>
+              <span class="yt-spec-v">Canto inf. direito</span>
+              <span class="yt-spec-d">Deixe livre para o tempo do vídeo (<code>~140×56px</code> em <code>1280×720</code>). Use o toggle <em>Áreas seguras</em> acima.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Assinatura KG</span>
+              <span class="yt-spec-v">Canto sup. esq.</span>
+              <span class="yt-spec-d">Monograma <code>64–76px</code> adaptado à cor da capa + <code>KG</code> gigante ao fundo com <code>5–6%</code> de opacidade.</span>
             </div>
           </div>
         </div>
@@ -4169,6 +4613,7 @@ Design System Oficial v1.0 (Estética Tech Dark Navy + Azul Elétrico + Ciano + 
 - Destaques alternados: palavra circulada (#00CFE8 no dark / #005AE3 no light), sublinhado orgânico curvado SVG, faixa highlight pill (#4DA3FF -> #00CFE8, texto #040712, raio 8–10px) e texto gradiente (#4DA3FF -> #00CFE8 no dark / #003EA8 -> #005AE3 -> #0088CC no light).
 - Botões CTA (raio 13px, CAPS + seta →): Verde (#0C783B -> #16A34A -> #0A6833) no Hero e fundos claros; Azul elétrico (#003EA8 -> #005AE3 -> #008CD6) em fundos escuros secundários e próximo a preços verdes.
 - Monograma KG adaptativo nos posts (fixo no canto inferior esquerdo + @kaique.giongo, com marca d'água sutil opcional de 5–6% ao fundo): KG Azul em capas dark, KG Dark em slides claros, KG Verde em resultados/provas/CTA, KG Vazado ou Light sobre fotos e Reels.
+- YouTube Thumbnails (1280×720 · 16:9): máximo 2 a 4 palavras em Space Grotesk Bold (110–155px), sem repetir o título do vídeo, monograma KG no canto superior esquerdo (64–76px) + marca d'água KG 5–6% ao fundo e canto inferior direito livre para o selo de duração. Alternar fundos Dark Navy e fundo claro (#FFFFFF / #E7EFFD) para quebrar padrão no feed escuro.
 
 6. O QUE NUNCA FAZER
 - Não usar preto chapado #000000, dourado, roxo neon ou fontes cursivas/serifadas.
@@ -4419,6 +4864,24 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           document.querySelectorAll("[data-lab-mode]").forEach(b => b.classList.toggle("is-active", b === btn));
         });
       });
+
+      const ytStage = document.getElementById("yt-feed-stage");
+      if (ytStage) {
+        document.querySelectorAll("[data-yt-feed]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const dark = btn.dataset.ytFeed === "dark";
+            ytStage.classList.toggle("yt-dark", dark);
+            ytStage.classList.toggle("yt-light", !dark);
+            document.querySelectorAll("[data-yt-feed]").forEach(b => b.classList.toggle("is-active", b === btn));
+          });
+        });
+        const ytSafeToggle = document.getElementById("yt-safe-toggle");
+        if (ytSafeToggle) {
+          ytSafeToggle.addEventListener("change", () => {
+            ytStage.classList.toggle("show-safe", ytSafeToggle.checked);
+          });
+        }
+      }
 
       /* =====================================================
          SPOTLIGHT DESKTOP
