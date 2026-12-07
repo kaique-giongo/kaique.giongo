@@ -6883,7 +6883,6 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
         const isLight = p.theme === "light";
         const footBorder = p.footBorder || (isLight ? "#dbe4f0" : "rgba(77,163,255,0.18)");
         const footLeftCol = isLight ? "#334155" : "#cdd6e6";
-        const counterCol = isLight ? "#64748b" : "rgba(205,214,230,0.72)";
 
         let headLeft = "";
         if (p.dots) {
@@ -6921,7 +6920,6 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
             <div class="ig-art-body">
               <div class="ig-art-head">
                 ${headLeft}
-                <span style="font-family:var(--font-mono);font-size:2.9cqi;font-weight:700;color:${counterCol};letter-spacing:0.04em;">${p.counter}</span>
               </div>
               ${p.bodyHTML}
               <div class="ig-art-foot" style="border-top:1px solid ${footBorder};color:${footLeftCol};">
@@ -7289,11 +7287,6 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           ctx.fillStyle = p.kg === "kg-green" ? "#4ade80" : isLight ? "#005ae3" : "#00cfe8";
           ctx.fill();
         }
-        ctx.font = "700 30px ui-monospace, Menlo, Consolas, monospace";
-        ctx.fillStyle = isLight ? "#64748b" : "rgba(205,214,230,0.72)";
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
-        ctx.fillText(p.counter, W - padX, 91);
 
         /* Conteúdo central específico de cada um dos 12 posts */
         ctx.textAlign = "left";
