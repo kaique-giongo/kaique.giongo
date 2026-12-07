@@ -2082,22 +2082,13 @@
       border-top: 1px solid rgba(77, 163, 255, 0.16);
     }
 
-    .footer-brand {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 28px;
-      font-weight: 800;
-      background: var(--gradient-principal);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      display: inline-block;
-    }
-
-    .footer-author {
-      margin-top: 12px;
-      font-size: 15px;
-      color: #9ba8c2;
-      margin-bottom: 20px;
+    .footer-logo {
+      display: block;
+      width: min(256px, 82vw);
+      height: auto;
+      margin: 0 auto 22px auto;
+      overflow: visible;
+      pointer-events: none;
     }
 
     .footer-payments {
@@ -2477,6 +2468,10 @@
       .price-cents {
         font-size: 36px;
         margin-top: 12px;
+      }
+
+      .footer-logo {
+        width: 276px;
       }
     }
 
@@ -4072,8 +4067,15 @@
        📋 SEÇÃO 15 — RODAPÉ
        ===================================================== -->
   <footer>
-    <div class="footer-brand">Desafio Copia e Cola</div>
-    <p class="footer-author">Kaique Giongo · Low Ticket de Concursos</p>
+    <svg class="footer-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 96" width="338" height="96" role="img" aria-label="Kaique Giongo — Low Ticket de Concursos">
+      <g transform="translate(8, 12) scale(0.72)">
+        <rect width="100" height="100" rx="22" fill="#005ae3"/>
+        <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="98" y="48" font-family="'Space Grotesk', sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#ffffff">Kaique Giongo</text>
+      <text x="100" y="72" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#00cfe8">LOW TICKET DE CONCURSOS</text>
+    </svg>
 
     <div class="footer-payments">
       <span class="footer-pay-pill">
@@ -4098,7 +4100,7 @@
     </div>
 
     <p class="footer-disclaimer">
-      Este produto é digital e inclui aulas gravadas, materiais de referência e acesso ao Grupo VIP no WhatsApp com dicas, hacks, tendências e bastidores da operação, sem mentoria ou atendimento individual. A meta de R$ 50 por dia e o prazo estimado de 2 a 3 dias para montar a estrutura são apenas referências e não representam promessa ou garantia de vendas, faturamento ou lucro. Os resultados variam conforme a execução individual, verba de anúncios, público, oferta e condições do mercado.
+      Produto digital com aulas gravadas, materiais de referência e acesso ao Grupo VIP no WhatsApp, sem mentoria ou atendimento individual. Valores e prazos citados são apenas referências e não garantem vendas, faturamento ou lucro. Os resultados variam conforme execução, verba e mercado.
     </p>
 
     <p class="footer-copy">© <span class="js-current-year">2026</span> Desafio Copia e Cola — Kaique Giongo</p>
