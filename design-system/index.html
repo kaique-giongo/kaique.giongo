@@ -2052,9 +2052,10 @@
     }
 
     .ig-highlights-row {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 20px;
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid rgba(77, 163, 255, 0.14);
@@ -2064,42 +2065,38 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       text-align: center;
+      min-width: 60px;
     }
 
     .ig-hl-circle {
-      width: 44px;
-      height: 44px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: #070d24;
-      border: 1.5px solid rgba(77, 163, 255, 0.45);
+      border: 1.5px solid rgba(77, 163, 255, 0.48);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .ig-hl-name {
-      font-size: 9.5px;
+      font-size: 11px;
       color: #cdd6e6;
       line-height: 1.15;
     }
 
     .hl-download-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-top: 14px;
     }
 
-    @media (min-width: 640px) {
-      .hl-download-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
     .hl-dl-card {
-      padding: 12px 10px;
+      min-width: 0;
+      padding: 12px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3248,7 +3245,7 @@
             <h2 class="sec-title">Aplicação Real no <span class="txt-highlight">Instagram &amp; Conteúdo</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
-              Teste as <strong>3 opções de bio</strong> ao vivo no simulador, copie o nome SEO, baixe as <strong>6 capas de destaque em SVG</strong> e siga os modelos de carrossel <code>4:5</code> e legendas de Reels.
+              Teste as <strong>3 opções de bio</strong> ao vivo no simulador, copie o nome SEO, baixe as <strong>3 capas de destaque em SVG</strong> e siga os modelos de carrossel <code>4:5</code> e legendas de Reels.
             </p>
           </div>
 
@@ -3298,7 +3295,7 @@
               <div class="ig-highlights-row" id="ig-hl-preview"></div>
             </div>
 
-            <!-- Controles de Bio + Download das 6 Capas de Destaque -->
+            <!-- Controles de Bio + Download das 3 Capas de Destaque -->
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="light-card" style="padding:20px;">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
@@ -3325,7 +3322,7 @@
               </div>
 
               <div class="light-card" style="padding:20px;">
-                <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">6 Capas de Destaque Oficiais (1080×1080 SVG)</strong>
+                <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">3 Capas de Destaque Oficiais (1080×1080 SVG)</strong>
                 <p style="font-size:12.5px;color:#475569;margin-top:3px;">Baixe cada <code>.svg</code> e suba direto no Canva ou Figma em alta resolução.</p>
                 <div class="hl-download-grid" id="hl-download-grid"></div>
               </div>
@@ -3884,7 +3881,7 @@
       `).join("");
 
       /* =====================================================
-         INSTAGRAM BIOS & 6 CAPAS DE DESTAQUE SVG (07)
+         INSTAGRAM BIOS & 3 CAPAS DE DESTAQUE SVG (07)
          ===================================================== */
       const BIOS = [
         {
@@ -3925,46 +3922,25 @@
 
       const HIGHLIGHTS = [
         {
-          id: "comece-aqui",
-          name: "Comece",
-          full: "Comece Aqui",
-          color: "#00cfe8",
-          icon: `<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="#00cfe8" stroke-width="1.9" stroke-linejoin="round" fill="none"/>`
-        },
-        {
-          id: "provas",
-          name: "Provas",
-          full: "Provas",
-          color: "#4ade80",
-          icon: `<path d="M3 17l5.5-5.5 4 4L21 7" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 7h5v5" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
-        },
-        {
-          id: "concursos",
-          name: "Concursos",
-          full: "Concursos",
-          color: "#4da3ff",
-          icon: `<circle cx="12" cy="12" r="8" stroke="#4da3ff" stroke-width="1.9" fill="none"/><circle cx="12" cy="12" r="4" stroke="#4da3ff" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="1.4" fill="#00cfe8"/>`
-        },
-        {
-          id: "bastidores",
-          name: "Bastidores",
-          full: "Bastidores",
-          color: "#00cfe8",
-          icon: `<rect x="3" y="4" width="18" height="13" rx="2" stroke="#00cfe8" stroke-width="1.9" fill="none"/><path d="M8 20h8M12 17v3M9 9l-2 1.8L9 12.6M15 9l2 1.8-2 1.8" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
-        },
-        {
-          id: "projetos",
-          name: "Projetos",
-          full: "Projetos",
+          id: "desafio",
+          name: "Desafio",
+          full: "Desafio",
           color: "#00cfe8",
           icon: `<rect x="6" y="6" width="9" height="9" rx="1.5" stroke="#ffffff" stroke-width="1.9" fill="none"/><rect x="10" y="10" width="9" height="9" rx="1.5" fill="#070d24" stroke="#00cfe8" stroke-width="1.9"/>`
         },
         {
-          id: "duvidas",
-          name: "Dúvidas",
-          full: "Dúvidas",
+          id: "youtube",
+          name: "YouTube",
+          full: "YouTube",
           color: "#4da3ff",
-          icon: `<circle cx="12" cy="12" r="9" stroke="#4da3ff" stroke-width="1.9" fill="none"/><path d="M9.5 9.4a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.6" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" fill="none"/><circle cx="12" cy="17.1" r="1" fill="#00cfe8"/>`
+          icon: `<rect x="2.8" y="5.5" width="18.4" height="13" rx="3.5" stroke="#4da3ff" stroke-width="1.9" fill="none"/><path d="M10 9.4l5 2.6-5 2.6V9.4z" fill="#00cfe8"/>`
+        },
+        {
+          id: "resultados",
+          name: "Resultados",
+          full: "Resultados",
+          color: "#4ade80",
+          icon: `<path d="M3 17l5.5-5.5 4 4L21 7" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 7h5v5" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
         }
       ];
 
@@ -3993,7 +3969,7 @@
       document.getElementById("ig-hl-preview").innerHTML = HIGHLIGHTS.map(h => `
         <div class="ig-hl">
           <div class="ig-hl-circle">
-            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">${h.icon}</svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${h.icon}</svg>
           </div>
           <span class="ig-hl-name">${h.name}</span>
         </div>
