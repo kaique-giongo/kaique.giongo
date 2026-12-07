@@ -3245,7 +3245,7 @@
             <h2 class="sec-title">Aplicação Real no <span class="txt-highlight">Instagram &amp; Conteúdo</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
-              Teste as <strong>3 opções de bio</strong> ao vivo no simulador, copie o nome SEO, baixe as <strong>3 capas de destaque em SVG</strong> e siga os modelos de carrossel <code>4:5</code> e legendas de Reels.
+              Veja a <strong>prévia oficial do perfil</strong> no simulador, copie o nome SEO e a bio, baixe as <strong>3 capas de destaque em SVG</strong> e siga os modelos de carrossel <code>4:5</code> e legendas de Reels.
             </p>
           </div>
 
@@ -3308,17 +3308,11 @@
               </div>
 
               <div class="light-card" style="padding:20px;">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-                  <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">Opções de Bio Prontas</strong>
-                  <div class="seg-group" role="group" aria-label="Escolher opção de bio">
-                    <button type="button" class="seg-btn is-active" data-bio-idx="0">Opção 1</button>
-                    <button type="button" class="seg-btn" data-bio-idx="1">Opção 2</button>
-                    <button type="button" class="seg-btn" data-bio-idx="2">Opção 3</button>
-                  </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                  <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">Descrição da Bio (Oficial)</strong>
+                  <button type="button" class="mini-btn" id="copy-active-bio">Copiar bio</button>
                 </div>
-                <div id="bio-label" style="font-size:12px;font-weight:700;color:#005ae3;margin-bottom:6px;"></div>
-                <pre id="bio-text-box" style="font-family:var(--font-body);font-size:13.5px;line-height:1.5;white-space:pre-wrap;padding:12px 14px;border-radius:10px;background:#f5f9ff;border:1px solid #dbe4f0;color:#060d24;margin-bottom:10px;"></pre>
-                <button type="button" class="mini-btn" id="copy-active-bio">Copiar esta Bio</button>
+                <pre id="bio-text-box" style="font-family:var(--font-body);font-size:13.5px;line-height:1.5;white-space:pre-wrap;padding:12px 14px;border-radius:10px;background:#f5f9ff;border:1px solid #dbe4f0;color:#060d24;margin:0;"></pre>
               </div>
 
               <div class="light-card" style="padding:20px;">
@@ -3881,44 +3875,17 @@
       `).join("");
 
       /* =====================================================
-         INSTAGRAM BIOS & 3 CAPAS DE DESTAQUE SVG (07)
+         INSTAGRAM BIO OFICIAL & 3 CAPAS DE DESTAQUE SVG (07)
          ===================================================== */
-      const BIOS = [
-        {
-          label: "Opção 1 — Direta / Operação",
-          text: "Sem teoria. Operação real.\n+20 ofertas ativas no nicho de concursos\nBastidores de tráfego, páginas e low ticket\nComece por aqui 👇"
-        },
-        {
-          label: "Opção 2 — Enxuta / Autoridade",
-          text: "Low Ticket de Concursos na prática\n+20 ofertas rodando todo mês\nTráfego pago · Páginas · Métricas reais\nConheça meus projetos 👇"
-        },
-        {
-          label: "Opção 3 — Posicionamento / Execução",
-          text: "Menos teoria, mais execução.\nOperação real em concursos públicos\nConteúdos, materiais e bastidores 👇"
-        }
-      ];
+      const OFFICIAL_BIO = "Desafio Copia e Cola: acesse um low ticket\nde concurso validado (Dez/26) para você\nrodar por apenas R$10,00 ↓";
 
       const bioPreview = document.getElementById("ig-bio-preview");
       const bioBox = document.getElementById("bio-text-box");
-      const bioLabel = document.getElementById("bio-label");
-      let activeBio = 0;
-
-      function setBio(idx) {
-        activeBio = idx;
-        bioPreview.textContent = BIOS[idx].text;
-        bioBox.textContent = BIOS[idx].text;
-        bioLabel.textContent = BIOS[idx].label;
-        document.querySelectorAll("[data-bio-idx]").forEach(btn => {
-          btn.classList.toggle("is-active", Number(btn.dataset.bioIdx) === idx);
-        });
-      }
-      document.querySelectorAll("[data-bio-idx]").forEach(btn => {
-        btn.addEventListener("click", () => setBio(Number(btn.dataset.bioIdx)));
-      });
+      bioPreview.textContent = OFFICIAL_BIO;
+      bioBox.textContent = OFFICIAL_BIO;
       document.getElementById("copy-active-bio").addEventListener("click", () => {
-        copyText(BIOS[activeBio].text, "Bio Opção " + (activeBio + 1));
+        copyText(OFFICIAL_BIO, "Bio oficial");
       });
-      setBio(0);
 
       const HIGHLIGHTS = [
         {
