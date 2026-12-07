@@ -2425,6 +2425,263 @@
       color: #ffffff;
     }
 
+    /* YouTube Channel Banner (2560x1440 — TV / Desktop / Mobile) */
+    .ytb-stage {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      border-radius: 20px;
+      padding: 14px;
+      background: #0f0f0f;
+      border: 1px solid #262626;
+      color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .ytb-stage { padding: 20px; }
+    }
+
+    .ytb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ytb-device-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .ytb-device-dim {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #00cfe8;
+    }
+
+    .ytb-tv-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #040712;
+      border: 1px solid rgba(77, 163, 255, 0.3);
+      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.78);
+    }
+
+    .ytb-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Sobreposição vetorial exata de áreas seguras sobre 2560x1440 */
+    .ytb-guides {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.18s ease;
+      container-type: inline-size;
+    }
+
+    .ytb-guides.is-hidden {
+      opacity: 0;
+    }
+
+    .ytb-shade-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 35.3125%;
+      background: rgba(3, 5, 14, 0.44);
+      border-bottom: 1.5px dashed rgba(77, 163, 255, 0.85);
+    }
+
+    .ytb-shade-bot {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 35.3125%;
+      background: rgba(3, 5, 14, 0.44);
+      border-top: 1.5px dashed rgba(77, 163, 255, 0.85);
+    }
+
+    .ytb-overscan {
+      position: absolute;
+      inset: 4.02% 3.98%;
+      border: 1px dashed rgba(205, 214, 230, 0.36);
+    }
+
+    .ytb-tablet-box {
+      position: absolute;
+      top: 35.3125%;
+      left: 13.7695%;
+      width: 72.4609%;
+      height: 29.375%;
+      border-left: 1.5px dashed rgba(122, 186, 255, 0.78);
+      border-right: 1.5px dashed rgba(122, 186, 255, 0.78);
+    }
+
+    .ytb-safe-box {
+      position: absolute;
+      top: 35.3125%;
+      left: 19.8047%;
+      width: 60.3906%;
+      height: 29.375%;
+      border: 2px solid #00cfe8;
+      box-shadow: inset 0 0 0 1px rgba(0, 207, 232, 0.35);
+    }
+
+    .ytb-safe-inner {
+      position: absolute;
+      top: 38.61%;
+      left: 22.46%;
+      width: 55.08%;
+      height: 22.78%;
+      border: 1px dashed rgba(74, 222, 128, 0.65);
+    }
+
+    .ytb-links-zone {
+      position: absolute;
+      top: 59.4%;
+      right: 1.2%;
+      width: 14.8%;
+      height: 4.6%;
+      background: rgba(255, 107, 107, 0.28);
+      border: 1px dashed #ff6b6b;
+      border-radius: 3px;
+    }
+
+    .ytb-tag {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: clamp(7.5px, 1.3cqi, 11px);
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    @media (max-width: 540px) {
+      .ytb-tag,
+      .ytb-desk-link-pill {
+        display: none;
+      }
+    }
+
+    .ytb-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .ytb-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ytb-legend-swatch {
+      width: 14px;
+      height: 0;
+      border-top: 2px solid #00cfe8;
+      display: inline-block;
+    }
+
+    /* Mockups Desktop & Mobile do Canal YouTube */
+    .ytb-devices-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .ytb-devices-split.is-both {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.72fr);
+      }
+    }
+
+    .ytb-desktop-mock {
+      background: #0a0a0c;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .ytb-desktop-banner {
+      width: 100%;
+      aspect-ratio: 2560 / 423;
+      position: relative;
+      overflow: hidden;
+      background: #040712;
+    }
+
+    .ytb-desktop-head {
+      padding: 16px 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ytb-desktop-tabs {
+      display: flex;
+      gap: 18px;
+      padding: 12px 18px 0;
+      margin-top: 10px;
+      border-bottom: 1px solid #27272a;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #a1a1aa;
+      overflow-x: auto;
+    }
+
+    .ytb-desktop-tabs span.is-on {
+      color: #ffffff;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ffffff;
+    }
+
+    .ytb-mobile-mock {
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto;
+      background: #0a0a0c;
+      border: 2px solid #2e2e36;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 10px 10px 14px;
+    }
+
+    .ytb-mobile-banner {
+      width: 100%;
+      aspect-ratio: 1546 / 423;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #040712;
+      border: 1px solid rgba(77, 163, 255, 0.25);
+    }
+
     /* =====================================================
        FEED 3x4 INSTAGRAM + GALERIA 12 POSTS (cqi) + LIGHTBOX
        ===================================================== */
@@ -4631,6 +4888,168 @@
               <span class="yt-spec-d">Monograma <code>64–76px</code> adaptado à cor da capa + <code>KG</code> gigante ao fundo com <code>5–6%</code> de opacidade.</span>
             </div>
           </div>
+
+          <!-- Capa do Canal (Banner / Bio) do YouTube — 2560x1440 px -->
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:48px 0 14px;" class="reveal">
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--text-dark);line-height:1.2;">
+                Capa do Canal — YouTube (2560×1440 px)
+              </h3>
+              <p style="font-size:13px;color:#475569;margin-top:3px;">
+                Arte oficial com sangria completa para <strong>TV</strong>, abas laterais para <strong>Computador</strong> e área segura blindada para <strong>Celular</strong>.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <button type="button" class="mini-btn" id="btn-dl-ytb-clean" style="background:var(--gradient-cta-green);border-color:rgba(74,222,128,0.55);color:#ffffff;">↓ PNG Limpo (2560×1440)</button>
+              <button type="button" class="mini-btn" id="btn-dl-ytb-guides">↓ PNG c/ Guias</button>
+            </div>
+          </div>
+
+          <div class="ytb-stage reveal" id="ytb-stage">
+            <div class="ytb-toolbar">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <div class="seg-group on-dark" role="group" aria-label="Variação da capa do canal">
+                  <button type="button" class="seg-btn is-active" data-ytb-variant="dark">Monograma (Dark)</button>
+                  <button type="button" class="seg-btn" data-ytb-variant="photo">Com Foto</button>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#cbd5e1;cursor:pointer;padding:6px 10px;border-radius:8px;background:rgba(17,27,56,0.85);border:1px solid rgba(77,163,255,0.25);">
+                  <input type="checkbox" id="ytb-guides-toggle" checked style="accent-color:#00cfe8;cursor:pointer;">
+                  Guias &amp; áreas seguras
+                </label>
+              </div>
+              <div class="seg-group on-dark" role="group" aria-label="Filtrar prévia por dispositivo" style="overflow-x:auto;max-width:100%;">
+                <button type="button" class="seg-btn is-active" data-ytb-device="all">Todos (3)</button>
+                <button type="button" class="seg-btn" data-ytb-device="tv">TV</button>
+                <button type="button" class="seg-btn" data-ytb-device="desktop">Computador</button>
+                <button type="button" class="seg-btn" data-ytb-device="mobile">Celular</button>
+              </div>
+            </div>
+
+            <!-- 1) TV / ARQUIVO MESTRE 2560x1440 -->
+            <div id="ytb-panel-tv">
+              <div class="ytb-device-label">
+                <span>TV &amp; Arquivo Mestre (Sangria Completa)</span>
+                <span class="ytb-device-dim">2560 × 1440 px · 16:9</span>
+              </div>
+              <div class="ytb-tv-wrap">
+                <canvas id="ytb-canvas-tv" class="ytb-canvas" width="1280" height="720" aria-label="Prévia completa da capa do canal do YouTube para TV 2560 por 1440"></canvas>
+                <div class="ytb-guides" id="ytb-guides-overlay" aria-hidden="true">
+                  <div class="ytb-shade-top">
+                    <span class="ytb-tag" style="top:14%;left:5%;background:rgba(4,7,18,0.82);color:#cdd6e6;border:1px solid rgba(205,214,230,0.28);">TV + SANGRIA · 2560×1440</span>
+                    <span class="ytb-tag" style="bottom:6px;left:1.5%;background:rgba(0,90,227,0.86);color:#ffffff;">COMPUTADOR · 2560×423</span>
+                  </div>
+                  <div class="ytb-shade-bot">
+                    <span class="ytb-tag" style="top:6px;left:14%;background:rgba(11,19,46,0.9);color:#7abaff;border:1px solid rgba(122,186,255,0.45);">TABLET · 1855×423</span>
+                    <span class="ytb-tag" style="top:6px;right:1.4%;background:rgba(127,29,29,0.9);color:#fecaca;border:1px solid #ff6b6b;">LINKS YT</span>
+                  </div>
+                  <div class="ytb-overscan"></div>
+                  <div class="ytb-tablet-box"></div>
+                  <div class="ytb-safe-box">
+                    <span class="ytb-tag" style="top:5px;left:50%;transform:translateX(-50%);background:rgba(4,7,18,0.92);color:#00cfe8;border:1px solid #00cfe8;">SEGURA · CELULAR 1546×423</span>
+                  </div>
+                  <div class="ytb-safe-inner"></div>
+                  <div class="ytb-links-zone"></div>
+                </div>
+              </div>
+              <div class="ytb-legend">
+                <span class="ytb-legend-item"><span class="ytb-legend-swatch" style="border-top-color:#00cfe8;"></span>Celular / Segura (<code>1546×423</code>)</span>
+                <span class="ytb-legend-item"><span class="ytb-legend-swatch" style="border-top:1.5px dashed #4ade80;"></span>Respiro interno (<code>1410×328</code>)</span>
+                <span class="ytb-legend-item"><span class="ytb-legend-swatch" style="border-top:1.5px dashed #7abaff;"></span>Tablet (<code>1855×423</code>)</span>
+                <span class="ytb-legend-item"><span class="ytb-legend-swatch" style="border-top:1.5px dashed #4da3ff;"></span>Computador (<code>2560×423</code>)</span>
+                <span class="ytb-legend-item"><span class="ytb-legend-swatch" style="border-top:1.5px dashed rgba(205,214,230,0.5);"></span>Overscan TV (<code>4%</code>)</span>
+                <span class="ytb-legend-item"><span class="ytb-legend-swatch" style="border-top:1.5px dashed #ff6b6b;"></span>Links desktop</span>
+              </div>
+            </div>
+
+            <!-- 2) COMPUTADOR + 3) CELULAR (CORTES REAIS) -->
+            <div class="ytb-devices-split is-both" id="ytb-devices-split">
+              <!-- Computador 2560x423 -->
+              <div id="ytb-panel-desktop" style="min-width:0;">
+                <div class="ytb-device-label">
+                  <span>Computador (Faixa Horizontal)</span>
+                  <span class="ytb-device-dim">2560 × 423 px</span>
+                </div>
+                <div class="ytb-desktop-mock">
+                  <div style="padding:12px 14px 0;">
+                    <div class="ytb-desktop-banner" style="border-radius:10px;border:1px solid rgba(77,163,255,0.22);">
+                      <canvas id="ytb-canvas-desktop" class="ytb-canvas" width="1280" height="212" aria-label="Corte real da capa do canal do YouTube no computador 2560 por 423"></canvas>
+                      <span class="ytb-desk-link-pill" style="position:absolute;right:8px;bottom:6px;font-family:var(--font-mono);font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,0.68);color:#cdd6e6;border:1px solid rgba(255,255,255,0.12);">kaiquegiongo.com.br</span>
+                    </div>
+                  </div>
+                  <div class="ytb-desktop-head">
+                    <img src="./author.webp" alt="Kaique Giongo" width="56" height="56" loading="lazy" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #00cfe8;flex-shrink:0;">
+                    <div style="min-width:0;flex:1 1 180px;">
+                      <div style="font-family:var(--font-display);font-size:16.5px;font-weight:800;color:#ffffff;line-height:1.15;">Kaique Giongo</div>
+                      <div style="font-size:11px;color:#a1a1aa;margin-top:2px;">@kaique.giongo · Low Ticket de Concursos · Menos teoria, mais execução.</div>
+                    </div>
+                    <span style="padding:7px 14px;border-radius:999px;background:#ffffff;color:#0f0f0f;font-size:11.5px;font-weight:800;flex-shrink:0;">Inscrever-se</span>
+                  </div>
+                  <div class="ytb-desktop-tabs" aria-hidden="true">
+                    <span class="is-on">Início</span>
+                    <span>Vídeos</span>
+                    <span>Shorts</span>
+                    <span>Playlists</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Celular 1546x423 -->
+              <div id="ytb-panel-mobile" style="min-width:0;">
+                <div class="ytb-device-label">
+                  <span>Celular (Área Segura)</span>
+                  <span class="ytb-device-dim">1546 × 423 px</span>
+                </div>
+                <div class="ytb-mobile-mock">
+                  <div style="width:48px;height:4px;border-radius:999px;background:#27272a;margin:0 auto 9px;"></div>
+                  <div class="ytb-mobile-banner">
+                    <canvas id="ytb-canvas-mobile" class="ytb-canvas" width="773" height="212" aria-label="Corte real da capa do canal do YouTube no celular 1546 por 423"></canvas>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;padding:12px 4px 6px;">
+                    <img src="./author.webp" alt="Kaique Giongo" width="46" height="46" loading="lazy" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:1.5px solid #00cfe8;flex-shrink:0;">
+                    <div style="min-width:0;">
+                      <div style="font-family:var(--font-display);font-size:14.5px;font-weight:800;color:#ffffff;line-height:1.15;">Kaique Giongo</div>
+                      <div style="font-size:10.5px;color:#a1a1aa;margin-top:1px;">@kaique.giongo</div>
+                    </div>
+                  </div>
+                  <div style="font-size:10.5px;color:#a1a1aa;line-height:1.38;padding:0 4px 10px;">
+                    Low Ticket de Concursos · Menos teoria, mais execução.
+                  </div>
+                  <div style="width:100%;padding:7px;border-radius:999px;background:#ffffff;color:#0f0f0f;text-align:center;font-size:11px;font-weight:800;">
+                    Inscrever-se
+                  </div>
+                  <div style="display:flex;justify-content:space-around;padding-top:10px;margin-top:8px;border-top:1px solid #232329;font-size:10px;font-weight:700;color:#a1a1aa;">
+                    <span style="color:#ffffff;border-bottom:1.5px solid #fff;padding-bottom:3px;">Início</span>
+                    <span>Vídeos</span>
+                    <span>Shorts</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Specs da Capa do Canal -->
+          <div class="grid-4 reveal" style="margin-top:14px;">
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">TV + Sangria</span>
+              <span class="yt-spec-v">2560×1440 px</span>
+              <span class="yt-spec-d">Arte completa <code>16:9</code>. Textura, brilho e <code>KG</code> até as bordas (margem overscan <code>4%</code>).</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Área Segura</span>
+              <span class="yt-spec-v">1546×423 px</span>
+              <span class="yt-spec-d">Centro exato (<code>x: 507..2053</code>, <code>y: 508..931</code>). Todo texto, logo e rosto ficam <strong>dentro</strong> dessa caixa.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Desktop / Tablet</span>
+              <span class="yt-spec-v">2560 / 1855×423</span>
+              <span class="yt-spec-d">Abas laterais recebem apenas elementos decorativos sutis. Canto inf. direito livre para links.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Upload Studio</span>
+              <span class="yt-spec-v">PNG &lt; 6 MB</span>
+              <span class="yt-spec-d">Baixe o <strong>PNG Limpo</strong> para subir no YouTube Studio ou o <strong>PNG c/ Guias</strong> como gabarito.</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -5519,6 +5938,7 @@ Design System Oficial v1.0 (Estética Tech Dark Navy + Azul Elétrico + Ciano + 
 - Botões CTA (raio 13px, CAPS + seta →): Verde (#0C783B -> #16A34A -> #0A6833) no Hero e fundos claros; Azul elétrico (#003EA8 -> #005AE3 -> #008CD6) em fundos escuros secundários e próximo a preços verdes.
 - Monograma KG adaptativo nos posts (fixo no canto inferior esquerdo + @kaique.giongo, com marca d'água sutil opcional de 5–6% ao fundo): KG Azul em capas dark, KG Dark em slides claros, KG Verde em resultados/provas/CTA, KG Vazado ou Light sobre fotos e Reels.
 - YouTube Thumbnails (1280×720 · 16:9): máximo 2 a 4 palavras em Space Grotesk Bold (110–155px), sem repetir o título do vídeo, monograma KG no canto superior esquerdo (64–76px) + marca d'água KG 5–6% ao fundo e canto inferior direito livre para o selo de duração. Alternar fundos Dark Navy e fundo claro (#FFFFFF / #E7EFFD) para quebrar padrão no feed escuro.
+- Capa do Canal YouTube (Banner): arquivo mestre 2560×1440 px (sangria TV + 4% overscan), faixa desktop 2560×423 px (canto inf. direito livre para links), tablet 1855×423 px e área segura obrigatória 1546×423 px centralizada (respiro interno 1410×328 px) para celular e todos os dispositivos.
 - Área de Membros: fundo escuro #040712 com cards #0B132E, banner topo 1920×600 (mobile 1080×1080), capas verticais de módulo 600×800 (3:4) com marca d'água KG 8%, progresso #005AE3 -> #00CFE8 e conclusão em #4ADE80.
 
 6. O QUE NUNCA FAZER
@@ -7283,6 +7703,409 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
         });
       }
       renderMemberState();
+
+      /* =====================================================
+         CAPA DO CANAL YOUTUBE (2560x1440 · TV / DESK / MOBILE)
+         ===================================================== */
+      let ytbVariant = "dark";
+      let ytbCachedAuthor = null;
+
+      function drawTrackedText(ctx, text, x, y, tracking, align) {
+        const chars = Array.from(text);
+        const widths = chars.map(ch => ctx.measureText(ch).width);
+        const total = widths.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
+        let curX = x;
+        if (align === "center") curX = x - total / 2;
+        else if (align === "right") curX = x - total;
+        ctx.textAlign = "left";
+        for (let i = 0; i < chars.length; i++) {
+          ctx.fillText(chars[i], curX, y);
+          curX += widths[i] + tracking;
+        }
+        return total;
+      }
+
+      function paintYouTubeBanner(canvas, variant, withGuides, authorImg) {
+        const W = 2560, H = 1440;
+        if (canvas.width !== W) canvas.width = W;
+        if (canvas.height !== H) canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        const BAND_Y = 508.5;
+        const BAND_H = 423;
+        const SAFE_X = 507;
+        const SAFE_W = 1546;
+        const TAB_X = 352.5;
+        const TAB_W = 1855;
+
+        /* 1. Fundo Dark Navy + Sangria TV completa */
+        ctx.fillStyle = "#040712";
+        ctx.fillRect(0, 0, W, H);
+
+        /* Brilhos volumétricos suaves (sangria até as bordas da TV) */
+        const gCenter = ctx.createRadialGradient(W * 0.5, H * 0.5, 60, W * 0.5, H * 0.5, 1180);
+        gCenter.addColorStop(0, "rgba(0, 90, 227, 0.34)");
+        gCenter.addColorStop(0.45, "rgba(0, 90, 227, 0.13)");
+        gCenter.addColorStop(1, "transparent");
+        ctx.fillStyle = gCenter;
+        ctx.fillRect(0, 0, W, H);
+
+        const gCyan = ctx.createRadialGradient(W * 0.34, H * 0.44, 30, W * 0.34, H * 0.44, 720);
+        gCyan.addColorStop(0, "rgba(0, 207, 232, 0.16)");
+        gCyan.addColorStop(1, "transparent");
+        ctx.fillStyle = gCyan;
+        ctx.fillRect(0, 0, W, H);
+
+        const gGreen = ctx.createRadialGradient(W * 0.72, H * 0.58, 30, W * 0.72, H * 0.58, 680);
+        gGreen.addColorStop(0, "rgba(40, 199, 111, 0.14)");
+        gGreen.addColorStop(1, "transparent");
+        ctx.fillStyle = gGreen;
+        ctx.fillRect(0, 0, W, H);
+
+        /* Malha de pontos oficial em toda a sangria */
+        drawDotGrid(ctx, W, H, 48, "rgba(122, 186, 255, 0.11)", 1.7);
+
+        /* Anéis orbitais sutis na área de TV */
+        ctx.save();
+        ctx.strokeStyle = "rgba(77, 163, 255, 0.065)";
+        ctx.lineWidth = 2;
+        [520, 760, 1020].forEach(r => {
+          ctx.beginPath();
+          ctx.arc(W * 0.5, H * 0.5, r, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        /* Marcas d'água KG gigantes na sangria TV */
+        drawKGStrokes(ctx, -90, -70, 620, "#7abaff", "#00cfe8", 0.038);
+        drawKGStrokes(ctx, W - 530, H - 550, 620, "#ffffff", "#4ade80", 0.038);
+
+        /* Faixa horizontal sutil (Desktop/Mobile) com linhas luminosas */
+        const bandBg = ctx.createLinearGradient(0, BAND_Y, W, BAND_Y + BAND_H);
+        bandBg.addColorStop(0, "rgba(7, 13, 36, 0.38)");
+        bandBg.addColorStop(0.5, "rgba(11, 19, 46, 0.54)");
+        bandBg.addColorStop(1, "rgba(7, 13, 36, 0.38)");
+        ctx.fillStyle = bandBg;
+        ctx.fillRect(0, BAND_Y, W, BAND_H);
+
+        const beamTop = ctx.createLinearGradient(0, 0, W, 0);
+        beamTop.addColorStop(0, "rgba(0, 62, 168, 0.25)");
+        beamTop.addColorStop(0.22, "#005ae3");
+        beamTop.addColorStop(0.55, "#00cfe8");
+        beamTop.addColorStop(0.82, "#28c76f");
+        beamTop.addColorStop(1, "rgba(40, 199, 111, 0.2)");
+        ctx.fillStyle = beamTop;
+        ctx.fillRect(0, BAND_Y, W, 5);
+
+        const beamBot = ctx.createLinearGradient(0, 0, W, 0);
+        beamBot.addColorStop(0, "transparent");
+        beamBot.addColorStop(0.28, "rgba(0, 90, 227, 0.55)");
+        beamBot.addColorStop(0.5, "rgba(0, 207, 232, 0.72)");
+        beamBot.addColorStop(0.72, "rgba(40, 199, 111, 0.45)");
+        beamBot.addColorStop(1, "transparent");
+        ctx.fillStyle = beamBot;
+        ctx.fillRect(0, BAND_Y + BAND_H - 3, W, 3);
+
+        drawTopBar(ctx, W, 10);
+
+        /* 2. Abas exclusivas de DESKTOP (decorativas — fora de 1546x423) */
+        ctx.save();
+        const barsL = [0.28, 0.42, 0.52, 0.66, 0.8, 0.96];
+        const barColors = ["#005ae3", "#005ae3", "#4da3ff", "#00cfe8", "#28c76f", "#4ade80"];
+        barsL.forEach((ratio, i) => {
+          const bh = 128 * ratio;
+          rRect(ctx, 118 + i * 38, 784 - bh, 24, bh, 6);
+          ctx.fillStyle = barColors[i];
+          ctx.globalAlpha = 0.2 + i * 0.03;
+          ctx.fill();
+        });
+        ctx.globalAlpha = 0.28;
+        const lineL = ctx.createLinearGradient(118, 0, 470, 0);
+        lineL.addColorStop(0, "transparent");
+        lineL.addColorStop(1, "#00cfe8");
+        ctx.fillStyle = lineL;
+        ctx.fillRect(118, 798, 352, 2);
+        ctx.restore();
+
+        drawKGStrokes(ctx, 2135, 545, 310, "#4da3ff", "#00cfe8", 0.13);
+        ctx.save();
+        ctx.globalAlpha = 0.25;
+        const lineR = ctx.createLinearGradient(2090, 0, 2442, 0);
+        lineR.addColorStop(0, "#4ade80");
+        lineR.addColorStop(1, "transparent");
+        ctx.fillStyle = lineR;
+        ctx.fillRect(2090, 798, 352, 2);
+        ctx.restore();
+
+        /* 3. ÁREA SEGURA CENTRAL (1546x423 -> respiro interno x: 575..1985, y: 556..884) */
+        drawKGStrokes(ctx, 1110, 535, 370, "#ffffff", "#00cfe8", 0.048);
+
+        if (variant === "photo") {
+          const leftX = 612;
+          drawKGMonogram(ctx, "kg-primary", leftX, 588, 56);
+          ctx.font = "800 25px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#00cfe8";
+          ctx.textBaseline = "middle";
+          drawTrackedText(ctx, "LOW TICKET DE CONCURSOS", leftX + 74, 616, 4.2, "left");
+
+          ctx.font = "700 116px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textBaseline = "alphabetic";
+          ctx.textAlign = "left";
+          ctx.fillText("Kaique Giongo", leftX - 4, 744, 980);
+
+          ctx.font = "600 36px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#cdd6e6";
+          const p1 = "Menos teoria, ";
+          ctx.fillText(p1, leftX, 804);
+          const p1w = ctx.measureText(p1).width;
+          const p2 = "mais execução.";
+          const p2w = ctx.measureText(p2).width;
+          const tg = ctx.createLinearGradient(leftX + p1w, 0, leftX + p1w + p2w, 0);
+          tg.addColorStop(0, "#4da3ff");
+          tg.addColorStop(0.65, "#00cfe8");
+          tg.addColorStop(1, "#4ade80");
+          ctx.fillStyle = tg;
+          ctx.fillText(p2, leftX + p1w, 804);
+
+          ctx.save();
+          ctx.strokeStyle = "#00cfe8";
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(leftX + p1w, 818);
+          ctx.quadraticCurveTo(leftX + p1w + p2w / 2, 807, leftX + p1w + p2w, 816);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.font = "700 23px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#9eb4d6";
+          ctx.fillText("@kaique.giongo   ·   +20 ofertas ativas   ·   Operação real", leftX, 862, 980);
+
+          const pcx = 1794, pcy = 720, pr = 132;
+          const halo = ctx.createRadialGradient(pcx, pcy, pr * 0.5, pcx, pcy, pr * 1.65);
+          halo.addColorStop(0, "rgba(0, 207, 232, 0.34)");
+          halo.addColorStop(0.55, "rgba(0, 90, 227, 0.18)");
+          halo.addColorStop(1, "transparent");
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(pcx, pcy, pr * 1.65, 0, Math.PI * 2); ctx.fill();
+
+          const ringG = ctx.createLinearGradient(pcx - pr, pcy - pr, pcx + pr, pcy + pr);
+          ringG.addColorStop(0, "#005ae3");
+          ringG.addColorStop(0.55, "#00cfe8");
+          ringG.addColorStop(1, "#28c76f");
+          ctx.beginPath(); ctx.arc(pcx, pcy, pr + 8, 0, Math.PI * 2);
+          ctx.fillStyle = ringG; ctx.fill();
+
+          ctx.beginPath(); ctx.arc(pcx, pcy, pr + 2, 0, Math.PI * 2);
+          ctx.fillStyle = "#040712"; ctx.fill();
+
+          ctx.save();
+          ctx.beginPath(); ctx.arc(pcx, pcy, pr - 2, 0, Math.PI * 2); ctx.clip();
+          if (authorImg) {
+            try { drawCoverImage(ctx, authorImg, pcx - pr, pcy - pr, pr * 2, pr * 2, 0.22); } catch (_) {
+              ctx.fillStyle = "#0b132e"; ctx.fillRect(pcx - pr, pcy - pr, pr * 2, pr * 2);
+            }
+          } else {
+            ctx.fillStyle = "#0b132e"; ctx.fillRect(pcx - pr, pcy - pr, pr * 2, pr * 2);
+            drawKGStrokes(ctx, pcx - 75, pcy - 75, 150, "#ffffff", "#00cfe8", 0.9);
+          }
+          ctx.restore();
+        } else {
+          ctx.font = "700 124px 'Space Grotesk', sans-serif";
+          const nameW = Math.min(ctx.measureText("Kaique Giongo").width, 960);
+          const logoSz = 178;
+          const gap = 46;
+          const lockW = logoSz + gap + nameW;
+          const startX = (W - lockW) / 2;
+          const lockY = 594;
+
+          const kgHalo = ctx.createRadialGradient(startX + logoSz / 2, lockY + logoSz / 2, 20, startX + logoSz / 2, lockY + logoSz / 2, 165);
+          kgHalo.addColorStop(0, "rgba(0, 90, 227, 0.52)");
+          kgHalo.addColorStop(0.6, "rgba(0, 207, 232, 0.16)");
+          kgHalo.addColorStop(1, "transparent");
+          ctx.fillStyle = kgHalo;
+          ctx.beginPath(); ctx.arc(startX + logoSz / 2, lockY + logoSz / 2, 165, 0, Math.PI * 2); ctx.fill();
+
+          drawKGMonogram(ctx, "kg-primary", startX, lockY, logoSz);
+
+          const textX = startX + logoSz + gap;
+          ctx.font = "700 124px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText("Kaique Giongo", textX, lockY + 106, 960);
+
+          ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#00cfe8";
+          ctx.textBaseline = "alphabetic";
+          drawTrackedText(ctx, "LOW TICKET DE CONCURSOS", textX + 4, lockY + 158, 5.2, "left");
+
+          const divW = 190;
+          const divG = ctx.createLinearGradient(W / 2 - divW / 2, 0, W / 2 + divW / 2, 0);
+          divG.addColorStop(0, "#4da3ff");
+          divG.addColorStop(0.55, "#00cfe8");
+          divG.addColorStop(1, "#4ade80");
+          rRect(ctx, W / 2 - divW / 2, 804, divW, 5, 2.5);
+          ctx.fillStyle = divG; ctx.fill();
+
+          ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+          ctx.textBaseline = "middle";
+          const segs = [
+            { t: "Menos teoria, mais execução", c: "#e6f0ff" },
+            { t: "   ●   ", c: "#00cfe8" },
+            { t: "+20 ofertas ativas", c: "#cdd6e6" },
+            { t: "   ●   ", c: "#4ade80" },
+            { t: "@kaique.giongo", c: "#7abaff" }
+          ];
+          const totSegW = segs.reduce((acc, s) => acc + ctx.measureText(s.t).width, 0);
+          let sx = (W - totSegW) / 2;
+          ctx.textAlign = "left";
+          segs.forEach(s => {
+            ctx.fillStyle = s.c;
+            ctx.fillText(s.t, sx, 854);
+            sx += ctx.measureText(s.t).width;
+          });
+        }
+
+        /* 4. Guias opcionais no PNG exportado ("PNG c/ Guias") */
+        if (withGuides) {
+          ctx.save();
+          ctx.fillStyle = "rgba(3, 5, 14, 0.44)";
+          ctx.fillRect(0, 0, W, BAND_Y);
+          ctx.fillRect(0, BAND_Y + BAND_H, W, H - (BAND_Y + BAND_H));
+
+          ctx.setLineDash([14, 10]);
+          ctx.strokeStyle = "rgba(205, 214, 230, 0.45)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(102, 58, W - 204, H - 116);
+
+          ctx.strokeStyle = "#4da3ff";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(0, BAND_Y); ctx.lineTo(W, BAND_Y);
+          ctx.moveTo(0, BAND_Y + BAND_H); ctx.lineTo(W, BAND_Y + BAND_H);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#7abaff";
+          ctx.beginPath();
+          ctx.moveTo(TAB_X, BAND_Y); ctx.lineTo(TAB_X, BAND_Y + BAND_H);
+          ctx.moveTo(TAB_X + TAB_W, BAND_Y); ctx.lineTo(TAB_X + TAB_W, BAND_Y + BAND_H);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(74, 222, 128, 0.75)";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(575, 556, 1410, 328);
+
+          ctx.setLineDash([]);
+          ctx.strokeStyle = "#00cfe8";
+          ctx.lineWidth = 5;
+          ctx.strokeRect(SAFE_X, BAND_Y, SAFE_W, BAND_H);
+
+          ctx.fillStyle = "rgba(255, 107, 107, 0.28)";
+          ctx.fillRect(2150, 855, 380, 66);
+          ctx.setLineDash([10, 8]);
+          ctx.strokeStyle = "#ff6b6b";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(2150, 855, 380, 66);
+
+          ctx.setLineDash([]);
+          const drawLabel = (txt, x, y, bg, fg, border, align) => {
+            ctx.font = "700 22px ui-monospace, Menlo, Consolas, monospace";
+            const tw = ctx.measureText(txt).width;
+            const pw = tw + 26, ph = 38;
+            const lx = align === "center" ? x - pw / 2 : align === "right" ? x - pw : x;
+            rRect(ctx, lx, y, pw, ph, 8);
+            ctx.fillStyle = bg; ctx.fill();
+            if (border) { ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke(); }
+            ctx.fillStyle = fg; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+            ctx.fillText(txt, lx + 13, y + ph / 2);
+          };
+
+          drawLabel("TV + SANGRIA · 2560×1440 (OVERSCAN 4%)", 122, 82, "rgba(4,7,18,0.88)", "#cdd6e6", "rgba(205,214,230,0.4)", "left");
+          drawLabel("COMPUTADOR · 2560×423", 36, BAND_Y - 50, "rgba(0,90,227,0.92)", "#ffffff", "#4da3ff", "left");
+          drawLabel("ÁREA SEGURA · CELULAR 1546×423", W / 2, BAND_Y + 14, "rgba(4,7,18,0.92)", "#00cfe8", "#00cfe8", "center");
+          drawLabel("TABLET · 1855×423", TAB_X, BAND_Y + BAND_H + 16, "rgba(11,19,46,0.94)", "#7abaff", "#7abaff", "left");
+          drawLabel("RESPIRO INTERNO · 1410×328", W / 2, BAND_Y + BAND_H + 16, "rgba(4,17,20,0.94)", "#4ade80", "#4ade80", "center");
+          drawLabel("ZONA LINKS DESKTOP", 2530, BAND_Y + BAND_H + 16, "rgba(127,29,29,0.94)", "#fecaca", "#ff6b6b", "right");
+          ctx.restore();
+        }
+      }
+
+      const ytbMaster = document.createElement("canvas");
+      async function refreshYouTubeBannerPreviews() {
+        const cTv = document.getElementById("ytb-canvas-tv");
+        const cDesk = document.getElementById("ytb-canvas-desktop");
+        const cMob = document.getElementById("ytb-canvas-mobile");
+        if (!cTv || !cDesk || !cMob) return;
+        if (!ytbCachedAuthor) ytbCachedAuthor = await loadAuthorImage();
+        paintYouTubeBanner(ytbMaster, ytbVariant, false, ytbCachedAuthor);
+
+        const tctx = cTv.getContext("2d");
+        tctx.clearRect(0, 0, cTv.width, cTv.height);
+        tctx.drawImage(ytbMaster, 0, 0, 2560, 1440, 0, 0, cTv.width, cTv.height);
+
+        const dctx = cDesk.getContext("2d");
+        dctx.clearRect(0, 0, cDesk.width, cDesk.height);
+        dctx.drawImage(ytbMaster, 0, 508.5, 2560, 423, 0, 0, cDesk.width, cDesk.height);
+
+        const mctx = cMob.getContext("2d");
+        mctx.clearRect(0, 0, cMob.width, cMob.height);
+        mctx.drawImage(ytbMaster, 507, 508.5, 1546, 423, 0, 0, cMob.width, cMob.height);
+      }
+
+      async function downloadYouTubeBannerPNG(withGuides) {
+        showToast(withGuides ? "Gerando gabarito PNG 2560×1440…" : "Gerando capa PNG 2560×1440…");
+        try { await document.fonts.ready; } catch (_) {}
+        if (!ytbCachedAuthor) ytbCachedAuthor = await loadAuthorImage();
+        const out = document.createElement("canvas");
+        paintYouTubeBanner(out, ytbVariant, withGuides, ytbCachedAuthor);
+        const suffix = ytbVariant === "photo" ? "foto" : "dark";
+        const kind = withGuides ? "-com-guias" : "";
+        saveCanvasPNG(out, `kaique-giongo-youtube-banner-${suffix}${kind}-2560x1440.png`);
+      }
+
+      document.querySelectorAll("[data-ytb-variant]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ytbVariant = btn.dataset.ytbVariant;
+          document.querySelectorAll("[data-ytb-variant]").forEach(b => b.classList.toggle("is-active", b === btn));
+          refreshYouTubeBannerPreviews();
+        });
+      });
+
+      const ytbGuidesToggle = document.getElementById("ytb-guides-toggle");
+      const ytbGuidesOverlay = document.getElementById("ytb-guides-overlay");
+      if (ytbGuidesToggle && ytbGuidesOverlay) {
+        ytbGuidesToggle.addEventListener("change", () => {
+          ytbGuidesOverlay.classList.toggle("is-hidden", !ytbGuidesToggle.checked);
+        });
+      }
+
+      document.querySelectorAll("[data-ytb-device]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.ytbDevice;
+          document.querySelectorAll("[data-ytb-device]").forEach(b => b.classList.toggle("is-active", b === btn));
+          const pTv = document.getElementById("ytb-panel-tv");
+          const pDesk = document.getElementById("ytb-panel-desktop");
+          const pMob = document.getElementById("ytb-panel-mobile");
+          const split = document.getElementById("ytb-devices-split");
+          pTv.style.display = (mode === "all" || mode === "tv") ? "" : "none";
+          pDesk.style.display = (mode === "all" || mode === "desktop") ? "" : "none";
+          pMob.style.display = (mode === "all" || mode === "mobile") ? "" : "none";
+          split.style.display = mode === "tv" ? "none" : "";
+          split.classList.toggle("is-both", mode === "all");
+        });
+      });
+
+      const btnYtbClean = document.getElementById("btn-dl-ytb-clean");
+      const btnYtbGuides = document.getElementById("btn-dl-ytb-guides");
+      if (btnYtbClean) btnYtbClean.addEventListener("click", () => downloadYouTubeBannerPNG(false));
+      if (btnYtbGuides) btnYtbGuides.addEventListener("click", () => downloadYouTubeBannerPNG(true));
+
+      refreshYouTubeBannerPreviews();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => refreshYouTubeBannerPreviews()).catch(() => {});
+      }
 
       /* =====================================================
          SPOTLIGHT DESKTOP
