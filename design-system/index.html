@@ -98,6 +98,9 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--mobile-nav-h) + 12px);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     @media (min-width: 1120px) {
@@ -189,9 +192,17 @@
        SHELL PRINCIPAL (SIDEBAR DESKTOP + HEADER MOBILE)
        ===================================================== */
     .app-shell {
-      display: flex;
+      display: block;
       min-height: 100vh;
       width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 1120px) {
+      .app-shell {
+        display: flex;
+      }
     }
 
     .sidebar {
@@ -478,8 +489,10 @@
     /* Main Content Column */
     .main-col {
       width: 100%;
+      max-width: 100%;
       min-width: 0;
       padding-top: var(--mobile-nav-h);
+      overflow-x: clip;
     }
 
     @media (min-width: 1120px) {
@@ -1792,7 +1805,12 @@
     }
 
     .scale-table-wrap {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin-top: 22px;
     }
 
@@ -2368,6 +2386,634 @@
       color: var(--text-dark-muted);
     }
 
+    .yt-dl-btn {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .yt-dark .yt-dl-btn {
+      background: rgba(0, 90, 227, 0.22);
+      border: 1px solid rgba(77, 163, 255, 0.42);
+      color: #e6f0ff;
+    }
+
+    .yt-dark .yt-dl-btn:hover {
+      background: #005ae3;
+      border-color: #00cfe8;
+      color: #ffffff;
+    }
+
+    .yt-light .yt-dl-btn {
+      background: #eef4ff;
+      border: 1px solid rgba(0, 90, 227, 0.24);
+      color: #003ea8;
+    }
+
+    .yt-light .yt-dl-btn:hover {
+      background: #005ae3;
+      border-color: #005ae3;
+      color: #ffffff;
+    }
+
+    /* =====================================================
+       FEED 3x4 INSTAGRAM + GALERIA 12 POSTS (cqi) + LIGHTBOX
+       ===================================================== */
+    .ig-phone.ig-light-mode {
+      background: #ffffff;
+      color: #060d24;
+      border-color: #dbe4f0;
+    }
+
+    .ig-phone.ig-light-mode .ig-stat-num { color: #060d24; }
+    .ig-phone.ig-light-mode .ig-stat-lbl { color: #475569; }
+    .ig-phone.ig-light-mode .ig-bio-block { color: #1e293b; }
+    .ig-phone.ig-light-mode .ig-hl-name { color: #334155; }
+    .ig-phone.ig-light-mode .ig-profile-name { color: #060d24 !important; }
+    .ig-phone.ig-light-mode .ig-msg-btn { background: #f1f5f9 !important; color: #060d24 !important; border-color: #dbe4f0 !important; }
+    .ig-phone.ig-light-mode .ig-highlights-row { border-top-color: #e2e8f0; }
+    .ig-phone.ig-light-mode .ig-feed-tabs { border-top-color: #e2e8f0; border-bottom-color: #e2e8f0; }
+    .ig-phone.ig-light-mode .ig-feed-tab.is-active { color: #060d24; border-bottom-color: #060d24; }
+    .ig-phone.ig-light-mode .ig-feed-tab { color: #94a3b8; }
+
+    .ig-feed-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 14px -18px 2px;
+      border-top: 1px solid rgba(77, 163, 255, 0.14);
+      border-bottom: 1px solid rgba(77, 163, 255, 0.14);
+    }
+
+    .ig-feed-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 0;
+      color: rgba(205, 214, 230, 0.45);
+      border-bottom: 2px solid transparent;
+    }
+
+    .ig-feed-tab.is-active {
+      color: #ffffff;
+      border-bottom-color: #00cfe8;
+    }
+
+    .ig-feed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5px;
+      margin: 0 -18px -22px;
+      border-radius: 0 0 24px 24px;
+      overflow: hidden;
+    }
+
+    .ig-feed-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      padding: 0;
+      border: none;
+      background: #040712;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .ig-feed-tile:hover .ig-tile-hover {
+      opacity: 1;
+    }
+
+    .ig-tile-hover {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: rgba(4, 7, 18, 0.62);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .ig-tile-carousel-ico {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 5;
+      width: 14px;
+      height: 14px;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+      pointer-events: none;
+    }
+
+    /* Arte escalável 4:5 (funciona igual no feed 130px, galeria 320px e modal 440px) */
+    .ig-art {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      container-type: inline-size;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    .ig-art-bar {
+      height: 1.1cqi;
+      min-height: 2px;
+      width: 100%;
+      background: var(--gradient-top-accent);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .ig-art-wm {
+      position: absolute;
+      right: -7cqi;
+      bottom: 9cqi;
+      width: 44cqi;
+      height: 44cqi;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ig-art-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding: 6.2cqi 5.8cqi 5cqi;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .ig-art-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqi;
+    }
+
+    .ig-art-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.3cqi;
+    }
+
+    .ig-art-dot {
+      width: 1.7cqi;
+      height: 1.7cqi;
+      border-radius: 999px;
+    }
+
+    .ig-art-dot.is-on {
+      width: 5.8cqi;
+    }
+
+    .ig-art-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqi;
+      padding-top: 3.1cqi;
+      font-family: var(--font-body);
+      font-size: 3.4cqi;
+      font-weight: 700;
+    }
+
+    .ig-art-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.1cqi;
+    }
+
+    .ig-art-kg {
+      width: 6.8cqi;
+      height: 6.8cqi;
+      display: inline-flex;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+
+    .ig-art-kg svg {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Card da Galeria de 12 Posts */
+    .post-gallery-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .post-gallery-frame {
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(6, 13, 36, 0.12);
+      box-shadow: 0 14px 32px -18px rgba(6, 13, 36, 0.34);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .post-gallery-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px -16px rgba(0, 90, 227, 0.28);
+    }
+
+    .post-gallery-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .post-gallery-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .post-gallery-sub {
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.25;
+    }
+
+    /* Mapa de ritmo 3x4 na coluna direita */
+    .rhythm-map {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .rhythm-cell {
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.25;
+      border: 1px solid rgba(6, 13, 36, 0.12);
+    }
+
+    /* Lightbox Modal */
+    .post-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      background: rgba(3, 5, 14, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .post-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .post-modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #070d24;
+      border: 1px solid rgba(77, 163, 255, 0.34);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.85);
+      transform: scale(0.96);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+
+    .post-modal.is-open .post-modal-box {
+      transform: scale(1);
+    }
+
+    .post-modal-stage {
+      border-radius: 13px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    /* =====================================================
+       08 · PRÉVIA DA ÁREA DE MEMBROS
+       ===================================================== */
+    .member-shell {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: #040712;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 90, 227, 0.3);
+      box-shadow: 0 28px 68px -22px rgba(6, 13, 36, 0.48);
+      color: #ffffff;
+    }
+
+    .member-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #03050e;
+      border-bottom: 1px solid rgba(77, 163, 255, 0.14);
+    }
+
+    .member-url-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9eb4d6;
+      background: rgba(17, 27, 56, 0.72);
+      border: 1px solid rgba(77, 163, 255, 0.18);
+      padding: 3px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(7, 13, 36, 0.92);
+      border-bottom: 1px solid rgba(77, 163, 255, 0.14);
+    }
+
+    .member-nav-links {
+      display: none;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #9eb4d6;
+    }
+
+    @media (min-width: 768px) {
+      .member-nav-links { display: inline-flex; }
+    }
+
+    .member-nav-links button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .member-nav-links button.is-active {
+      color: #ffffff;
+      border-bottom-color: #00cfe8;
+    }
+
+    .member-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 24px;
+      background:
+        radial-gradient(ellipse 65% 85% at 78% 45%, rgba(0, 90, 227, 0.42), transparent 68%),
+        radial-gradient(ellipse 40% 55% at 70% 35%, rgba(0, 207, 232, 0.16), transparent 65%),
+        radial-gradient(rgba(122, 186, 255, 0.14) 1px, transparent 1px),
+        #040712;
+      background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+      border-bottom: 1px solid rgba(77, 163, 255, 0.14);
+    }
+
+    @media (min-width: 768px) {
+      .member-hero { padding: 42px 32px; }
+    }
+
+    .member-hero-photo {
+      display: none;
+    }
+
+    @media (min-width: 700px) {
+      .member-hero-photo {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 44%;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 24%, #000 56%, #000 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.4) 24%, #000 56%, #000 100%);
+      }
+    }
+
+    .member-modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .member-modules-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .mod-cover {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 15px;
+      overflow: hidden;
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px solid rgba(77, 163, 255, 0.26);
+      text-align: left;
+      color: #ffffff;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mod-cover:hover {
+      transform: translateY(-4px);
+      border-color: #00cfe8;
+      box-shadow: 0 20px 40px -16px rgba(0, 90, 227, 0.5);
+    }
+
+    .mod-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .mod-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .member-player-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 16px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .member-player-layout > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .member-player-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .member-player-info {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .member-player-layout {
+        padding: 22px;
+      }
+      .member-player-meta {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .member-player-info {
+        flex: 1 1 260px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .member-player-layout {
+        grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.82fr);
+        padding: 26px;
+      }
+    }
+
+    .member-video-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 15px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 65% at 50% 44%, rgba(0, 90, 227, 0.34), transparent 70%),
+        radial-gradient(rgba(122, 186, 255, 0.15) 1px, transparent 1px),
+        #060c1f;
+      background-size: 100% 100%, 22px 22px, 100% 100%;
+      border: 1px solid rgba(77, 163, 255, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .member-lesson-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(77, 163, 255, 0.14);
+      background: rgba(11, 19, 46, 0.65);
+      color: #cdd6e6;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .member-lesson-item:hover {
+      background: rgba(0, 90, 227, 0.18);
+      color: #ffffff;
+    }
+
+    .member-lesson-item.is-current {
+      background: linear-gradient(90deg, rgba(0, 90, 227, 0.28), rgba(0, 207, 232, 0.1));
+      border-color: #00cfe8;
+      color: #ffffff;
+    }
+
+    .member-lesson-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1.5px solid rgba(77, 163, 255, 0.4);
+      color: #7abaff;
+    }
+
+    .member-lesson-item.is-done .member-lesson-dot {
+      background: rgba(40, 199, 111, 0.2);
+      border-color: #4ade80;
+      color: #4ade80;
+    }
+
+    .member-lesson-item.is-current:not(.is-done) .member-lesson-dot {
+      background: #005ae3;
+      border-color: #00cfe8;
+      color: #ffffff;
+    }
+
     /* =====================================================
        08 · TOM DE VOZ & FAÇA / NÃO FAÇA
        ===================================================== */
@@ -2425,6 +3071,9 @@
        09 · CENTRAL COPIAR & COLAR (CODE BLOCKS)
        ===================================================== */
     .code-panel {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       border-radius: 18px;
       overflow: hidden;
       background: #040712;
@@ -2478,15 +3127,28 @@
 
     pre.code-pre {
       margin: 0;
-      padding: 20px;
+      padding: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.62;
+      font-size: 12px;
+      line-height: 1.6;
       color: #e6f0ff;
       overflow-x: auto;
       max-height: 460px;
       overflow-y: auto;
-      white-space: pre;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 768px) {
+      pre.code-pre {
+        padding: 20px;
+        font-size: 12.5px;
+        white-space: pre;
+        overflow-wrap: normal;
+      }
     }
 
     /* =====================================================
@@ -2631,9 +3293,10 @@
       <a href="#gradientes" class="mobile-pill">04 Gradientes</a>
       <a href="#tipografia" class="mobile-pill">05 Tipografia</a>
       <a href="#componentes" class="mobile-pill">06 Componentes</a>
-      <a href="#perfil" class="mobile-pill">07 Perfil</a>
-      <a href="#voz" class="mobile-pill">08 Voz &amp; Regras</a>
-      <a href="#tokens" class="mobile-pill">09 Tokens</a>
+      <a href="#perfil" class="mobile-pill">07 Perfil &amp; YT</a>
+      <a href="#membros" class="mobile-pill">08 Membros</a>
+      <a href="#voz" class="mobile-pill">09 Voz &amp; Regras</a>
+      <a href="#tokens" class="mobile-pill">10 Tokens</a>
     </nav>
   </header>
 
@@ -2663,9 +3326,10 @@
 
         <div class="sidebar-group-label" style="margin-top:8px;">Aplicação</div>
         <a href="#componentes" class="nav-link"><span class="nav-num">06</span>Componentes UI</a>
-        <a href="#perfil" class="nav-link"><span class="nav-num">07</span>Perfil &amp; Social Media</a>
-        <a href="#voz" class="nav-link"><span class="nav-num">08</span>Voz &amp; Regras de Uso</a>
-        <a href="#tokens" class="nav-link"><span class="nav-num">09</span>Tokens &amp; Exportação</a>
+        <a href="#perfil" class="nav-link"><span class="nav-num">07</span>Perfil, Feed &amp; YouTube</a>
+        <a href="#membros" class="nav-link"><span class="nav-num">08</span>Área de Membros</a>
+        <a href="#voz" class="nav-link"><span class="nav-num">09</span>Voz &amp; Regras de Uso</a>
+        <a href="#tokens" class="nav-link"><span class="nav-num">10</span>Tokens &amp; Exportação</a>
       </nav>
 
       <div class="sidebar-actions">
@@ -2705,7 +3369,7 @@
               <div class="hero-cta-row">
                 <a href="#cores" class="cta-btn cta-green">
                   <span class="cta-main">Explorar o Manual <span class="cta-arrow" aria-hidden="true">→</span></span>
-                  <span class="cta-sub">10 capítulos · Clique e copie</span>
+                  <span class="cta-sub">11 capítulos · Clique e copie</span>
                 </a>
                 <button type="button" class="cta-btn cta-electric" data-copy-prompt>
                   <span class="cta-main">Copiar Prompt IA <span class="cta-arrow" aria-hidden="true">→</span></span>
@@ -3493,8 +4157,8 @@
           </div>
 
           <div class="grid-2 reveal" style="align-items:start;">
-            <!-- Simulador de Perfil Instagram -->
-            <div class="ig-phone">
+            <!-- Simulador Completo de Perfil + Feed 3x4 (12 posts) -->
+            <div class="ig-phone" id="ig-phone">
               <div class="ig-top-bar">
                 <span style="display:inline-flex;align-items:center;gap:5px;">
                   kaique.giongo
@@ -3503,7 +4167,10 @@
                     <path d="M12.8 20.4l4.7 4.7 10-10.2" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </span>
-                <span style="font-family:var(--font-mono);font-size:11px;color:#00cfe8;">PREVIEW</span>
+                <div style="display:inline-flex;gap:3px;padding:2px;border-radius:7px;background:rgba(77,163,255,0.14);" role="group" aria-label="Tema do simulador Instagram">
+                  <button type="button" data-ig-theme="dark" style="padding:2px 7px;border-radius:5px;border:none;font-size:10px;font-weight:700;cursor:pointer;background:#005ae3;color:#ffffff;">Dark</button>
+                  <button type="button" data-ig-theme="light" style="padding:2px 7px;border-radius:5px;border:none;font-size:10px;font-weight:700;cursor:pointer;background:transparent;color:#9eb4d6;">Light</button>
+                </div>
               </div>
 
               <div class="ig-profile-row">
@@ -3512,6 +4179,10 @@
                 </div>
                 <div class="ig-stats">
                   <div>
+                    <div class="ig-stat-num">12</div>
+                    <div class="ig-stat-lbl">Posts</div>
+                  </div>
+                  <div>
                     <div class="ig-stat-num">+20</div>
                     <div class="ig-stat-lbl">Ofertas</div>
                   </div>
@@ -3519,26 +4190,38 @@
                     <div class="ig-stat-num">100%</div>
                     <div class="ig-stat-lbl">Operação</div>
                   </div>
-                  <div>
-                    <div class="ig-stat-num">Real</div>
-                    <div class="ig-stat-lbl">Bastidores</div>
-                  </div>
                 </div>
               </div>
 
-              <div style="font-weight:800;font-size:13.5px;color:#ffffff;margin-bottom:4px;">Kaique Giongo</div>
+              <div class="ig-profile-name" style="font-weight:800;font-size:13.5px;color:#ffffff;margin-bottom:4px;">Kaique Giongo</div>
               <div class="ig-bio-block" id="ig-bio-preview"></div>
               <div style="font-size:12.5px;font-weight:700;color:#4da3ff;margin-bottom:12px;">🔗 kaiquegiongo.com.br</div>
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                 <div style="text-align:center;padding:7px;border-radius:8px;background:#005ae3;color:#ffffff;font-size:12px;font-weight:700;">Seguir</div>
-                <div style="text-align:center;padding:7px;border-radius:8px;background:#0b132e;border:1px solid rgba(77,163,255,0.28);color:#ffffff;font-size:12px;font-weight:700;">Mensagem</div>
+                <div class="ig-msg-btn" style="text-align:center;padding:7px;border-radius:8px;background:#0b132e;border:1px solid rgba(77,163,255,0.28);color:#ffffff;font-size:12px;font-weight:700;">Mensagem</div>
               </div>
 
               <div class="ig-highlights-row" id="ig-hl-preview"></div>
+
+              <!-- Abas do feed Instagram -->
+              <div class="ig-feed-tabs" aria-hidden="true">
+                <div class="ig-feed-tab is-active">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <div class="ig-feed-tab">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <div class="ig-feed-tab">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
+                </div>
+              </div>
+
+              <!-- Grid 3x4 com os 12 posts reais -->
+              <div class="ig-feed-grid" id="ig-feed-grid" aria-label="Prévia do feed 3 por 4 com 12 posts"></div>
             </div>
 
-            <!-- Controles de Bio + Download das 3 Capas de Destaque -->
+            <!-- Controles de Bio + Download das 3 Capas de Destaque + Mapa do Feed -->
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="light-card" style="padding:20px;">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
@@ -3563,130 +4246,49 @@
                 <p style="font-size:12.5px;color:#475569;margin-top:3px;">Baixe cada <code>.svg</code> e suba direto no Canva ou Figma em alta resolução.</p>
                 <div class="hl-download-grid" id="hl-download-grid"></div>
               </div>
-            </div>
-          </div>
 
-          <!-- Mockups de Carrossel 4:5 -->
-          <h3 class="color-group-title reveal" style="margin-top:42px;">
-            <span>Padrão de Carrossel (1080×1350 · 4:5)</span>
-            <span class="color-group-hint">Monograma KG adaptado à cor de cada slide</span>
-          </h3>
-          <div class="grid-3 reveal">
-            <!-- Slide 1: Capa Dark (KG Azul) -->
-            <div class="slide-45 on-dark-surface" style="background:#040712;background-image:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,90,227,0.28), transparent 72%), radial-gradient(rgba(122,186,255,0.16) 1px, transparent 1px);background-size:100% 100%, 18px 18px;color:#ffffff;">
-              <div class="slide-top-line"></div>
-              <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-20px;bottom:28px;width:136px;height:136px;opacity:0.065;pointer-events:none;">
-                <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#7abaff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="slide-inner" style="position:relative;z-index:1;">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <div class="slide-dots" aria-label="Progresso: slide 1 de 7">
-                    <span class="slide-dot is-active"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                  </div>
-                  <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:rgba(205,214,230,0.68);">01 / 07</span>
+              <div class="light-card" style="padding:20px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-display);font-size:15px;color:var(--text-dark);">Ritmo do Feed 3×4 (Regra Xadrez)</strong>
+                  <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#005ae3;">12 POSTS</span>
                 </div>
-                <div>
-                  <div style="font-family:var(--font-display);font-size:24px;font-weight:800;line-height:1.14;letter-spacing:-0.025em;margin-bottom:10px;">
-                    Por que <span class="circled-word" style="font-size:23px;">concursos</span> é o melhor nicho de <span class="hero-highlight-pill" style="font-size:21px;padding:1px 7px;border-radius:6px;">low ticket.</span>
-                  </div>
-                  <p style="font-size:12px;color:#cdd6e6;line-height:1.45;">Bastidores reais de quem roda +20 ofertas ativas todo mês — sem teoria.</p>
-                </div>
-                <div class="slide-foot" style="border-top:1px solid rgba(77,163,255,0.16);color:#a8bedd;">
-                  <span style="display:inline-flex;align-items:center;gap:7px;">
-                    <span data-kg-inline="kg-primary" data-kg-size="22" style="display:inline-flex;line-height:0;"></span>
-                    <span>@kaique.giongo</span>
-                  </span>
-                  <span style="color:#00cfe8;">Arrasta →</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 2: Conteúdo Light (KG Dark) -->
-            <div class="slide-45" style="background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 60%,#ffffff 100%);color:#060d24;border:1px solid #dbe4f0;">
-              <div class="slide-top-line"></div>
-              <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-20px;bottom:28px;width:136px;height:136px;opacity:0.05;pointer-events:none;">
-                <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#060d24" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#005ae3" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="slide-inner" style="position:relative;z-index:1;">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <div class="slide-dots" aria-label="Progresso: slide 2 de 7">
-                    <span class="slide-dot is-light"></span>
-                    <span class="slide-dot is-active-blue"></span>
-                    <span class="slide-dot is-light"></span>
-                    <span class="slide-dot is-light"></span>
-                    <span class="slide-dot is-light"></span>
-                    <span class="slide-dot is-light"></span>
-                    <span class="slide-dot is-light"></span>
-                  </div>
-                  <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:#64748b;">02 / 07</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:10px;">
-                  <div style="font-family:var(--font-display);font-size:20px;font-weight:800;line-height:1.18;color:#060d24;">
-                    Demanda <span style="background:var(--gradient-principal-light);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">recorrente</span> o ano inteiro.
-                  </div>
-                  <div style="width:52px;height:3px;border-radius:999px;background:var(--gradient-principal-light);"></div>
-                  <div style="background:#0b132e;color:#ffffff;padding:13px 14px;border-radius:12px;border:1px solid rgba(77,163,255,0.28);font-size:12px;line-height:1.45;">
-                    <div style="font-family:var(--font-mono);font-size:10px;color:#4ade80;font-weight:700;margin-bottom:4px;">● EDITAL PUBLICADO = URGÊNCIA REAL</div>
-                    Você não precisa convencer o aluno a querer passar — o edital já criou o prazo.
-                  </div>
-                </div>
-                <div class="slide-foot" style="border-top:1px solid #e2e8f0;color:#475569;">
-                  <span style="display:inline-flex;align-items:center;gap:7px;">
-                    <span data-kg-inline="kg-dark" data-kg-size="22" style="display:inline-flex;line-height:0;"></span>
-                    <span>@kaique.giongo</span>
-                  </span>
-                  <span style="color:#005ae3;">Continua →</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 3: CTA Final / Resultados (KG Verde) -->
-            <div class="slide-45 on-dark-surface" style="background:#040712;background-image:radial-gradient(ellipse 80% 50% at 50% 80%, rgba(40,199,111,0.18), transparent 72%), radial-gradient(rgba(122,186,255,0.14) 1px, transparent 1px);background-size:100% 100%, 18px 18px;color:#ffffff;">
-              <div class="slide-top-line"></div>
-              <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-20px;bottom:28px;width:136px;height:136px;opacity:0.06;pointer-events:none;">
-                <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#4ade80" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="slide-inner" style="position:relative;z-index:1;">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <div class="slide-dots" aria-label="Progresso: slide 7 de 7">
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot"></span>
-                    <span class="slide-dot is-active-green"></span>
-                  </div>
-                  <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:rgba(205,214,230,0.68);">07 / 07</span>
-                </div>
-                <div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;">
-                  <div style="font-family:var(--font-display);font-size:21px;font-weight:800;line-height:1.18;">
-                    Quer acompanhar a <span style="color:#00cfe8;">operação real?</span>
-                  </div>
-                  <p style="font-size:12px;color:#cdd6e6;line-height:1.45;">Salve este post, siga <strong style="color:#4ade80;">@kaique.giongo</strong> e acesse o link da bio.</p>
-                  <div style="width:100%;padding:11px 14px;border-radius:10px;background:var(--gradient-cta-green);border:1px solid rgba(74,222,128,0.5);font-size:12px;font-weight:800;letter-spacing:0.02em;">
-                    ACESSE O LINK DA BIO →
-                  </div>
-                </div>
-                <div class="slide-foot" style="border-top:1px solid rgba(74,222,128,0.2);color:#a8bedd;">
-                  <span style="display:inline-flex;align-items:center;gap:7px;">
-                    <span data-kg-inline="kg-green" data-kg-size="22" style="display:inline-flex;line-height:0;"></span>
-                    <span>@kaique.giongo</span>
-                  </span>
-                  <span style="color:#cdd6e6;">Salve &amp; envie</span>
+                <p style="font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45;">
+                  Clique em <strong>qualquer post dentro do celular</strong> para ampliar e baixar em PNG (<code>1080×1350</code>). A sequência abaixo evita colar dois fundos iguais lado a lado:
+                </p>
+                <div class="rhythm-map" id="rhythm-map"></div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:11.5px;color:#334155;">
+                  <span><strong style="color:#060d24;">6</strong> Dark</span>
+                  <span>·</span>
+                  <span><strong style="color:#005ae3;">1</strong> Azul Marca</span>
+                  <span>·</span>
+                  <span><strong style="color:#334155;">3</strong> Branco</span>
+                  <span>·</span>
+                  <span><strong style="color:#003ea8;">2</strong> Azul-Gelo</span>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Galeria das 12 Ideias de Posts (1080×1350 · 4:5 · Download PNG) -->
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:46px 0 16px;" class="reveal">
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--text-dark);line-height:1.2;">
+                12 Ideias de Posts — Instagram (1080×1350 · 4:5)
+              </h3>
+              <p style="font-size:13px;color:#475569;margin-top:3px;">
+                Clique no post para ampliar ou em <strong>↓ PNG</strong> para baixar a imagem real em <code>1080×1350</code> como referência.
+              </p>
+            </div>
+            <div class="seg-group" role="group" aria-label="Filtrar posts por estilo" style="overflow-x:auto;max-width:100%;">
+              <button type="button" class="seg-btn is-active" data-post-filter="all">Todos (12)</button>
+              <button type="button" class="seg-btn" data-post-filter="carousel">Carrossel</button>
+              <button type="button" class="seg-btn" data-post-filter="dark">Dark</button>
+              <button type="button" class="seg-btn" data-post-filter="light">Light</button>
+              <button type="button" class="seg-btn" data-post-filter="verde">Resultados</button>
+            </div>
+          </div>
+
+          <div class="grid-3 reveal" id="ig-posts-grid"></div>
 
           <!-- Guia Rápido: qual monograma usar em cada post -->
           <div class="light-card reveal" style="margin-top:16px;padding:18px 20px;">
@@ -3838,10 +4440,11 @@
                 </div>
                 <div class="yt-meta-row">
                   <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
-                  <div>
+                  <div style="min-width:0;flex:1;">
                     <div class="yt-meta-title">Como organizo +20 ofertas de low ticket rodando ao mesmo tempo</div>
-                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Bastidores &amp; Métricas · KG Verde</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Bastidores &amp; Métricas · KG Verde</div>
                   </div>
+                  <button type="button" class="yt-dl-btn" data-dl-yt="0" title="Baixar capa em PNG 1280×720">↓ PNG</button>
                 </div>
               </article>
 
@@ -3876,10 +4479,11 @@
                 </div>
                 <div class="yt-meta-row">
                   <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
-                  <div>
+                  <div style="min-width:0;flex:1;">
                     <div class="yt-meta-title">Por que concursos públicos é o nicho mais previsível no low ticket</div>
-                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Autoridade &amp; Rosto · KG Azul</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Autoridade &amp; Rosto · KG Azul</div>
                   </div>
+                  <button type="button" class="yt-dl-btn" data-dl-yt="1" title="Baixar capa em PNG 1280×720">↓ PNG</button>
                 </div>
               </article>
 
@@ -3926,10 +4530,11 @@
                 </div>
                 <div class="yt-meta-row">
                   <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
-                  <div>
+                  <div style="min-width:0;flex:1;">
                     <div class="yt-meta-title">Pare de complicar sua operação (jeito caro vs. jeito direto)</div>
-                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Contraste / Mito · KG Vazado</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Contraste / Mito · KG Vazado</div>
                   </div>
+                  <button type="button" class="yt-dl-btn" data-dl-yt="2" title="Baixar capa em PNG 1280×720">↓ PNG</button>
                 </div>
               </article>
 
@@ -3992,10 +4597,11 @@
                 </div>
                 <div class="yt-meta-row">
                   <img src="./author.webp" alt="Kaique Giongo" class="yt-meta-avatar" width="34" height="34" loading="lazy">
-                  <div>
+                  <div style="min-width:0;flex:1;">
                     <div class="yt-meta-title">Passo a passo: colocando sua primeira página de low ticket no ar</div>
-                    <div class="yt-meta-sub">Kaique Giongo · Arquétipo: Tutorial Claro · Quebra de padrão no feed dark · KG Dark</div>
+                    <div class="yt-meta-sub">Kaique Giongo · Tutorial Claro · KG Dark</div>
                   </div>
+                  <button type="button" class="yt-dl-btn" data-dl-yt="3" title="Baixar capa em PNG 1280×720">↓ PNG</button>
                 </div>
               </article>
 
@@ -4031,12 +4637,290 @@
       <div class="section-beam-divider" aria-hidden="true"></div>
 
       <!-- ===================================================
-           08 · TOM DE VOZ & REGRAS DE USO
+           08 · PRÉVIA DA ÁREA DE MEMBROS
+           =================================================== -->
+      <section id="membros" class="brand-sec sec-light-bg sec-tint-bg">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:32px;" class="reveal">
+            <div class="sec-head" style="margin-bottom:0;">
+              <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>08 · Área de Membros</div>
+              <h2 class="sec-title">Experiência do Aluno &amp; <span class="txt-highlight">Portal Dark</span></h2>
+              <div class="headline-divider"></div>
+              <p class="sec-lead">
+                A mesma identidade visual aplicada pós-compra — sensação de produto SaaS premium. Alterne entre a <strong>Vitrine (Home)</strong> e o <strong>Player de Aula</strong>, clique nos módulos e marque aulas como concluídas.
+              </p>
+            </div>
+            <div class="seg-group" role="group" aria-label="Alternar tela da área de membros">
+              <button type="button" class="seg-btn is-active" data-member-view="home">Vitrine (Home)</button>
+              <button type="button" class="seg-btn" data-member-view="player">Player de Aula</button>
+            </div>
+          </div>
+
+          <!-- Janela da Plataforma -->
+          <div class="member-shell on-dark-surface reveal">
+            <div class="member-chrome">
+              <div style="display:inline-flex;align-items:center;gap:6px;">
+                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f56;"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e;"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#27c93f;"></span>
+              </div>
+              <span class="member-url-pill">membros.kaiquegiongo.com.br</span>
+              <span style="font-family:var(--font-mono);font-size:10px;color:#4ade80;font-weight:700;">● ONLINE</span>
+            </div>
+            <div style="height:4px;width:100%;background:var(--gradient-top-accent);"></div>
+
+            <!-- Header interno do Portal -->
+            <div class="member-topbar">
+              <div style="display:inline-flex;align-items:center;gap:10px;">
+                <span data-kg-inline="kg-primary" data-kg-size="30" style="display:inline-flex;"></span>
+                <div style="line-height:1.12;">
+                  <div style="font-family:var(--font-display);font-size:14.5px;font-weight:800;color:#ffffff;">Kaique Giongo</div>
+                  <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:#00cfe8;letter-spacing:0.08em;">ÁREA DE MEMBROS</div>
+                </div>
+              </div>
+
+              <div class="member-nav-links">
+                <button type="button" class="is-active" data-member-view="home">Início</button>
+                <button type="button" data-member-view="player">Minhas Aulas</button>
+                <button type="button" data-member-view="player">Materiais</button>
+              </div>
+
+              <div style="display:inline-flex;align-items:center;gap:10px;">
+                <div style="display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;background:rgba(40,199,111,0.12);border:1px solid rgba(74,222,128,0.34);">
+                  <span style="width:46px;height:5px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;display:inline-block;">
+                    <span id="member-top-bar-fill" style="display:block;height:100%;width:50%;background:linear-gradient(90deg,#00cfe8,#4ade80);transition:width 0.25s ease;"></span>
+                  </span>
+                  <span id="member-top-pct" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#4ade80;">50%</span>
+                </div>
+                <img src="./author.webp" alt="Perfil do aluno" width="30" height="30" loading="lazy" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #00cfe8;">
+              </div>
+            </div>
+
+            <!-- VIEW 1: VITRINE (HOME) -->
+            <div id="member-view-home">
+              <div class="member-hero">
+                <!-- Marca d'água KG -->
+                <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:38%;top:-10%;width:240px;height:240px;opacity:0.05;pointer-events:none;">
+                  <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#7abaff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="member-hero-photo">
+                  <img src="./author.webp" alt="Kaique Giongo" width="500" height="500" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;">
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,7,18,0.18) 0%, rgba(4,7,18,0.72) 100%);"></div>
+                </div>
+                <div style="position:relative;z-index:2;max-width:540px;display:flex;flex-direction:column;gap:12px;">
+                  <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.09em;color:#00cfe8;">● CONTINUAR ASSISTINDO · MÓDULO 02</span>
+                  <h3 style="font-family:var(--font-display);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.12;color:#ffffff;">
+                    Estrutura &amp; Página de <span class="txt-highlight">Alta Conversão</span>
+                  </h3>
+                  <p style="font-size:13.5px;color:#cdd6e6;line-height:1.5;max-width:460px;">
+                    Aula direta ao ponto mostrando como organizar seções, copy, tracking e velocidade no ar sem depender de ferramentas pesadas.
+                  </p>
+                  <div style="max-width:340px;">
+                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:#9eb4d6;margin-bottom:5px;">
+                      <span>Progresso geral do curso</span>
+                      <span id="member-hero-pct" style="color:#4ade80;font-weight:700;">3 de 6 aulas · 50%</span>
+                    </div>
+                    <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                      <div id="member-hero-bar" style="width:50%;height:100%;border-radius:999px;background:linear-gradient(90deg,#005ae3,#00cfe8,#4ade80);transition:width 0.25s ease;"></div>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+                    <button type="button" data-member-view="player" style="padding:11px 20px;border-radius:11px;background:var(--gradient-cta-green);border:1px solid rgba(74,222,128,0.55);color:#ffffff;font-family:var(--font-body);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -8px rgba(22,163,74,0.55);">
+                      ▶ Continuar aula →
+                    </button>
+                    <button type="button" data-member-view="player" style="padding:11px 16px;border-radius:11px;background:rgba(11,19,46,0.85);border:1px solid rgba(77,163,255,0.34);color:#e6f0ff;font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;">
+                      Ver materiais
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Grade de 4 Capas de Módulo (3:4 estilo Netflix) -->
+              <div style="padding:24px 24px 28px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-display);font-size:16px;color:#ffffff;">Módulos da Trilha</strong>
+                  <span style="font-size:12px;color:#9eb4d6;">Clique em um módulo para abrir no player</span>
+                </div>
+                <div class="member-modules-grid">
+                  <!-- Módulo 01 -->
+                  <button type="button" class="mod-cover" data-open-lesson="0" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0,90,227,0.48), transparent 72%), #070d24;">
+                    <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
+                      <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
+                      <span data-kg-inline="kg-primary" data-kg-size="24" style="display:inline-flex;"></span>
+                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(40,199,111,0.2);color:#4ade80;border:1px solid rgba(74,222,128,0.4);">✓ 100%</span>
+                    </div>
+                    <div style="position:relative;z-index:1;width:100%;">
+                      <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(122,186,255,0.28);margin-bottom:6px;">01</div>
+                      <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Fundamentos &amp; Visão</div>
+                      <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">2 aulas · 19 min</div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:100%;background:#4ade80;"></div></div>
+                    </div>
+                  </button>
+
+                  <!-- Módulo 02 -->
+                  <button type="button" class="mod-cover" data-open-lesson="2" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0,207,232,0.4), transparent 72%), #070d24;border-color:rgba(0,207,232,0.5);">
+                    <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
+                      <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
+                      <span data-kg-inline="kg-dark" data-kg-size="24" style="display:inline-flex;"></span>
+                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,207,232,0.18);color:#00cfe8;border:1px solid rgba(0,207,232,0.42);">EM CURSO</span>
+                    </div>
+                    <div style="position:relative;z-index:1;width:100%;">
+                      <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(0,207,232,0.3);margin-bottom:6px;">02</div>
+                      <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Estrutura &amp; Página</div>
+                      <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">2 aulas · 27 min</div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:50%;background:linear-gradient(90deg,#4da3ff,#00cfe8);"></div></div>
+                    </div>
+                  </button>
+
+                  <!-- Módulo 03 -->
+                  <button type="button" class="mod-cover" data-open-lesson="4" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(40,199,111,0.38), transparent 72%), #070d24;">
+                    <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
+                      <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#4ade80" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
+                      <span data-kg-inline="kg-green" data-kg-size="24" style="display:inline-flex;"></span>
+                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.08);color:#cdd6e6;">DISPONÍVEL</span>
+                    </div>
+                    <div style="position:relative;z-index:1;width:100%;">
+                      <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(74,222,128,0.28);margin-bottom:6px;">03</div>
+                      <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Criativos &amp; Oferta</div>
+                      <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">1 aula · 16 min</div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:0%;background:#4ade80;"></div></div>
+                    </div>
+                  </button>
+
+                  <!-- Módulo 04 -->
+                  <button type="button" class="mod-cover" data-open-lesson="5" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(77,163,255,0.34), transparent 72%), #070d24;">
+                    <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
+                      <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#7abaff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
+                      <span data-kg-inline="kg-outline" data-kg-size="24" style="display:inline-flex;"></span>
+                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,90,227,0.28);color:#7abaff;border:1px solid rgba(77,163,255,0.4);">NOVO</span>
+                    </div>
+                    <div style="position:relative;z-index:1;width:100%;">
+                      <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(122,186,255,0.24);margin-bottom:6px;">04</div>
+                      <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Tráfego &amp; Escala</div>
+                      <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">1 aula · 21 min</div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:0%;background:#4da3ff;"></div></div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 2: PLAYER DE AULA -->
+            <div id="member-view-player" style="display:none;">
+              <div class="member-player-layout">
+                <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+                  <div class="member-video-box">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <span id="player-mod-tag" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,90,227,0.26);border:1px solid rgba(77,163,255,0.42);color:#7abaff;">MÓDULO 02 · AULA 03</span>
+                      <span data-kg-inline="kg-outline" data-kg-size="26" style="display:inline-flex;opacity:0.75;"></span>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">
+                      <div style="width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#005ae3,#00cfe8);display:flex;align-items:center;justify-content:center;box-shadow:0 0 32px rgba(0,207,232,0.5);">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="#040712" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
+                      </div>
+                      <div id="player-overlay-title" style="font-family:var(--font-display);font-size:clamp(15px,2.2vw,20px);font-weight:800;color:#ffffff;max-width:420px;"></div>
+                    </div>
+
+                    <div>
+                      <div style="height:5px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin-bottom:7px;">
+                        <div style="width:44%;height:100%;background:linear-gradient(90deg,#005ae3,#00cfe8);"></div>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:#a8bedd;">
+                        <span>▶ 06:14 / <span id="player-dur">14:18</span></span>
+                        <span>1.25x · HD · 1080p</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="member-player-meta">
+                    <div class="member-player-info">
+                      <h4 id="player-title" style="font-family:var(--font-display);font-size:20px;font-weight:800;color:#ffffff;margin-bottom:4px;overflow-wrap:anywhere;"></h4>
+                      <p id="player-desc" style="font-size:13.5px;color:#cdd6e6;line-height:1.48;"></p>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;flex:0 1 auto;max-width:100%;">
+                      <button type="button" id="player-toggle-done" style="padding:9px 14px;border-radius:9px;background:var(--gradient-cta-green);border:1px solid rgba(74,222,128,0.55);color:#ffffff;font-family:var(--font-body);font-size:12.5px;font-weight:800;cursor:pointer;">
+                        ✓ Marcar como concluída
+                      </button>
+                      <button type="button" id="player-next" style="padding:9px 13px;border-radius:9px;background:rgba(0,90,227,0.22);border:1px solid rgba(77,163,255,0.42);color:#ffffff;font-family:var(--font-body);font-size:12.5px;font-weight:700;cursor:pointer;">
+                        Próxima →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div style="padding:14px 16px;border-radius:13px;background:rgba(11,19,46,0.72);border:1px solid rgba(77,163,255,0.18);">
+                    <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#7abaff;letter-spacing:0.08em;margin-bottom:9px;">MATERIAIS DA AULA</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                      <span style="font-size:12px;font-weight:600;color:#e6f0ff;padding:6px 11px;border-radius:8px;background:#070d24;border:1px solid rgba(77,163,255,0.22);">📄 checklist-operacao.pdf</span>
+                      <span style="font-size:12px;font-weight:600;color:#e6f0ff;padding:6px 11px;border-radius:8px;background:#070d24;border:1px solid rgba(77,163,255,0.22);">🧩 estrutura-pagina.html</span>
+                      <span style="font-size:12px;font-weight:600;color:#e6f0ff;padding:6px 11px;border-radius:8px;background:#070d24;border:1px solid rgba(77,163,255,0.22);">⚡ guia-metricas.pdf</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Playlist de Aulas -->
+                <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                    <strong style="font-family:var(--font-display);font-size:14.5px;color:#ffffff;">Conteúdo da Trilha</strong>
+                    <span id="player-list-count" style="font-family:var(--font-mono);font-size:11px;color:#4ade80;font-weight:700;">3/6</span>
+                  </div>
+                  <div id="member-playlist" style="display:flex;flex-direction:column;gap:7px;"></div>
+                  <button type="button" data-member-view="home" style="margin-top:6px;padding:8px 12px;border-radius:9px;background:transparent;border:1px solid rgba(77,163,255,0.24);color:#9eb4d6;font-family:var(--font-body);font-size:12px;font-weight:700;cursor:pointer;">
+                    ← Voltar para a vitrine
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Specs da Área de Membros -->
+          <div class="grid-4 reveal" style="margin-top:16px;">
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Banner Principal</span>
+              <span class="yt-spec-v">1920×600 px</span>
+              <span class="yt-spec-d">Desktop <code>16:5</code> (mobile <code>1080×1080</code>). Rosto à direita com fade para <code>#040712</code>.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Capas de Módulo</span>
+              <span class="yt-spec-v">600×800 px (3:4)</span>
+              <span class="yt-spec-d">Estilo vitrine vertical (ou <code>1280×720</code> em plataformas horizontais), com <code>KG</code> 8% no fundo.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Superfícies</span>
+              <span class="yt-spec-v">#040712 · #0B132E</span>
+              <span class="yt-spec-d">Fundo escuro reduz fadiga visual em aulas longas; bordas finas <code>#4DA3FF</code> em <code>18–26%</code>.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Progresso &amp; Ação</span>
+              <span class="yt-spec-v">Ciano → Verde</span>
+              <span class="yt-spec-d">Barra <code>#005AE3 → #00CFE8</code> durante o curso; <code>#4ADE80</code> exclusivamente em aulas concluídas.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-beam-divider" aria-hidden="true"></div>
+
+      <!-- ===================================================
+           09 · TOM DE VOZ & REGRAS DE USO
            =================================================== -->
       <section id="voz" class="brand-sec sec-dark-bg">
         <div class="container">
           <div class="sec-head reveal">
-            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>08 · Voz, Nomenclatura &amp; Regras</div>
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>09 · Voz, Nomenclatura &amp; Regras</div>
             <h2 class="sec-title">Consistência Verbal &amp; <span class="txt-highlight">O que Evitar</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
@@ -4094,7 +4978,7 @@
       <section id="tokens" class="brand-sec sec-light-bg">
         <div class="container">
           <div class="sec-head reveal">
-            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>09 · Tokens &amp; Exportação</div>
+            <div class="sec-eyebrow"><span class="sec-eyebrow-dot"></span>10 · Tokens &amp; Exportação</div>
             <h2 class="sec-title">Tokens, Paleta &amp; <span class="txt-highlight">Prompt Mestre</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
@@ -4138,6 +5022,27 @@
         <p class="footer-copy">© <span class="js-year">2026</span> Kaique Giongo · Low Ticket de Concursos</p>
       </footer>
     </main>
+  </div>
+
+  <!-- Lightbox de Post 4:5 (Preview + Download PNG) -->
+  <div class="post-modal" id="post-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Prévia ampliada do post">
+    <div class="post-modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="min-width:0;">
+          <div id="post-modal-title" style="font-family:var(--font-display);font-size:15px;font-weight:800;color:#ffffff;"></div>
+          <div id="post-modal-sub" style="font-size:11.5px;color:#9eb4d6;"></div>
+        </div>
+        <button type="button" class="mini-btn" id="post-modal-close" aria-label="Fechar prévia">✕</button>
+      </div>
+      <div class="post-modal-stage" id="post-modal-stage"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" id="post-modal-prev">← Anterior</button>
+          <button type="button" class="mini-btn" id="post-modal-next">Próximo →</button>
+        </div>
+        <button type="button" class="mini-btn" id="post-modal-dl" style="background:var(--gradient-cta-green);border-color:rgba(74,222,128,0.55);color:#ffffff;">↓ Baixar PNG (1080×1350)</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Global -->
@@ -4614,6 +5519,7 @@ Design System Oficial v1.0 (Estética Tech Dark Navy + Azul Elétrico + Ciano + 
 - Botões CTA (raio 13px, CAPS + seta →): Verde (#0C783B -> #16A34A -> #0A6833) no Hero e fundos claros; Azul elétrico (#003EA8 -> #005AE3 -> #008CD6) em fundos escuros secundários e próximo a preços verdes.
 - Monograma KG adaptativo nos posts (fixo no canto inferior esquerdo + @kaique.giongo, com marca d'água sutil opcional de 5–6% ao fundo): KG Azul em capas dark, KG Dark em slides claros, KG Verde em resultados/provas/CTA, KG Vazado ou Light sobre fotos e Reels.
 - YouTube Thumbnails (1280×720 · 16:9): máximo 2 a 4 palavras em Space Grotesk Bold (110–155px), sem repetir o título do vídeo, monograma KG no canto superior esquerdo (64–76px) + marca d'água KG 5–6% ao fundo e canto inferior direito livre para o selo de duração. Alternar fundos Dark Navy e fundo claro (#FFFFFF / #E7EFFD) para quebrar padrão no feed escuro.
+- Área de Membros: fundo escuro #040712 com cards #0B132E, banner topo 1920×600 (mobile 1080×1080), capas verticais de módulo 600×800 (3:4) com marca d'água KG 8%, progresso #005AE3 -> #00CFE8 e conclusão em #4ADE80.
 
 6. O QUE NUNCA FAZER
 - Não usar preto chapado #000000, dourado, roxo neon ou fontes cursivas/serifadas.
@@ -4882,6 +5788,1501 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           });
         }
       }
+
+      /* =====================================================
+         12 POSTS INSTAGRAM (4:5) + FEED 3x4 + LIGHTBOX
+         ===================================================== */
+      const IG_POSTS = [
+        {
+          id: 1,
+          slug: "01-por-que-concursos",
+          title: "Por que concursos",
+          subtitle: "Carrossel 01/07 · KG Azul",
+          rhythm: "01 Dark",
+          rhythmBg: "#040712",
+          rhythmFg: "#7abaff",
+          theme: "dark",
+          kg: "kg-primary",
+          kgLabel: "KG Azul",
+          isCarousel: true,
+          tags: ["carousel", "dark"],
+          dots: { total: 7, active: 0, color: "cyan" },
+          counter: "01 / 07",
+          footRight: "Arrasta →",
+          footRightColor: "#00cfe8",
+          wmK: "#7abaff", wmG: "#00cfe8", wmOp: 0.065,
+          bgStyle: "background:#040712;background-image:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,90,227,0.3), transparent 72%), radial-gradient(rgba(122,186,255,0.16) 1px, transparent 1px);background-size:100% 100%, 5.5cqi 5.5cqi;color:#ffffff;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3.2cqi;">
+              <div style="font-family:var(--font-display);font-size:8.4cqi;font-weight:800;line-height:1.12;letter-spacing:-0.028em;color:#ffffff;">
+                Por que <span style="display:inline-block;padding:0.2cqi 2.2cqi 0.5cqi;border:0.75cqi solid #00cfe8;border-radius:999px;box-shadow:0 0 12px rgba(0,207,232,0.35);">concursos</span> é o melhor nicho de <span style="display:inline-block;margin-top:0.8cqi;padding:0.4cqi 2.2cqi 0.7cqi;border-radius:2cqi;background:linear-gradient(90deg,#4da3ff,#00cfe8);color:#040712;">low ticket.</span>
+              </div>
+              <p style="font-size:3.8cqi;color:#cdd6e6;line-height:1.45;">Bastidores reais de quem roda +20 ofertas ativas todo mês — sem teoria.</p>
+            </div>`
+        },
+        {
+          id: 2,
+          slug: "02-demanda-recorrente",
+          title: "Demanda recorrente",
+          subtitle: "Carrossel 02/07 · KG Dark",
+          rhythm: "02 Light",
+          rhythmBg: "#ffffff",
+          rhythmFg: "#060d24",
+          theme: "light",
+          kg: "kg-dark",
+          kgLabel: "KG Dark",
+          isCarousel: true,
+          tags: ["carousel", "light"],
+          dots: { total: 7, active: 1, color: "blue" },
+          counter: "02 / 07",
+          footRight: "Continua →",
+          footRightColor: "#005ae3",
+          wmK: "#060d24", wmG: "#005ae3", wmOp: 0.05,
+          bgStyle: "background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 60%,#ffffff 100%);color:#060d24;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3.2cqi;">
+              <div style="font-family:var(--font-display);font-size:7.6cqi;font-weight:800;line-height:1.14;letter-spacing:-0.025em;color:#060d24;">
+                Demanda <span style="background:linear-gradient(90deg,#003ea8,#005ae3,#0088cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">recorrente</span> o ano inteiro.
+              </div>
+              <div style="width:16cqi;height:1.1cqi;border-radius:999px;background:linear-gradient(90deg,#003ea8,#005ae3,#0088cc);"></div>
+              <div style="background:#0b132e;color:#ffffff;padding:4cqi 4.2cqi;border-radius:3.5cqi;border:1px solid rgba(77,163,255,0.28);font-size:3.6cqi;line-height:1.45;">
+                <div style="font-family:var(--font-mono);font-size:2.9cqi;color:#4ade80;font-weight:700;margin-bottom:1.2cqi;">● EDITAL PUBLICADO = URGÊNCIA REAL</div>
+                Você não precisa convencer o aluno a querer passar — o edital já criou o prazo.
+              </div>
+            </div>`
+        },
+        {
+          id: 3,
+          slug: "03-operacao-real-cta",
+          title: "Operação real (CTA)",
+          subtitle: "Carrossel 07/07 · KG Verde",
+          rhythm: "03 Verde",
+          rhythmBg: "#041114",
+          rhythmFg: "#4ade80",
+          theme: "dark",
+          kg: "kg-green",
+          kgLabel: "KG Verde",
+          isCarousel: true,
+          tags: ["carousel", "dark", "verde"],
+          dots: { total: 7, active: 6, color: "green" },
+          counter: "07 / 07",
+          footRight: "Salve & envie",
+          footRightColor: "#cdd6e6",
+          footBorder: "rgba(74,222,128,0.22)",
+          wmK: "#ffffff", wmG: "#4ade80", wmOp: 0.06,
+          bgStyle: "background:#040712;background-image:radial-gradient(ellipse 80% 50% at 50% 80%, rgba(40,199,111,0.2), transparent 72%), radial-gradient(rgba(122,186,255,0.14) 1px, transparent 1px);background-size:100% 100%, 5.5cqi 5.5cqi;color:#ffffff;",
+          bodyHTML: `
+            <div style="text-align:center;display:flex;flex-direction:column;gap:3.6cqi;align-items:center;">
+              <div style="font-family:var(--font-display);font-size:7.8cqi;font-weight:800;line-height:1.14;color:#ffffff;">
+                Quer acompanhar a <span style="color:#00cfe8;">operação real?</span>
+              </div>
+              <p style="font-size:3.7cqi;color:#cdd6e6;line-height:1.45;">Salve este post, siga <strong style="color:#4ade80;">@kaique.giongo</strong> e acesse o link da bio.</p>
+              <div style="width:100%;padding:3.4cqi 4cqi;border-radius:3cqi;background:linear-gradient(135deg,#0c783b,#16a34a,#0a6833);border:1px solid rgba(74,222,128,0.5);font-size:3.6cqi;font-weight:800;letter-spacing:0.02em;color:#ffffff;">
+                ACESSE O LINK DA BIO →
+              </div>
+            </div>`
+        },
+        {
+          id: 4,
+          slug: "04-tres-pilares",
+          title: "Os 3 pilares",
+          subtitle: "Checklist · KG Dark",
+          rhythm: "04 Gelo",
+          rhythmBg: "#e7effd",
+          rhythmFg: "#003ea8",
+          theme: "light",
+          kg: "kg-dark",
+          kgLabel: "KG Dark",
+          isCarousel: false,
+          tags: ["light"],
+          dots: null,
+          counter: "CHECKLIST",
+          footRight: "Salve",
+          footRightColor: "#005ae3",
+          wmK: "#060d24", wmG: "#005ae3", wmOp: 0.055,
+          bgStyle: "background:linear-gradient(180deg,#e7effd 0%,#f1f6ff 55%,#e7effd 100%);color:#060d24;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3cqi;">
+              <div style="font-family:var(--font-display);font-size:7.1cqi;font-weight:800;line-height:1.12;color:#060d24;">
+                Os 3 pilares de um <span style="color:#005ae3;">low ticket</span> que vende.
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2cqi;">
+                <div style="background:#070d24;color:#fff;padding:2.8cqi 3.4cqi;border-radius:2.6cqi;display:flex;align-items:center;gap:2.8cqi;font-size:3.4cqi;font-weight:700;">
+                  <span style="font-family:var(--font-mono);color:#00cfe8;">01</span><span>Oferta com dor urgente (edital)</span>
+                </div>
+                <div style="background:#070d24;color:#fff;padding:2.8cqi 3.4cqi;border-radius:2.6cqi;display:flex;align-items:center;gap:2.8cqi;font-size:3.4cqi;font-weight:700;">
+                  <span style="font-family:var(--font-mono);color:#4da3ff;">02</span><span>Página leve que carrega em 1s</span>
+                </div>
+                <div style="background:#070d24;color:#fff;padding:2.8cqi 3.4cqi;border-radius:2.6cqi;display:flex;align-items:center;gap:2.8cqi;font-size:3.4cqi;font-weight:700;">
+                  <span style="font-family:var(--font-mono);color:#4ade80;">03</span><span>Criativo simples e direto ao ponto</span>
+                </div>
+              </div>
+            </div>`
+        },
+        {
+          id: 5,
+          slug: "05-sem-teoria-foto",
+          title: "Sem teoria (Foto)",
+          subtitle: "Autoridade · KG Light",
+          rhythm: "05 Foto",
+          rhythmBg: "#0b132e",
+          rhythmFg: "#ffffff",
+          theme: "dark",
+          kg: "kg-light",
+          kgLabel: "KG Light",
+          isCarousel: false,
+          tags: ["dark"],
+          dots: null,
+          counter: "OPERAÇÃO",
+          footRight: "Bastidores",
+          footRightColor: "#00cfe8",
+          wmK: "#ffffff", wmG: "#00cfe8", wmOp: 0.05,
+          bgStyle: "background:#040712;color:#ffffff;",
+          photoBg: true,
+          bodyHTML: `
+            <div style="margin-top:auto;padding-bottom:2cqi;display:flex;flex-direction:column;gap:2.4cqi;">
+              <span style="font-family:var(--font-mono);font-size:2.9cqi;font-weight:700;color:#00cfe8;letter-spacing:0.08em;">+20 OFERTAS ATIVAS</span>
+              <div style="font-family:var(--font-display);font-size:8.6cqi;font-weight:800;line-height:1.06;color:#ffffff;text-shadow:0 4px 18px rgba(4,7,18,0.85);">
+                Aqui eu não falo de <span style="color:#00cfe8;">teoria.</span>
+              </div>
+              <p style="font-size:3.6cqi;color:#e6f0ff;line-height:1.4;">Tudo o que compartilho aqui sai da minha própria tela de anúncios e páginas.</p>
+            </div>`
+        },
+        {
+          id: 6,
+          slug: "06-caro-vs-direto",
+          title: "Caro vs. direto",
+          subtitle: "Comparação · KG Dark",
+          rhythm: "06 Light",
+          rhythmBg: "#ffffff",
+          rhythmFg: "#060d24",
+          theme: "light",
+          kg: "kg-dark",
+          kgLabel: "KG Dark",
+          isCarousel: false,
+          tags: ["light"],
+          dots: null,
+          counter: "COMPARATIVO",
+          footRight: "Qual você usa?",
+          footRightColor: "#005ae3",
+          wmK: "#060d24", wmG: "#005ae3", wmOp: 0.045,
+          bgStyle: "background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 60%,#ffffff 100%);color:#060d24;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3.2cqi;">
+              <div style="font-family:var(--font-display);font-size:7.6cqi;font-weight:800;line-height:1.12;color:#060d24;">
+                Jeito <span style="color:#dc2626;text-decoration:line-through;">caro</span> vs.<br>jeito <span style="color:#0c783b;">direto.</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4cqi;">
+                <div style="padding:3.2cqi;border-radius:2.8cqi;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:3.1cqi;line-height:1.45;">
+                  <div style="font-family:var(--font-mono);font-weight:800;margin-bottom:1.2cqi;">✗ COMPLEXO</div>
+                  Meses planejando funil gigante antes de validar 1 oferta.
+                </div>
+                <div style="padding:3.2cqi;border-radius:2.8cqi;background:#070d24;border:1px solid rgba(74,222,128,0.45);color:#e6f0ff;font-size:3.1cqi;line-height:1.45;">
+                  <div style="font-family:var(--font-mono);font-weight:800;color:#4ade80;margin-bottom:1.2cqi;">✓ ENXUTO</div>
+                  Página leve, oferta direta e teste rápido com dados reais.
+                </div>
+              </div>
+            </div>`
+        },
+        {
+          id: 7,
+          slug: "07-vinte-ofertas-no-ar",
+          title: "+20 ofertas no ar",
+          subtitle: "Métricas · KG Verde",
+          rhythm: "07 Verde",
+          rhythmBg: "#041114",
+          rhythmFg: "#4ade80",
+          theme: "dark",
+          kg: "kg-green",
+          kgLabel: "KG Verde",
+          isCarousel: false,
+          tags: ["dark", "verde"],
+          dots: null,
+          counter: "MÉTRICAS",
+          footRight: "● Ao vivo",
+          footRightColor: "#4ade80",
+          footBorder: "rgba(74,222,128,0.22)",
+          wmK: "#ffffff", wmG: "#4ade80", wmOp: 0.06,
+          bgStyle: "background:#040712;background-image:radial-gradient(ellipse 75% 55% at 50% 60%, rgba(40,199,111,0.22), transparent 72%), radial-gradient(rgba(122,186,255,0.14) 1px, transparent 1px);background-size:100% 100%, 5.5cqi 5.5cqi;color:#ffffff;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:2.6cqi;">
+              <div style="font-family:var(--font-display);font-size:17cqi;font-weight:800;line-height:0.9;letter-spacing:-0.04em;background:linear-gradient(180deg,#86efac,#28c76f,#16a34a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">+20</div>
+              <div style="font-family:var(--font-display);font-size:6.8cqi;font-weight:800;line-height:1.12;color:#ffffff;">ofertas rodando simultaneamente.</div>
+              <div style="background:rgba(11,19,46,0.9);border:1px solid rgba(74,222,128,0.38);border-radius:3cqi;padding:3cqi;">
+                <svg viewBox="0 0 180 46" aria-hidden="true" style="width:100%;height:auto;display:block;">
+                  <rect x="4" y="32" width="21" height="14" rx="3" fill="#005ae3" opacity="0.65"/>
+                  <rect x="34" y="26" width="21" height="20" rx="3" fill="#005ae3"/>
+                  <rect x="64" y="21" width="21" height="25" rx="3" fill="#4da3ff"/>
+                  <rect x="94" y="15" width="21" height="31" rx="3" fill="#00cfe8"/>
+                  <rect x="124" y="9" width="21" height="37" rx="3" fill="#28c76f"/>
+                  <rect x="154" y="3" width="21" height="43" rx="3" fill="#4ade80"/>
+                </svg>
+              </div>
+            </div>`
+        },
+        {
+          id: 8,
+          slug: "08-menos-teoria-manifesto",
+          title: "Manifesto (Azul)",
+          subtitle: "Editorial · KG Dark",
+          rhythm: "08 Azul",
+          rhythmBg: "#005ae3",
+          rhythmFg: "#ffffff",
+          theme: "dark",
+          kg: "kg-dark",
+          kgLabel: "KG Dark",
+          isCarousel: false,
+          tags: ["dark"],
+          dots: null,
+          counter: "MANIFESTO",
+          footRight: "Compartilhe",
+          footRightColor: "#ffffff",
+          footBorder: "rgba(255,255,255,0.22)",
+          wmK: "#ffffff", wmG: "#00cfe8", wmOp: 0.11,
+          bgStyle: "background:linear-gradient(145deg,#003594 0%,#005ae3 52%,#003ea8 100%);color:#ffffff;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3cqi;">
+              <div style="font-family:var(--font-display);font-size:11cqi;line-height:0.7;color:#00cfe8;opacity:0.9;">“</div>
+              <div style="font-family:var(--font-display);font-size:9.2cqi;font-weight:800;line-height:1.08;letter-spacing:-0.03em;color:#ffffff;">
+                Menos teoria,<br><span style="color:#00cfe8;">mais execução.</span>
+              </div>
+              <div style="width:18cqi;height:1.2cqi;border-radius:999px;background:#00cfe8;"></div>
+              <p style="font-size:3.5cqi;color:#dbeafe;line-height:1.45;">Quem testa uma página simples hoje aprende mais do que quem assiste 40 aulas sem subir nada.</p>
+            </div>`
+        },
+        {
+          id: 9,
+          slug: "09-do-zero-ao-ar",
+          title: "Do zero ao ar",
+          subtitle: "Carrossel 01/05 · KG Azul",
+          rhythm: "09 Dark",
+          rhythmBg: "#040712",
+          rhythmFg: "#7abaff",
+          theme: "dark",
+          kg: "kg-primary",
+          kgLabel: "KG Azul",
+          isCarousel: true,
+          tags: ["carousel", "dark"],
+          dots: { total: 5, active: 0, color: "cyan" },
+          counter: "01 / 05",
+          footRight: "Arrasta →",
+          footRightColor: "#00cfe8",
+          wmK: "#7abaff", wmG: "#00cfe8", wmOp: 0.065,
+          bgStyle: "background:#040712;background-image:radial-gradient(ellipse 75% 50% at 50% 0%, rgba(0,207,232,0.18), transparent 70%), radial-gradient(rgba(122,186,255,0.15) 1px, transparent 1px);background-size:100% 100%, 5.5cqi 5.5cqi;color:#ffffff;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3.4cqi;">
+              <div style="font-family:var(--font-display);font-size:8.6cqi;font-weight:800;line-height:1.1;color:#ffffff;">
+                Do <span style="color:#4da3ff;">zero</span> ao ar em <span style="color:#00cfe8;">3 etapas.</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2cqi;text-align:center;">
+                <div style="padding:3cqi 1.5cqi;border-radius:2.6cqi;background:#0b132e;border:1px solid rgba(77,163,255,0.34);">
+                  <div style="font-family:var(--font-mono);font-size:4.2cqi;font-weight:800;color:#4da3ff;">01</div>
+                  <div style="font-size:2.9cqi;font-weight:700;color:#cdd6e6;margin-top:0.8cqi;">Página</div>
+                </div>
+                <div style="padding:3cqi 1.5cqi;border-radius:2.6cqi;background:#0b132e;border:1px solid rgba(0,207,232,0.38);">
+                  <div style="font-family:var(--font-mono);font-size:4.2cqi;font-weight:800;color:#00cfe8;">02</div>
+                  <div style="font-size:2.9cqi;font-weight:700;color:#cdd6e6;margin-top:0.8cqi;">Anúncio</div>
+                </div>
+                <div style="padding:3cqi 1.5cqi;border-radius:2.6cqi;background:#0b132e;border:1px solid rgba(74,222,128,0.4);">
+                  <div style="font-family:var(--font-mono);font-size:4.2cqi;font-weight:800;color:#4ade80;">03</div>
+                  <div style="font-size:2.9cqi;font-weight:700;color:#cdd6e6;margin-top:0.8cqi;">Dados</div>
+                </div>
+              </div>
+              <div style="height:1.4cqi;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
+                <div style="width:100%;height:100%;background:linear-gradient(90deg,#005ae3,#00cfe8,#4ade80);"></div>
+              </div>
+            </div>`
+        },
+        {
+          id: 10,
+          slug: "10-erro-primeira-venda",
+          title: "Erro que trava vendas",
+          subtitle: "Carrossel 01/06 · KG Dark",
+          rhythm: "10 Light",
+          rhythmBg: "#ffffff",
+          rhythmFg: "#060d24",
+          theme: "light",
+          kg: "kg-dark",
+          kgLabel: "KG Dark",
+          isCarousel: true,
+          tags: ["carousel", "light"],
+          dots: { total: 6, active: 0, color: "blue" },
+          counter: "01 / 06",
+          footRight: "Arrasta →",
+          footRightColor: "#005ae3",
+          wmK: "#060d24", wmG: "#005ae3", wmOp: 0.048,
+          bgStyle: "background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 60%,#ffffff 100%);color:#060d24;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3.2cqi;">
+              <div style="font-family:var(--font-display);font-size:8cqi;font-weight:800;line-height:1.12;color:#060d24;">
+                O erro que <span style="color:#dc2626;">trava</span> sua primeira venda.
+              </div>
+              <div style="padding:3.4cqi 3.8cqi;border-radius:3cqi;background:#fef2f2;border-left:1.3cqi solid #ff6b6b;font-size:3.5cqi;line-height:1.45;color:#1e293b;">
+                Página pesada + headline confusa no celular faz você pagar caro pelo clique e perder a atenção em <strong>3 segundos</strong>.
+              </div>
+            </div>`
+        },
+        {
+          id: 11,
+          slug: "11-novo-video-youtube",
+          title: "Novo vídeo (YouTube)",
+          subtitle: "Divulgação · KG Vazado",
+          rhythm: "11 Dark",
+          rhythmBg: "#070d24",
+          rhythmFg: "#00cfe8",
+          theme: "dark",
+          kg: "kg-outline",
+          kgLabel: "KG Vazado",
+          isCarousel: false,
+          tags: ["dark"],
+          dots: null,
+          counter: "YOUTUBE",
+          footRight: "Link nos destaques",
+          footRightColor: "#00cfe8",
+          wmK: "#4da3ff", wmG: "#00cfe8", wmOp: 0.06,
+          bgStyle: "background:#040712;background-image:radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,90,227,0.34), transparent 70%), radial-gradient(rgba(122,186,255,0.14) 1px, transparent 1px);background-size:100% 100%, 5.5cqi 5.5cqi;color:#ffffff;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3.2cqi;align-items:center;text-align:center;">
+              <div style="font-family:var(--font-display);font-size:8cqi;font-weight:800;line-height:1.1;color:#ffffff;">
+                Novo vídeo <span style="color:#00cfe8;">no canal.</span>
+              </div>
+              <div style="width:100%;aspect-ratio:16/9;border-radius:3.2cqi;background:linear-gradient(135deg,#0b132e,#070d24);border:1.5px solid rgba(0,207,232,0.45);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 12px 28px rgba(0,0,0,0.55);">
+                <div style="width:14cqi;height:14cqi;border-radius:50%;background:linear-gradient(135deg,#005ae3,#00cfe8);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(0,207,232,0.55);">
+                  <svg viewBox="0 0 24 24" style="width:6cqi;height:6cqi;" fill="#040712"><polygon points="8,5 19,12 8,19"/></svg>
+                </div>
+                <span style="position:absolute;right:2.6cqi;bottom:2.2cqi;padding:0.5cqi 1.5cqi;border-radius:1cqi;background:rgba(0,0,0,0.82);font-family:var(--font-mono);font-size:2.4cqi;font-weight:700;color:#fff;">14:32</span>
+              </div>
+              <p style="font-size:3.4cqi;color:#cdd6e6;">Bastidores completos na tela — assista agora.</p>
+            </div>`
+        },
+        {
+          id: 12,
+          slug: "12-quanto-custa-testar",
+          title: "Quanto custa testar?",
+          subtitle: "Carrossel 01/05 · KG Dark",
+          rhythm: "12 Gelo",
+          rhythmBg: "#e7effd",
+          rhythmFg: "#003ea8",
+          theme: "light",
+          kg: "kg-dark",
+          kgLabel: "KG Dark",
+          isCarousel: true,
+          tags: ["carousel", "light", "verde"],
+          dots: { total: 5, active: 0, color: "blue" },
+          counter: "01 / 05",
+          footRight: "Arrasta →",
+          footRightColor: "#005ae3",
+          wmK: "#060d24", wmG: "#005ae3", wmOp: 0.055,
+          bgStyle: "background:linear-gradient(180deg,#e7effd 0%,#f1f6ff 55%,#e7effd 100%);color:#060d24;",
+          bodyHTML: `
+            <div style="display:flex;flex-direction:column;gap:3.2cqi;">
+              <div style="font-family:var(--font-display);font-size:7.6cqi;font-weight:800;line-height:1.12;color:#060d24;">
+                Quanto custa <span style="color:#005ae3;">testar</span> uma oferta hoje?
+              </div>
+              <div style="display:flex;flex-direction:column;gap:1.8cqi;font-size:3.3cqi;">
+                <div style="display:flex;justify-content:space-between;padding:2.5cqi 3.2cqi;border-radius:2.4cqi;background:#ffffff;border:1px solid #dbe4f0;">
+                  <span style="color:#334155;font-weight:600;">Hospedagem HTML</span>
+                  <strong style="color:#0c783b;">R$ 0</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:2.5cqi 3.2cqi;border-radius:2.4cqi;background:#ffffff;border:1px solid #dbe4f0;">
+                  <span style="color:#334155;font-weight:600;">Estrutura enxuta</span>
+                  <strong style="color:#005ae3;">1 arquivo</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:2.5cqi 3.2cqi;border-radius:2.4cqi;background:#070d24;color:#ffffff;">
+                  <span style="color:#cdd6e6;font-weight:600;">Foco total</span>
+                  <strong style="color:#4ade80;">Tráfego &amp; oferta</strong>
+                </div>
+              </div>
+            </div>`
+        }
+      ];
+
+      function hydrateInlineIcons(root) {
+        root.querySelectorAll("[data-kg-inline]").forEach(el => {
+          const key = el.dataset.kgInline;
+          if (!SVGS[key]) return;
+          el.innerHTML = SVGS[key];
+          const svg = el.querySelector("svg");
+          if (el.dataset.kgSize) {
+            svg.style.width = el.dataset.kgSize + "px";
+            svg.style.height = el.dataset.kgSize + "px";
+          }
+          svg.setAttribute("aria-hidden", "true");
+        });
+      }
+
+      function renderPostArtHTML(p) {
+        const isLight = p.theme === "light";
+        const footBorder = p.footBorder || (isLight ? "#dbe4f0" : "rgba(77,163,255,0.18)");
+        const footLeftCol = isLight ? "#334155" : "#cdd6e6";
+        const counterCol = isLight ? "#64748b" : "rgba(205,214,230,0.72)";
+
+        let headLeft = "";
+        if (p.dots) {
+          const offCol = isLight ? "rgba(6,13,36,0.16)" : "rgba(205,214,230,0.28)";
+          const onStyle = p.dots.color === "blue"
+            ? "background:#005ae3;"
+            : p.dots.color === "green"
+              ? "background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,0.5);"
+              : "background:linear-gradient(90deg,#4da3ff,#00cfe8);box-shadow:0 0 8px rgba(0,207,232,0.5);";
+          headLeft = `<div class="ig-art-dots">${
+            Array.from({ length: p.dots.total }, (_, i) =>
+              i === p.dots.active
+                ? `<span class="ig-art-dot is-on" style="${onStyle}"></span>`
+                : `<span class="ig-art-dot" style="background:${offCol};"></span>`
+            ).join("")
+          }</div>`;
+        } else {
+          headLeft = `<span style="width:1.8cqi;height:1.8cqi;border-radius:50%;background:${p.kg === "kg-green" ? "#4ade80" : isLight ? "#005ae3" : "#00cfe8"};display:inline-block;"></span>`;
+        }
+
+        const photoLayer = p.photoBg ? `
+          <div style="position:absolute;inset:0;z-index:0;">
+            <img src="./author.webp" alt="Kaique Giongo" width="500" height="500" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,7,18,0.22) 0%, rgba(4,7,18,0.48) 42%, rgba(4,7,18,0.95) 82%, #040712 100%);"></div>
+          </div>` : "";
+
+        return `
+          <div class="ig-art" style="${p.bgStyle}">
+            <div class="ig-art-bar"></div>
+            ${photoLayer}
+            <svg class="ig-art-wm" viewBox="0 0 100 100" aria-hidden="true" style="opacity:${p.wmOp};">
+              <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="${p.wmK}" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="${p.wmG}" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="ig-art-body">
+              <div class="ig-art-head">
+                ${headLeft}
+                <span style="font-family:var(--font-mono);font-size:2.9cqi;font-weight:700;color:${counterCol};letter-spacing:0.04em;">${p.counter}</span>
+              </div>
+              ${p.bodyHTML}
+              <div class="ig-art-foot" style="border-top:1px solid ${footBorder};color:${footLeftCol};">
+                <span class="ig-art-brand">
+                  <span class="ig-art-kg" data-kg-inline="${p.kg}"></span>
+                  <span>@kaique.giongo</span>
+                </span>
+                <span style="color:${p.footRightColor};">${p.footRight}</span>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      /* Renderiza Grid 3x4 dentro do simulador Instagram */
+      const igFeedGrid = document.getElementById("ig-feed-grid");
+      if (igFeedGrid) {
+        igFeedGrid.innerHTML = IG_POSTS.map((p, idx) => `
+          <button type="button" class="ig-feed-tile" data-open-post="${idx}" aria-label="Abrir post ${p.id}: ${p.title}">
+            ${renderPostArtHTML(p)}
+            ${p.isCarousel ? `<svg class="ig-tile-carousel-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="4" width="13" height="13" rx="2.5" fill="#ffffff" opacity="0.9"/><path d="M4 9v9.5A2.5 2.5 0 0 0 6.5 21H16" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>` : ""}
+            <span class="ig-tile-hover"><span>#${String(p.id).padStart(2, "0")}</span><span>Ampliar</span></span>
+          </button>
+        `).join("");
+        hydrateInlineIcons(igFeedGrid);
+      }
+
+      /* Renderiza Mapa de Ritmo 3x4 */
+      const rhythmMap = document.getElementById("rhythm-map");
+      if (rhythmMap) {
+        rhythmMap.innerHTML = IG_POSTS.map((p, idx) => `
+          <button type="button" class="rhythm-cell" data-open-post="${idx}" style="background:${p.rhythmBg};color:${p.rhythmFg};cursor:pointer;">
+            ${p.rhythm}
+          </button>
+        `).join("");
+      }
+
+      /* Toggle Dark / Light do simulador Instagram */
+      const igPhone = document.getElementById("ig-phone");
+      document.querySelectorAll("[data-ig-theme]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const isLight = btn.dataset.igTheme === "light";
+          igPhone.classList.toggle("ig-light-mode", isLight);
+          document.querySelectorAll("[data-ig-theme]").forEach(b => {
+            const active = b === btn;
+            b.style.background = active ? "#005ae3" : "transparent";
+            b.style.color = active ? "#ffffff" : (isLight ? "#475569" : "#9eb4d6");
+          });
+        });
+      });
+
+      /* Renderiza Galeria Filtrável das 12 Ideias de Posts */
+      const igPostsGrid = document.getElementById("ig-posts-grid");
+      function renderPostsGallery(filter) {
+        if (!igPostsGrid) return;
+        const list = IG_POSTS.map((p, idx) => ({ p, idx }))
+          .filter(x => filter === "all" || x.p.tags.includes(filter));
+        igPostsGrid.innerHTML = list.map(({ p, idx }) => `
+          <article class="post-gallery-card">
+            <div class="post-gallery-frame" data-open-post="${idx}" role="button" tabindex="0" aria-label="Ampliar post ${p.id}: ${p.title}">
+              ${renderPostArtHTML(p)}
+            </div>
+            <div class="post-gallery-bar">
+              <div style="min-width:0;flex:1;">
+                <div class="post-gallery-title">#${String(p.id).padStart(2, "0")} · ${p.title}</div>
+                <div class="post-gallery-sub">${p.subtitle}</div>
+              </div>
+              <button type="button" class="mini-btn" data-dl-post="${idx}" style="padding:5px 9px;font-size:11px;flex-shrink:0;" title="Baixar PNG 1080×1350">↓ PNG</button>
+            </div>
+          </article>
+        `).join("");
+        hydrateInlineIcons(igPostsGrid);
+      }
+      renderPostsGallery("all");
+
+      document.querySelectorAll("[data-post-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-post-filter]").forEach(b => b.classList.toggle("is-active", b === btn));
+          renderPostsGallery(btn.dataset.postFilter);
+        });
+      });
+
+      /* Lightbox Modal */
+      const postModal = document.getElementById("post-modal");
+      const postModalStage = document.getElementById("post-modal-stage");
+      const postModalTitle = document.getElementById("post-modal-title");
+      const postModalSub = document.getElementById("post-modal-sub");
+      let modalIdx = 0;
+
+      function openPostModal(idx) {
+        modalIdx = (idx + IG_POSTS.length) % IG_POSTS.length;
+        const p = IG_POSTS[modalIdx];
+        postModalTitle.textContent = `#${String(p.id).padStart(2, "0")} · ${p.title}`;
+        postModalSub.textContent = `${p.subtitle} · 1080×1350 px (4:5)`;
+        postModalStage.innerHTML = renderPostArtHTML(p);
+        hydrateInlineIcons(postModalStage);
+        postModal.classList.add("is-open");
+        postModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closePostModal() {
+        postModal.classList.remove("is-open");
+        postModal.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("post-modal-close").addEventListener("click", closePostModal);
+      document.getElementById("post-modal-prev").addEventListener("click", () => openPostModal(modalIdx - 1));
+      document.getElementById("post-modal-next").addEventListener("click", () => openPostModal(modalIdx + 1));
+      document.getElementById("post-modal-dl").addEventListener("click", () => exportIgPostPNG(modalIdx));
+      postModal.addEventListener("click", (e) => { if (e.target === postModal) closePostModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (!postModal.classList.contains("is-open")) return;
+        if (e.key === "Escape") closePostModal();
+        if (e.key === "ArrowLeft") openPostModal(modalIdx - 1);
+        if (e.key === "ArrowRight") openPostModal(modalIdx + 1);
+      });
+
+      /* =====================================================
+         EXPORTADOR NATIVO PNG (CANVAS 2D — 1080x1350 & 1280x720)
+         ===================================================== */
+      function loadAuthorImage() {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = "./author.webp";
+        });
+      }
+
+      function rRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawDotGrid(ctx, w, h, step, color, radius) {
+        ctx.save();
+        ctx.fillStyle = color;
+        for (let y = step / 2; y < h; y += step) {
+          for (let x = step / 2; x < w; x += step) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawTopBar(ctx, w, h) {
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, "#003ea8");
+        g.addColorStop(0.32, "#005ae3");
+        g.addColorStop(0.7, "#00cfe8");
+        g.addColorStop(1, "#28c76f");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      function drawKGStrokes(ctx, x, y, size, cK, cG, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(size / 100, size / 100);
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 6.8;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = cK;
+        ctx.beginPath();
+        ctx.moveTo(22, 29); ctx.lineTo(22, 71);
+        ctx.moveTo(42, 29); ctx.lineTo(23.5, 50); ctx.lineTo(42, 71);
+        ctx.stroke();
+        ctx.strokeStyle = cG;
+        ctx.beginPath();
+        ctx.moveTo(78, 39);
+        ctx.bezierCurveTo(78, 33, 73, 29, 66, 29);
+        ctx.bezierCurveTo(58.8, 29, 54, 33.8, 54, 41);
+        ctx.lineTo(54, 59);
+        ctx.bezierCurveTo(54, 66.2, 58.8, 71, 66, 71);
+        ctx.bezierCurveTo(73, 71, 78, 66.5, 78, 60);
+        ctx.lineTo(78, 52); ctx.lineTo(66, 52);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawKGMonogram(ctx, key, x, y, size) {
+        ctx.save();
+        const r = size * 0.22;
+        if (key === "kg-primary") {
+          rRect(ctx, x, y, size, size, r);
+          ctx.fillStyle = "#005ae3"; ctx.fill();
+          drawKGStrokes(ctx, x, y, size, "#ffffff", "#00cfe8", 1);
+        } else if (key === "kg-dark") {
+          rRect(ctx, x, y, size, size, r);
+          ctx.fillStyle = "#040712"; ctx.fill();
+          ctx.strokeStyle = "rgba(77,163,255,0.45)"; ctx.lineWidth = Math.max(2, size * 0.03); ctx.stroke();
+          drawKGStrokes(ctx, x, y, size, "#ffffff", "#00cfe8", 1);
+        } else if (key === "kg-green") {
+          rRect(ctx, x, y, size, size, r);
+          ctx.fillStyle = "#070d24"; ctx.fill();
+          ctx.strokeStyle = "rgba(74,222,128,0.58)"; ctx.lineWidth = Math.max(2, size * 0.03); ctx.stroke();
+          drawKGStrokes(ctx, x, y, size, "#ffffff", "#4ade80", 1);
+        } else if (key === "kg-light") {
+          rRect(ctx, x, y, size, size, r);
+          ctx.fillStyle = "#ffffff"; ctx.fill();
+          ctx.strokeStyle = "#dbe4f0"; ctx.lineWidth = Math.max(2, size * 0.02); ctx.stroke();
+          drawKGStrokes(ctx, x, y, size, "#060d24", "#005ae3", 1);
+        } else if (key === "kg-mono") {
+          rRect(ctx, x, y, size, size, r);
+          ctx.fillStyle = "#060d24"; ctx.fill();
+          drawKGStrokes(ctx, x, y, size, "#ffffff", "#ffffff", 1);
+        } else {
+          drawKGStrokes(ctx, x, y, size, "#ffffff", "#00cfe8", 1);
+        }
+        ctx.restore();
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxW, lineH, align) {
+        ctx.textAlign = align || "left";
+        const words = text.split(" ");
+        let line = "";
+        let curY = y;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, x, curY);
+            line = words[i];
+            curY += lineH;
+          } else {
+            line = test;
+          }
+        }
+        if (line) ctx.fillText(line, x, curY);
+        return curY;
+      }
+
+      function drawCoverImage(ctx, img, dx, dy, dw, dh, focusY) {
+        const ir = img.width / img.height;
+        const dr = dw / dh;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (ir > dr) {
+          sw = img.height * dr;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / dr;
+          sy = (img.height - sh) * (focusY == null ? 0.25 : focusY);
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+
+      function saveCanvasPNG(canvas, filename) {
+        try {
+          if (canvas.toBlob) {
+            canvas.toBlob((blob) => {
+              if (!blob) { showToast("Erro ao gerar PNG."); return; }
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+              showToast("PNG baixado: " + filename);
+            }, "image/png");
+          } else {
+            const a = document.createElement("a");
+            a.href = canvas.toDataURL("image/png");
+            a.download = filename;
+            a.click();
+            showToast("PNG baixado: " + filename);
+          }
+        } catch (err) {
+          showToast("Abra via servidor/Vercel para exportar imagens com foto.");
+        }
+      }
+
+      async function exportIgPostPNG(idx) {
+        const p = IG_POSTS[idx];
+        if (!p) return;
+        showToast("Gerando PNG 1080×1350…");
+        try { await document.fonts.ready; } catch (_) {}
+
+        const W = 1080, H = 1350;
+        const canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        const isLight = p.theme === "light";
+
+        /* Fundo por post */
+        if (p.id === 8) {
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, "#003594"); g.addColorStop(0.52, "#005ae3"); g.addColorStop(1, "#003ea8");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        } else if (p.id === 4 || p.id === 12) {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, "#e7effd"); g.addColorStop(0.55, "#f1f6ff"); g.addColorStop(1, "#e7effd");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          drawDotGrid(ctx, W, H, 54, "rgba(0,90,227,0.08)", 1.6);
+        } else if (isLight) {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, "#ffffff"); g.addColorStop(0.6, "#f5f9ff"); g.addColorStop(1, "#ffffff");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          drawDotGrid(ctx, W, H, 54, "rgba(0,90,227,0.06)", 1.6);
+        } else {
+          ctx.fillStyle = "#040712"; ctx.fillRect(0, 0, W, H);
+          if (p.id === 5) {
+            const img = await loadAuthorImage();
+            if (img) {
+              try { drawCoverImage(ctx, img, 0, 0, W, H, 0.18); } catch (_) {}
+            }
+            const fade = ctx.createLinearGradient(0, 0, 0, H);
+            fade.addColorStop(0, "rgba(4,7,18,0.22)");
+            fade.addColorStop(0.44, "rgba(4,7,18,0.52)");
+            fade.addColorStop(0.82, "rgba(4,7,18,0.96)");
+            fade.addColorStop(1, "#040712");
+            ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
+          } else {
+            const rg = p.id === 3 || p.id === 7
+              ? ctx.createRadialGradient(W * 0.5, H * (p.id === 3 ? 0.78 : 0.6), 40, W * 0.5, H * 0.68, 640)
+              : ctx.createRadialGradient(W * 0.5, H * (p.id === 11 ? 0.45 : 0.08), 30, W * 0.5, H * 0.16, 680);
+            if (p.id === 3 || p.id === 7) {
+              rg.addColorStop(0, "rgba(40,199,111,0.26)"); rg.addColorStop(1, "transparent");
+            } else if (p.id === 9) {
+              rg.addColorStop(0, "rgba(0,207,232,0.22)"); rg.addColorStop(1, "transparent");
+            } else {
+              rg.addColorStop(0, "rgba(0,90,227,0.34)"); rg.addColorStop(1, "transparent");
+            }
+            ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+            drawDotGrid(ctx, W, H, 56, "rgba(122,186,255,0.16)", 1.8);
+          }
+        }
+
+        drawTopBar(ctx, W, 12);
+        drawKGStrokes(ctx, W - 400, H - 560, 480, p.wmK, p.wmG, p.wmOp);
+
+        /* Header: dots ou indicador + contador */
+        const padX = 68;
+        if (p.dots) {
+          let dx = padX;
+          for (let i = 0; i < p.dots.total; i++) {
+            const on = i === p.dots.active;
+            const dw = on ? 60 : 18;
+            rRect(ctx, dx, 82, dw, 18, 9);
+            if (on) {
+              if (p.dots.color === "blue") ctx.fillStyle = "#005ae3";
+              else if (p.dots.color === "green") ctx.fillStyle = "#4ade80";
+              else {
+                const dg = ctx.createLinearGradient(dx, 0, dx + dw, 0);
+                dg.addColorStop(0, "#4da3ff"); dg.addColorStop(1, "#00cfe8");
+                ctx.fillStyle = dg;
+              }
+            } else {
+              ctx.fillStyle = isLight ? "rgba(6,13,36,0.16)" : "rgba(205,214,230,0.28)";
+            }
+            ctx.fill();
+            dx += dw + 14;
+          }
+        } else {
+          ctx.beginPath();
+          ctx.arc(padX + 10, 91, 10, 0, Math.PI * 2);
+          ctx.fillStyle = p.kg === "kg-green" ? "#4ade80" : isLight ? "#005ae3" : "#00cfe8";
+          ctx.fill();
+        }
+        ctx.font = "700 30px ui-monospace, Menlo, Consolas, monospace";
+        ctx.fillStyle = isLight ? "#64748b" : "rgba(205,214,230,0.72)";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.counter, W - padX, 91);
+
+        /* Conteúdo central específico de cada um dos 12 posts */
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        const contentW = W - padX * 2;
+
+        if (p.id === 1) {
+          ctx.font = "700 88px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Por que", padX, 500);
+          const wCirc = ctx.measureText("concursos").width;
+          rRect(ctx, padX - 20, 522, wCirc + 58, 106, 53);
+          ctx.strokeStyle = "#00cfe8"; ctx.lineWidth = 8; ctx.stroke();
+          ctx.fillText("concursos", padX + 9, 602);
+          ctx.fillText("é o melhor nicho de", padX, 712);
+          const pillTxt = "low ticket.";
+          const pw = ctx.measureText(pillTxt).width;
+          const pg = ctx.createLinearGradient(padX, 0, padX + pw + 56, 0);
+          pg.addColorStop(0, "#4da3ff"); pg.addColorStop(1, "#00cfe8");
+          rRect(ctx, padX, 742, pw + 56, 108, 22);
+          ctx.fillStyle = pg; ctx.fill();
+          ctx.fillStyle = "#040712";
+          ctx.fillText(pillTxt, padX + 28, 822);
+          ctx.font = "500 40px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#cdd6e6";
+          wrapCanvasText(ctx, "Bastidores reais de quem roda +20 ofertas ativas todo mês — sem teoria.", padX, 922, contentW, 58, "left");
+        } else if (p.id === 2) {
+          ctx.font = "700 82px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("Demanda", padX, 455);
+          const tg = ctx.createLinearGradient(padX, 0, padX + 520, 0);
+          tg.addColorStop(0, "#003ea8"); tg.addColorStop(0.55, "#005ae3"); tg.addColorStop(1, "#0088cc");
+          ctx.fillStyle = tg;
+          ctx.fillText("recorrente", padX, 550);
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("o ano inteiro.", padX, 645);
+          rRect(ctx, padX, 690, 176, 12, 6);
+          ctx.fillStyle = tg; ctx.fill();
+          rRect(ctx, padX, 748, contentW, 252, 36);
+          ctx.fillStyle = "#0b132e"; ctx.fill();
+          ctx.strokeStyle = "rgba(77,163,255,0.32)"; ctx.lineWidth = 3; ctx.stroke();
+          ctx.font = "700 30px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80";
+          ctx.fillText("● EDITAL PUBLICADO = URGÊNCIA REAL", padX + 46, 822);
+          ctx.font = "500 38px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#e6f0ff";
+          wrapCanvasText(ctx, "Você não precisa convencer o aluno a querer passar — o edital já criou o prazo.", padX + 46, 892, contentW - 92, 54, "left");
+        } else if (p.id === 3) {
+          ctx.textAlign = "center";
+          ctx.font = "700 84px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Quer acompanhar a", W / 2, 530);
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("operação real?", W / 2, 626);
+          ctx.font = "500 40px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#cdd6e6";
+          wrapCanvasText(ctx, "Salve este post, siga @kaique.giongo e acesse o link da bio.", W / 2, 725, contentW - 80, 58, "center");
+          const bg = ctx.createLinearGradient(padX, 850, W - padX, 970);
+          bg.addColorStop(0, "#0c783b"); bg.addColorStop(0.52, "#16a34a"); bg.addColorStop(1, "#0a6833");
+          rRect(ctx, padX, 860, contentW, 118, 32);
+          ctx.fillStyle = bg; ctx.fill();
+          ctx.strokeStyle = "rgba(74,222,128,0.55)"; ctx.lineWidth = 3; ctx.stroke();
+          ctx.font = "800 38px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textBaseline = "middle";
+          ctx.fillText("ACESSE O LINK DA BIO →", W / 2, 919);
+        } else if (p.id === 4) {
+          ctx.font = "700 76px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("Os 3 pilares de um", padX, 415);
+          ctx.fillStyle = "#005ae3";
+          ctx.fillText("low ticket", padX, 505);
+          const ltw = ctx.measureText("low ticket ").width;
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("que vende.", padX + ltw, 505);
+          const rows = [
+            ["01", "#00cfe8", "Oferta com dor urgente (edital)"],
+            ["02", "#4da3ff", "Página leve que carrega em 1s"],
+            ["03", "#4ade80", "Criativo simples e direto ao ponto"]
+          ];
+          rows.forEach((r, i) => {
+            const ry = 595 + i * 140;
+            rRect(ctx, padX, ry, contentW, 114, 28);
+            ctx.fillStyle = "#070d24"; ctx.fill();
+            ctx.font = "700 40px ui-monospace, Menlo, Consolas, monospace";
+            ctx.fillStyle = r[1];
+            ctx.textBaseline = "middle";
+            ctx.fillText(r[0], padX + 42, ry + 57);
+            ctx.font = "700 37px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(r[2], padX + 126, ry + 57);
+          });
+        } else if (p.id === 5) {
+          ctx.font = "700 32px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("+20 OFERTAS ATIVAS", padX, 760);
+          ctx.font = "700 94px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Aqui eu não", padX, 868);
+          ctx.fillText("falo de", padX, 968);
+          const fw = ctx.measureText("falo de ").width;
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("teoria.", padX + fw, 968);
+          ctx.font = "500 39px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#e6f0ff";
+          wrapCanvasText(ctx, "Tudo o que compartilho aqui sai da minha própria tela de anúncios e páginas.", padX, 1052, contentW, 56, "left");
+        } else if (p.id === 6) {
+          ctx.font = "700 84px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("Jeito ", padX, 460);
+          const jw = ctx.measureText("Jeito ").width;
+          ctx.fillStyle = "#dc2626";
+          ctx.fillText("caro", padX + jw, 460);
+          const cw = ctx.measureText("caro").width;
+          ctx.fillRect(padX + jw, 430, cw, 8);
+          ctx.fillStyle = "#060d24";
+          ctx.fillText(" vs.", padX + jw + cw, 460);
+          ctx.fillText("jeito ", padX, 558);
+          ctx.fillStyle = "#0c783b";
+          ctx.fillText("direto.", padX + ctx.measureText("jeito ").width, 558);
+          const colW = (contentW - 28) / 2;
+          rRect(ctx, padX, 640, colW, 330, 32);
+          ctx.fillStyle = "#fef2f2"; ctx.fill();
+          ctx.strokeStyle = "#fecaca"; ctx.lineWidth = 3; ctx.stroke();
+          ctx.font = "800 30px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#7f1d1d";
+          ctx.fillText("✗ COMPLEXO", padX + 36, 718);
+          ctx.font = "500 34px 'Plus Jakarta Sans', sans-serif";
+          wrapCanvasText(ctx, "Meses planejando funil gigante antes de validar 1 oferta.", padX + 36, 782, colW - 72, 48, "left");
+          const rx = padX + colW + 28;
+          rRect(ctx, rx, 640, colW, 330, 32);
+          ctx.fillStyle = "#070d24"; ctx.fill();
+          ctx.strokeStyle = "rgba(74,222,128,0.45)"; ctx.lineWidth = 3; ctx.stroke();
+          ctx.font = "800 30px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80";
+          ctx.fillText("✓ ENXUTO", rx + 36, 718);
+          ctx.font = "500 34px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#e6f0ff";
+          wrapCanvasText(ctx, "Página leve, oferta direta e teste rápido com dados reais.", rx + 36, 782, colW - 72, 48, "left");
+        } else if (p.id === 7) {
+          const ng = ctx.createLinearGradient(0, 340, 0, 560);
+          ng.addColorStop(0, "#86efac"); ng.addColorStop(0.55, "#28c76f"); ng.addColorStop(1, "#16a34a");
+          ctx.font = "700 198px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = ng;
+          ctx.fillText("+20", padX, 540);
+          ctx.font = "700 72px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("ofertas rodando", padX, 642);
+          ctx.fillText("simultaneamente.", padX, 725);
+          rRect(ctx, padX, 790, contentW, 250, 34);
+          ctx.fillStyle = "rgba(11,19,46,0.92)"; ctx.fill();
+          ctx.strokeStyle = "rgba(74,222,128,0.4)"; ctx.lineWidth = 3; ctx.stroke();
+          const bars = [
+            [0.3, "#005ae3"], [0.43, "#005ae3"], [0.55, "#4da3ff"],
+            [0.68, "#00cfe8"], [0.82, "#28c76f"], [0.96, "#4ade80"]
+          ];
+          const bw = 112, gap = 36, bx0 = padX + 46, maxH = 180, baseY = 1005;
+          bars.forEach(([ratio, col], i) => {
+            const bh = maxH * ratio;
+            rRect(ctx, bx0 + i * (bw + gap), baseY - bh, bw, bh, 14);
+            ctx.fillStyle = col; ctx.fill();
+          });
+        } else if (p.id === 8) {
+          ctx.font = "700 140px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("“", padX, 465);
+          ctx.font = "700 100px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Menos teoria,", padX, 590);
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("mais execução.", padX, 702);
+          rRect(ctx, padX, 756, 195, 14, 7);
+          ctx.fillStyle = "#00cfe8"; ctx.fill();
+          ctx.font = "500 38px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#dbeafe";
+          wrapCanvasText(ctx, "Quem testa uma página simples hoje aprende mais do que quem assiste 40 aulas sem subir nada.", padX, 845, contentW, 56, "left");
+        } else if (p.id === 9) {
+          ctx.font = "700 92px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Do ", padX, 470);
+          const d0 = ctx.measureText("Do ").width;
+          ctx.fillStyle = "#4da3ff"; ctx.fillText("zero", padX + d0, 470);
+          const d1 = ctx.measureText("zero").width;
+          ctx.fillStyle = "#ffffff"; ctx.fillText(" ao ar em", padX + d0 + d1, 470);
+          ctx.fillStyle = "#00cfe8"; ctx.fillText("3 etapas.", padX, 574);
+          const st = [["01", "Página", "#4da3ff"], ["02", "Anúncio", "#00cfe8"], ["03", "Dados", "#4ade80"]];
+          const sw = (contentW - 44) / 3;
+          st.forEach((s, i) => {
+            const sx = padX + i * (sw + 22);
+            rRect(ctx, sx, 665, sw, 200, 30);
+            ctx.fillStyle = "#0b132e"; ctx.fill();
+            ctx.strokeStyle = s[2]; ctx.lineWidth = 2.5; ctx.stroke();
+            ctx.textAlign = "center";
+            ctx.font = "800 50px ui-monospace, Menlo, Consolas, monospace";
+            ctx.fillStyle = s[2]; ctx.fillText(s[0], sx + sw / 2, 755);
+            ctx.font = "700 34px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillStyle = "#cdd6e6"; ctx.fillText(s[1], sx + sw / 2, 818);
+          });
+          rRect(ctx, padX, 922, contentW, 18, 9);
+          const barG = ctx.createLinearGradient(padX, 0, W - padX, 0);
+          barG.addColorStop(0, "#005ae3"); barG.addColorStop(0.5, "#00cfe8"); barG.addColorStop(1, "#4ade80");
+          ctx.fillStyle = barG; ctx.fill();
+        } else if (p.id === 10) {
+          ctx.font = "700 86px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("O erro que ", padX, 495);
+          const ew = ctx.measureText("O erro que ").width;
+          ctx.fillStyle = "#dc2626"; ctx.fillText("trava", padX + ew, 495);
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("sua primeira venda.", padX, 595);
+          rRect(ctx, padX, 680, contentW, 250, 32);
+          ctx.fillStyle = "#fef2f2"; ctx.fill();
+          ctx.fillStyle = "#ff6b6b";
+          rRect(ctx, padX, 680, 16, 250, 8); ctx.fill();
+          ctx.font = "500 38px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#1e293b";
+          wrapCanvasText(ctx, "Página pesada + headline confusa no celular faz você pagar caro pelo clique e perder a atenção em 3 segundos.", padX + 54, 765, contentW - 104, 56, "left");
+        } else if (p.id === 11) {
+          ctx.textAlign = "center";
+          ctx.font = "700 88px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Novo vídeo", W / 2, 390);
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("no canal.", W / 2, 488);
+          const vx = padX, vy = 555, vw = contentW, vh = Math.round(vw * 9 / 16);
+          const vg = ctx.createLinearGradient(vx, vy, vx + vw, vy + vh);
+          vg.addColorStop(0, "#0b132e"); vg.addColorStop(1, "#070d24");
+          rRect(ctx, vx, vy, vw, vh, 36);
+          ctx.fillStyle = vg; ctx.fill();
+          ctx.strokeStyle = "rgba(0,207,232,0.5)"; ctx.lineWidth = 4; ctx.stroke();
+          const pg = ctx.createLinearGradient(W / 2 - 75, vy + vh / 2 - 75, W / 2 + 75, vy + vh / 2 + 75);
+          pg.addColorStop(0, "#005ae3"); pg.addColorStop(1, "#00cfe8");
+          ctx.beginPath(); ctx.arc(W / 2, vy + vh / 2, 78, 0, Math.PI * 2);
+          ctx.fillStyle = pg; ctx.fill();
+          ctx.fillStyle = "#040712";
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - 22, vy + vh / 2 - 34);
+          ctx.lineTo(W / 2 + 38, vy + vh / 2);
+          ctx.lineTo(W / 2 - 22, vy + vh / 2 + 34);
+          ctx.closePath(); ctx.fill();
+          rRect(ctx, vx + vw - 148, vy + vh - 68, 120, 44, 10);
+          ctx.fillStyle = "rgba(0,0,0,0.84)"; ctx.fill();
+          ctx.font = "700 26px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle";
+          ctx.fillText("14:32", vx + vw - 88, vy + vh - 46);
+          ctx.textBaseline = "alphabetic";
+          ctx.font = "500 36px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#cdd6e6";
+          ctx.fillText("Bastidores completos na tela — assista agora.", W / 2, vy + vh + 74);
+        } else if (p.id === 12) {
+          ctx.font = "700 82px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("Quanto custa ", padX, 425);
+          const qw = ctx.measureText("Quanto custa ").width;
+          ctx.fillStyle = "#005ae3"; ctx.fillText("testar", padX + qw, 425);
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("uma oferta hoje?", padX, 520);
+          const items = [
+            ["Hospedagem HTML", "R$ 0", "#ffffff", "#334155", "#0c783b"],
+            ["Estrutura enxuta", "1 arquivo", "#ffffff", "#334155", "#005ae3"],
+            ["Foco total", "Tráfego & oferta", "#070d24", "#cdd6e6", "#4ade80"]
+          ];
+          items.forEach((it, i) => {
+            const iy = 605 + i * 134;
+            rRect(ctx, padX, iy, contentW, 108, 28);
+            ctx.fillStyle = it[2]; ctx.fill();
+            if (it[2] === "#ffffff") { ctx.strokeStyle = "#dbe4f0"; ctx.lineWidth = 2.5; ctx.stroke(); }
+            ctx.textBaseline = "middle";
+            ctx.textAlign = "left";
+            ctx.font = "600 36px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillStyle = it[3]; ctx.fillText(it[0], padX + 42, iy + 54);
+            ctx.textAlign = "right";
+            ctx.font = "800 36px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillStyle = it[4]; ctx.fillText(it[1], W - padX - 42, iy + 54);
+          });
+        }
+
+        /* Rodapé travado em todos os 12 posts */
+        const footY = H - 142;
+        ctx.strokeStyle = p.footBorder || (isLight ? "#dbe4f0" : "rgba(77,163,255,0.2)");
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(padX, footY); ctx.lineTo(W - padX, footY); ctx.stroke();
+        drawKGMonogram(ctx, p.kg, padX, footY + 26, 70);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.font = "700 34px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = isLight ? "#334155" : "#cdd6e6";
+        ctx.fillText("@kaique.giongo", padX + 92, footY + 61);
+        ctx.textAlign = "right";
+        ctx.fillStyle = p.footRightColor;
+        ctx.fillText(p.footRight, W - padX, footY + 61);
+
+        saveCanvasPNG(canvas, `kaique-giongo-post-${p.slug}.png`);
+      }
+
+      async function exportYtThumbPNG(idx) {
+        const names = [
+          "kaique-giongo-yt-01-bastidores.png",
+          "kaique-giongo-yt-02-autoridade.png",
+          "kaique-giongo-yt-03-contraste-vs.png",
+          "kaique-giongo-yt-04-tutorial-claro.png"
+        ];
+        showToast("Gerando PNG 1280×720…");
+        try { await document.fonts.ready; } catch (_) {}
+
+        const W = 1280, H = 720;
+        const canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        if (idx === 0) {
+          ctx.fillStyle = "#040712"; ctx.fillRect(0, 0, W, H);
+          const g1 = ctx.createRadialGradient(W * 0.8, H * 0.52, 20, W * 0.8, H * 0.52, 560);
+          g1.addColorStop(0, "rgba(40,199,111,0.32)"); g1.addColorStop(1, "transparent");
+          ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+          const g2 = ctx.createRadialGradient(W * 0.15, H * 0.15, 20, W * 0.15, H * 0.15, 480);
+          g2.addColorStop(0, "rgba(0,90,227,0.28)"); g2.addColorStop(1, "transparent");
+          ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+          drawDotGrid(ctx, W, H, 40, "rgba(122,186,255,0.16)", 1.5);
+          drawKGStrokes(ctx, 290, 48, 640, "#ffffff", "#4ade80", 0.06);
+          drawTopBar(ctx, W, 8);
+          drawKGMonogram(ctx, "kg-green", 52, 44, 100);
+
+          ctx.font = "700 30px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#86efac";
+          ctx.fillText("BASTIDORES REAIS", 58, 250);
+          ctx.font = "700 124px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("+20", 54, 372);
+          const tg = ctx.createLinearGradient(0, 388, 0, 500);
+          tg.addColorStop(0, "#86efac"); tg.addColorStop(0.6, "#28c76f"); tg.addColorStop(1, "#16a34a");
+          ctx.fillStyle = tg; ctx.fillText("OFERTAS", 54, 492);
+          ctx.fillStyle = "#ffffff"; ctx.fillText("NO AR", 54, 612);
+
+          /* Seta curva */
+          ctx.save();
+          ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath(); ctx.moveTo(425, 620); ctx.quadraticCurveTo(545, 560, 668, 592); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(640, 570); ctx.lineTo(672, 592); ctx.lineTo(644, 616); ctx.stroke();
+          ctx.restore();
+
+          /* Dashboard card inclinado */
+          ctx.save();
+          ctx.translate(960, 390);
+          ctx.rotate(-2.4 * Math.PI / 180);
+          rRect(ctx, -238, -206, 476, 412, 36);
+          const cg = ctx.createLinearGradient(-238, -206, 238, 206);
+          cg.addColorStop(0, "rgba(17,27,56,0.96)"); cg.addColorStop(1, "rgba(7,13,36,0.99)");
+          ctx.fillStyle = cg; ctx.fill();
+          ctx.strokeStyle = "rgba(74,222,128,0.52)"; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.font = "700 26px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80"; ctx.fillText("● AO VIVO", -196, -142);
+          ctx.textAlign = "right"; ctx.fillStyle = "#7abaff"; ctx.fillText("PAINEL", 196, -142);
+          ctx.textAlign = "left";
+          ctx.font = "700 66px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff"; ctx.fillText("OPERAÇÃO", -196, -56);
+          ctx.font = "700 27px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#86efac"; ctx.fillText("ESCALA ATIVA ▲", -196, -12);
+          const bars = [[0.34, "#005ae3"], [0.48, "#005ae3"], [0.58, "#4da3ff"], [0.7, "#00cfe8"], [0.84, "#28c76f"], [0.98, "#4ade80"]];
+          bars.forEach(([r, col], i) => {
+            const bh = 160 * r;
+            rRect(ctx, -192 + i * 67, 174 - bh, 50, bh, 10);
+            ctx.fillStyle = col; ctx.fill();
+          });
+          ctx.restore();
+        } else if (idx === 1) {
+          ctx.fillStyle = "#040712"; ctx.fillRect(0, 0, W, H);
+          const g1 = ctx.createRadialGradient(W * 0.76, H * 0.48, 20, W * 0.76, H * 0.48, 560);
+          g1.addColorStop(0, "rgba(0,90,227,0.52)"); g1.addColorStop(1, "transparent");
+          ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+          drawDotGrid(ctx, W, H, 40, "rgba(122,186,255,0.16)", 1.5);
+          const img = await loadAuthorImage();
+          if (img) {
+            try {
+              const off = document.createElement("canvas");
+              const pw = Math.round(W * 0.56);
+              off.width = pw; off.height = H;
+              const octx = off.getContext("2d");
+              drawCoverImage(octx, img, 0, 0, pw, H, 0.22);
+              octx.globalCompositeOperation = "destination-in";
+              const mg = octx.createLinearGradient(0, 0, pw, 0);
+              mg.addColorStop(0, "rgba(0,0,0,0)");
+              mg.addColorStop(0.22, "rgba(0,0,0,0.45)");
+              mg.addColorStop(0.46, "rgba(0,0,0,1)");
+              mg.addColorStop(1, "rgba(0,0,0,1)");
+              octx.fillStyle = mg; octx.fillRect(0, 0, pw, H);
+              ctx.drawImage(off, W - pw, 0);
+            } catch (_) {}
+          }
+          const vig = ctx.createLinearGradient(0, 0, 0, H);
+          vig.addColorStop(0, "rgba(0,90,227,0.15)"); vig.addColorStop(0.55, "transparent"); vig.addColorStop(1, "rgba(4,7,18,0.68)");
+          ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+          drawKGStrokes(ctx, -40, 170, 580, "#7abaff", "#00cfe8", 0.065);
+          drawTopBar(ctx, W, 8);
+          drawKGMonogram(ctx, "kg-primary", 52, 44, 100);
+
+          ctx.font = "700 128px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("O NICHO", 60, 360);
+          ctx.font = "700 108px 'Space Grotesk', sans-serif";
+          const txt = "ESQUECIDO";
+          const tw = ctx.measureText(txt).width;
+          const pg = ctx.createLinearGradient(60, 0, 60 + tw + 68, 0);
+          pg.addColorStop(0, "#4da3ff"); pg.addColorStop(1, "#00cfe8");
+          rRect(ctx, 60, 396, tw + 68, 132, 24);
+          ctx.fillStyle = pg; ctx.fill();
+          ctx.fillStyle = "#040712"; ctx.fillText(txt, 94, 498);
+          ctx.font = "700 31px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#cdd6e6";
+          ctx.fillText("CONCURSOS · LOW TICKET", 64, 592);
+        } else if (idx === 2) {
+          ctx.fillStyle = "#090611"; ctx.fillRect(0, 0, W / 2, H);
+          ctx.fillStyle = "#041016"; ctx.fillRect(W / 2, 0, W / 2, H);
+          const gl = ctx.createRadialGradient(W * 0.22, H * 0.5, 20, W * 0.22, H * 0.5, 420);
+          gl.addColorStop(0, "rgba(255,107,107,0.28)"); gl.addColorStop(1, "transparent");
+          ctx.fillStyle = gl; ctx.fillRect(0, 0, W / 2, H);
+          const gr = ctx.createRadialGradient(W * 0.78, H * 0.5, 20, W * 0.78, H * 0.5, 420);
+          gr.addColorStop(0, "rgba(40,199,111,0.3)"); gr.addColorStop(1, "transparent");
+          ctx.fillStyle = gr; ctx.fillRect(W / 2, 0, W / 2, H);
+          ctx.fillStyle = "rgba(255,255,255,0.16)"; ctx.fillRect(W / 2 - 1, 0, 2, H);
+          drawKGStrokes(ctx, W / 2 - 300, H / 2 - 300, 600, "#ff6b6b", "#4ade80", 0.055);
+          drawTopBar(ctx, W, 8);
+          drawKGMonogram(ctx, "kg-outline", 52, 44, 100);
+
+          ctx.textAlign = "center";
+          ctx.font = "800 30px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#ff6b6b"; ctx.fillText("✗ COMPLEXO", W * 0.25, 240);
+          ctx.font = "700 116px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#fca5a5";
+          ctx.fillText("JEITO", W * 0.25, 376);
+          ctx.fillText("CARO", W * 0.25, 488);
+          ctx.fillStyle = "#ff6b6b";
+          ctx.fillRect(W * 0.25 - 165, 332, 330, 10);
+          ctx.fillRect(W * 0.25 - 165, 444, 330, 10);
+          ctx.font = "700 28px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.fillText("MESES TESTANDO", W * 0.25, 560);
+
+          ctx.font = "800 30px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80"; ctx.fillText("✓ VALIDADO", W * 0.75, 240);
+          ctx.font = "700 116px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff"; ctx.fillText("JEITO", W * 0.75, 376);
+          ctx.fillStyle = "#4ade80"; ctx.fillText("DIRETO", W * 0.75, 488);
+          ctx.font = "700 28px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#86efac"; ctx.fillText("EXECUÇÃO RÁPIDA", W * 0.75, 560);
+
+          ctx.beginPath(); ctx.arc(W / 2, H * 0.52, 68, 0, Math.PI * 2);
+          ctx.fillStyle = "#040712"; ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.48)"; ctx.lineWidth = 4; ctx.stroke();
+          ctx.font = "700 46px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle";
+          ctx.fillText("VS", W / 2, H * 0.52);
+        } else {
+          const bg = ctx.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.55, "#f1f6ff"); bg.addColorStop(1, "#e7effd");
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+          drawDotGrid(ctx, W, H, 38, "rgba(0,90,227,0.11)", 1.5);
+          drawKGStrokes(ctx, 260, 150, 640, "#060d24", "#005ae3", 0.06);
+          drawTopBar(ctx, W, 8);
+          drawKGMonogram(ctx, "kg-dark", 52, 44, 100);
+
+          ctx.font = "800 30px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#005ae3"; ctx.fillText("PASSO A PASSO", 58, 262);
+          ctx.font = "700 132px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#060d24"; ctx.fillText("DO ZERO", 54, 390);
+          ctx.fillStyle = "#005ae3"; ctx.fillText("AO AR", 54, 515);
+          const aw = ctx.measureText("AO AR").width;
+          ctx.strokeStyle = "#005ae3"; ctx.lineWidth = 10; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(54, 540); ctx.quadraticCurveTo(54 + aw / 2, 514, 54 + aw, 536); ctx.stroke();
+
+          const steps = [["1", "#060d24"], ["2", "#005ae3"], ["3", "#16a34a"]];
+          let sx = 58;
+          ctx.textBaseline = "middle";
+          steps.forEach(([n, col], i) => {
+            rRect(ctx, sx, 578, 52, 38, 19);
+            ctx.fillStyle = col; ctx.fill();
+            ctx.textAlign = "center"; ctx.font = "800 24px ui-monospace, Menlo, Consolas, monospace";
+            ctx.fillStyle = "#ffffff"; ctx.fillText(n, sx + 26, 597);
+            sx += 66;
+            if (i < 2) {
+              ctx.fillStyle = "#334155"; ctx.fillText("→", sx + 8, 597);
+              sx += 30;
+            }
+          });
+          ctx.textAlign = "left"; ctx.fillStyle = "#060d24";
+          ctx.fillText("NA PRÁTICA", sx + 12, 597);
+
+          /* Wireframe browser inclinado */
+          ctx.save();
+          ctx.translate(960, 392);
+          ctx.rotate(2.2 * Math.PI / 180);
+          rRect(ctx, -242, -196, 484, 392, 32);
+          ctx.fillStyle = "#070d24"; ctx.fill();
+          ctx.strokeStyle = "rgba(0,90,227,0.4)"; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.fillStyle = "#040712";
+          rRect(ctx, -240, -194, 480, 58, 30); ctx.fill();
+          ctx.fillRect(-240, -162, 480, 26);
+          ["#ff5f56", "#ffbd2e", "#27c93f"].forEach((c, i) => {
+            ctx.beginPath(); ctx.arc(-202 + i * 28, -165, 8.5, 0, Math.PI * 2);
+            ctx.fillStyle = c; ctx.fill();
+          });
+          ctx.font = "700 20px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#7abaff"; ctx.textAlign = "right";
+          ctx.fillText("index.html", 206, -165);
+          const bgBar = ctx.createLinearGradient(-240, 0, 240, 0);
+          bgBar.addColorStop(0, "#003ea8"); bgBar.addColorStop(0.5, "#00cfe8"); bgBar.addColorStop(1, "#28c76f");
+          ctx.fillStyle = bgBar; ctx.fillRect(-240, -136, 480, 4);
+          rRect(ctx, -198, -92, 165, 16, 8); ctx.fillStyle = "#00cfe8"; ctx.fill();
+          rRect(ctx, -198, -50, 370, 26, 13); ctx.fillStyle = "#ffffff"; ctx.fill();
+          rRect(ctx, -198, -8, 275, 26, 13); ctx.fillStyle = "#7abaff"; ctx.fill();
+          rRect(ctx, -198, 38, 336, 14, 7); ctx.fillStyle = "rgba(205,214,230,0.35)"; ctx.fill();
+          const btnG = ctx.createLinearGradient(-198, 86, 198, 152);
+          btnG.addColorStop(0, "#0c783b"); btnG.addColorStop(1, "#16a34a");
+          rRect(ctx, -198, 84, 396, 68, 18); ctx.fillStyle = btnG; ctx.fill();
+          ctx.textAlign = "center"; ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#ffffff"; ctx.fillText("NO AR →", 0, 118);
+          ctx.restore();
+        }
+
+        saveCanvasPNG(canvas, names[idx] || "kaique-giongo-youtube.png");
+      }
+
+      /* Delegação de cliques para abrir modal e baixar PNGs */
+      document.addEventListener("click", (e) => {
+        const dlPost = e.target.closest("[data-dl-post]");
+        if (dlPost) {
+          e.stopPropagation();
+          exportIgPostPNG(Number(dlPost.dataset.dlPost));
+          return;
+        }
+        const dlYt = e.target.closest("[data-dl-yt]");
+        if (dlYt) {
+          exportYtThumbPNG(Number(dlYt.dataset.dlYt));
+          return;
+        }
+        const openPost = e.target.closest("[data-open-post]");
+        if (openPost) {
+          openPostModal(Number(openPost.dataset.openPost));
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const openEl = e.target.closest(".post-gallery-frame[data-open-post]");
+          if (openEl) {
+            e.preventDefault();
+            openPostModal(Number(openEl.dataset.openPost));
+          }
+        }
+      });
+
+      /* =====================================================
+         08 · ÁREA DE MEMBROS INTERATIVA (VITRINE + PLAYER)
+         ===================================================== */
+      const LESSONS = [
+        { mod: "MÓDULO 01 · AULA 01", title: "Visão geral da operação", dur: "08:42", desc: "Como estruturar uma operação enxuta de low ticket em concursos públicos focada em velocidade de execução.", done: true },
+        { mod: "MÓDULO 01 · AULA 02", title: "Critérios para escolher o edital", dur: "10:15", desc: "Checklist objetivo para identificar demanda recorrente, urgência real e potencial de escala.", done: true },
+        { mod: "MÓDULO 02 · AULA 03", title: "Estrutura da página de alta conversão", dur: "14:18", desc: "Ordem das seções, alternância Dark/Light, tipografia Space Grotesk + Plus Jakarta Sans e hierarquia de CTAs.", done: true },
+        { mod: "MÓDULO 02 · AULA 04", title: "Publicação rápida e leve (1 arquivo)", dur: "12:40", desc: "Colocando sua página no ar com carregamento instantâneo no mobile e domínio próprio.", done: false },
+        { mod: "MÓDULO 03 · AULA 05", title: "Criativos diretos que param o scroll", dur: "16:05", desc: "Ângulos visuais e ganchos claros usando a paleta oficial sem poluição.", done: false },
+        { mod: "MÓDULO 04 · AULA 06", title: "Leitura de métricas e primeiros ajustes", dur: "21:10", desc: "Como analisar cliques, checkout e vendas para decidir quando ajustar ou escalar.", done: false }
+      ];
+      let currentLesson = 2;
+
+      const viewHome = document.getElementById("member-view-home");
+      const viewPlayer = document.getElementById("member-view-player");
+      const playlistEl = document.getElementById("member-playlist");
+
+      function setMemberView(mode) {
+        const isHome = mode === "home";
+        if (viewHome) viewHome.style.display = isHome ? "" : "none";
+        if (viewPlayer) viewPlayer.style.display = isHome ? "none" : "";
+        document.querySelectorAll("[data-member-view]").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.memberView === mode);
+        });
+      }
+
+      function renderMemberState() {
+        const doneCount = LESSONS.filter(l => l.done).length;
+        const pct = Math.round((doneCount / LESSONS.length) * 100);
+        const topPct = document.getElementById("member-top-pct");
+        const topBar = document.getElementById("member-top-bar-fill");
+        const heroPct = document.getElementById("member-hero-pct");
+        const heroBar = document.getElementById("member-hero-bar");
+        const listCount = document.getElementById("player-list-count");
+        if (topPct) topPct.textContent = pct + "%";
+        if (topBar) topBar.style.width = pct + "%";
+        if (heroPct) heroPct.textContent = `${doneCount} de ${LESSONS.length} aulas · ${pct}%`;
+        if (heroBar) heroBar.style.width = pct + "%";
+        if (listCount) listCount.textContent = `${doneCount}/${LESSONS.length}`;
+
+        const cur = LESSONS[currentLesson];
+        document.getElementById("player-mod-tag").textContent = cur.mod;
+        document.getElementById("player-overlay-title").textContent = cur.title;
+        document.getElementById("player-title").textContent = cur.title;
+        document.getElementById("player-desc").textContent = cur.desc;
+        document.getElementById("player-dur").textContent = cur.dur;
+
+        const doneBtn = document.getElementById("player-toggle-done");
+        if (doneBtn) {
+          if (cur.done) {
+            doneBtn.textContent = "✓ Aula concluída";
+            doneBtn.style.background = "rgba(40,199,111,0.2)";
+            doneBtn.style.color = "#4ade80";
+          } else {
+            doneBtn.textContent = "✓ Marcar como concluída";
+            doneBtn.style.background = "var(--gradient-cta-green)";
+            doneBtn.style.color = "#ffffff";
+          }
+        }
+
+        if (playlistEl) {
+          playlistEl.innerHTML = LESSONS.map((l, idx) => `
+            <button type="button" class="member-lesson-item ${idx === currentLesson ? "is-current" : ""} ${l.done ? "is-done" : ""}" data-select-lesson="${idx}">
+              <span class="member-lesson-dot">${l.done ? "✓" : (idx === currentLesson ? "▶" : (idx + 1))}</span>
+              <span style="min-width:0;flex:1;">
+                <span style="display:block;font-size:12.5px;font-weight:700;line-height:1.25;">${l.title}</span>
+                <span style="display:block;font-family:var(--font-mono);font-size:10px;opacity:0.72;margin-top:2px;">${l.mod} · ${l.dur}</span>
+              </span>
+            </button>
+          `).join("");
+        }
+      }
+
+      document.querySelectorAll("[data-member-view]").forEach(btn => {
+        btn.addEventListener("click", () => setMemberView(btn.dataset.memberView));
+      });
+      document.querySelectorAll("[data-open-lesson]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentLesson = Number(btn.dataset.openLesson);
+          renderMemberState();
+          setMemberView("player");
+        });
+      });
+      if (playlistEl) {
+        playlistEl.addEventListener("click", (e) => {
+          const item = e.target.closest("[data-select-lesson]");
+          if (!item) return;
+          currentLesson = Number(item.dataset.selectLesson);
+          renderMemberState();
+        });
+      }
+      const toggleDoneBtn = document.getElementById("player-toggle-done");
+      if (toggleDoneBtn) {
+        toggleDoneBtn.addEventListener("click", () => {
+          LESSONS[currentLesson].done = !LESSONS[currentLesson].done;
+          renderMemberState();
+          showToast(LESSONS[currentLesson].done ? "Aula marcada como concluída!" : "Conclusão removida.");
+        });
+      }
+      const nextBtn = document.getElementById("player-next");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          currentLesson = (currentLesson + 1) % LESSONS.length;
+          renderMemberState();
+        });
+      }
+      renderMemberState();
 
       /* =====================================================
          SPOTLIGHT DESKTOP
