@@ -2682,6 +2682,203 @@
       border: 1px solid rgba(77, 163, 255, 0.25);
     }
 
+    /* Instagram Stories 9:16 (1080x1920) */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 560px) {
+      .stories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 920px) {
+      .stories-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .story-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 560px) {
+      .story-card { max-width: none; }
+    }
+
+    .story-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #040712;
+      border: 1px solid rgba(6, 13, 36, 0.16);
+      box-shadow: 0 18px 38px -18px rgba(6, 13, 36, 0.42);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .story-card:hover .story-frame {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px -16px rgba(0, 90, 227, 0.32);
+    }
+
+    .story-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Simulação opcional de interface nativa do Instagram Stories */
+    .story-ig-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 11px 12px;
+      transition: opacity 0.18s ease;
+    }
+
+    .stories-stage.hide-ig-ui .story-ig-ui {
+      opacity: 0;
+    }
+
+    .story-ig-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      margin-bottom: 8px;
+    }
+
+    .story-ig-bars span {
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .story-ig-bars span.is-filled {
+      background: #ffffff;
+    }
+
+    .story-ig-ui.is-light .story-ig-bars span {
+      background: rgba(6, 13, 36, 0.2);
+    }
+
+    .story-ig-ui.is-light .story-ig-bars span.is-filled {
+      background: #060d24;
+    }
+
+    .story-ig-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .story-ig-ui.is-light .story-ig-head {
+      color: #060d24;
+      text-shadow: none;
+    }
+
+    .story-ig-reply {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .story-ig-reply-box {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(4, 7, 18, 0.24);
+    }
+
+    .story-ig-ui.is-light .story-ig-reply {
+      color: #334155;
+    }
+
+    .story-ig-ui.is-light .story-ig-reply-box {
+      border-color: rgba(6, 13, 36, 0.28);
+      color: #475569;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Sobreposição opcional de áreas seguras 9:16 (250px topo / 320px base / 64px laterais) */
+    .story-safe-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .stories-stage.show-safe .story-safe-ui {
+      opacity: 1;
+    }
+
+    .story-safe-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 13.02%;
+      background: rgba(255, 107, 107, 0.26);
+      border-bottom: 1.5px dashed #ff6b6b;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .story-safe-bot {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 16.67%;
+      background: rgba(255, 107, 107, 0.26);
+      border-top: 1.5px dashed #ff6b6b;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .story-safe-center {
+      position: absolute;
+      top: 13.02%;
+      bottom: 16.67%;
+      left: 5.93%;
+      right: 5.93%;
+      border-left: 1.5px dashed rgba(0, 207, 232, 0.85);
+      border-right: 1.5px dashed rgba(0, 207, 232, 0.85);
+    }
+
     /* =====================================================
        FEED 3x4 INSTAGRAM + GALERIA 12 POSTS (cqi) + LIGHTBOX
        ===================================================== */
@@ -4589,6 +4786,56 @@
             </div>
           </div>
 
+          <!-- Design de Stories — Instagram (1080x1920 · 9:16) -->
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:46px 0 14px;" class="reveal">
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--text-dark);line-height:1.2;">
+                Design de Stories — Instagram (1080×1920 · 9:16)
+              </h3>
+              <p style="font-size:13px;color:#475569;margin-top:3px;">
+                6 modelos prontos respeitando topo (<code>250px</code>) e base (<code>320px</code>) do app. O download <strong>PNG</strong> sai sempre limpo, sem interface sobreposta.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
+                <input type="checkbox" id="stories-ui-toggle" checked style="accent-color:#005ae3;cursor:pointer;">
+                Interface IG
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
+                <input type="checkbox" id="stories-safe-toggle" style="accent-color:#005ae3;cursor:pointer;">
+                Áreas seguras
+              </label>
+              <button type="button" class="mini-btn" id="btn-dl-story-guide" title="Baixar gabarito 9:16 com áreas seguras">↓ Gabarito 9:16</button>
+            </div>
+          </div>
+
+          <div class="stories-stage reveal" id="stories-stage">
+            <div class="stories-grid" id="stories-grid"></div>
+          </div>
+
+          <div class="grid-4 reveal" style="margin-top:14px;">
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Dimensão</span>
+              <span class="yt-spec-v">1080×1920 px</span>
+              <span class="yt-spec-d">Proporção vertical <code>9:16</code> em alta nitidez (PNG pronto para Stories, Canva e CapCut).</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Topo Livre</span>
+              <span class="yt-spec-v">250 px (13%)</span>
+              <span class="yt-spec-d">Mantém espaço livre para barra de progresso, foto de perfil, <code>@kaique.giongo</code> e botão fechar.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Base Livre</span>
+              <span class="yt-spec-v">320 px (17%)</span>
+              <span class="yt-spec-d">Evita sobreposição do campo <em>Enviar mensagem</em>, curtida e compartilhamento no rodapé.</span>
+            </div>
+            <div class="light-card yt-spec-card">
+              <span class="yt-spec-k">Área Segura Útil</span>
+              <span class="yt-spec-v">952×1350 px</span>
+              <span class="yt-spec-d">Margens laterais de <code>64 px</code> (<code>6%</code>). Stickers, caixinhas e links sempre dentro dessa zona.</span>
+            </div>
+          </div>
+
           <!-- Padrão de Legendas Reels / CapCut -->
           <div class="light-card reveal" style="margin-top:22px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:center;">
             <div class="reels-frame">
@@ -5939,6 +6186,7 @@ Design System Oficial v1.0 (Estética Tech Dark Navy + Azul Elétrico + Ciano + 
 - Monograma KG adaptativo nos posts (fixo no canto inferior esquerdo + @kaique.giongo, com marca d'água sutil opcional de 5–6% ao fundo): KG Azul em capas dark, KG Dark em slides claros, KG Verde em resultados/provas/CTA, KG Vazado ou Light sobre fotos e Reels.
 - YouTube Thumbnails (1280×720 · 16:9): máximo 2 a 4 palavras em Space Grotesk Bold (110–155px), sem repetir o título do vídeo, monograma KG no canto superior esquerdo (64–76px) + marca d'água KG 5–6% ao fundo e canto inferior direito livre para o selo de duração. Alternar fundos Dark Navy e fundo claro (#FFFFFF / #E7EFFD) para quebrar padrão no feed escuro.
 - Capa do Canal YouTube (Banner): arquivo mestre 2560×1440 px (sangria TV + 4% overscan), faixa desktop 2560×423 px (canto inf. direito livre para links), tablet 1855×423 px e área segura obrigatória 1546×423 px centralizada (respiro interno 1410×328 px) para celular e todos os dispositivos.
+- Instagram Stories (1080×1920 · 9:16): manter 250px livres no topo (avatar/barra), 320px livres na base (resposta/reações) e 64px nas laterais (área útil 952×1350 px). Alternar Dark Navy, Light, Azul Marca e Verde Resultados com marca d'água KG 5–10% e monograma KG fixo acima da base segura.
 - Área de Membros: fundo escuro #040712 com cards #0B132E, banner topo 1920×600 (mobile 1080×1080), capas verticais de módulo 600×800 (3:4) com marca d'água KG 8%, progresso #005AE3 -> #00CFE8 e conclusão em #4ADE80.
 
 6. O QUE NUNCA FAZER
@@ -8103,8 +8351,472 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
       if (btnYtbGuides) btnYtbGuides.addEventListener("click", () => downloadYouTubeBannerPNG(true));
 
       refreshYouTubeBannerPreviews();
+
+      /* =====================================================
+         INSTAGRAM STORIES (6 MODELOS · 1080x1920 · 9:16)
+         ===================================================== */
+      const STORIES_META = [
+        { slug: "01-caixinha", title: "Caixinha de perguntas", sub: "Dark · KG Azul", isLight: false, kg: "kg-primary", step: 1 },
+        { slug: "02-bastidores-foto", title: "Bastidores (com foto)", sub: "Foto + nota · KG Light", isLight: false, kg: "kg-light", step: 2 },
+        { slug: "03-resultado-prova", title: "Resultado / prova", sub: "Espaço p/ print · KG Verde", isLight: false, kg: "kg-green", step: 2 },
+        { slug: "04-enquete-light", title: "Enquete / interação", sub: "Light quebra-padrão · KG Dark", isLight: true, kg: "kg-dark", step: 3 },
+        { slug: "05-novo-video-yt", title: "Aviso vídeo YouTube", sub: "Azul Marca · KG Dark", isLight: false, kg: "kg-dark", step: 3 },
+        { slug: "06-cta-link", title: "CTA / link direto", sub: "Conversão · KG Verde", isLight: false, kg: "kg-green", step: 4 }
+      ];
+
+      function paintStory(canvas, idx, scale, authorImg) {
+        const W = 1080, H = 1920;
+        const cw = Math.round(W * scale), ch = Math.round(H * scale);
+        if (canvas.width !== cw) canvas.width = cw;
+        if (canvas.height !== ch) canvas.height = ch;
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        const padX = 88;
+        const contentW = W - padX * 2;
+        const meta = STORIES_META[idx];
+
+        /* Fundo por modelo */
+        if (idx === 3) {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, "#ffffff"); g.addColorStop(0.55, "#f1f6ff"); g.addColorStop(1, "#e7effd");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          drawDotGrid(ctx, W, H, 54, "rgba(0,90,227,0.08)", 1.7);
+          drawKGStrokes(ctx, W - 470, H - 780, 560, "#060d24", "#005ae3", 0.055);
+        } else if (idx === 4) {
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, "#003594"); g.addColorStop(0.52, "#005ae3"); g.addColorStop(1, "#003ea8");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          drawDotGrid(ctx, W, H, 54, "rgba(255,255,255,0.12)", 1.7);
+          drawKGStrokes(ctx, W - 470, H - 800, 580, "#ffffff", "#00cfe8", 0.105);
+        } else {
+          ctx.fillStyle = "#040712"; ctx.fillRect(0, 0, W, H);
+          if (idx === 1) {
+            if (authorImg) {
+              try { drawCoverImage(ctx, authorImg, 0, 0, W, H, 0.2); } catch (_) {}
+            }
+            const fade = ctx.createLinearGradient(0, 0, 0, H);
+            fade.addColorStop(0, "rgba(4,7,18,0.62)");
+            fade.addColorStop(0.18, "rgba(4,7,18,0.12)");
+            fade.addColorStop(0.46, "rgba(4,7,18,0.34)");
+            fade.addColorStop(0.7, "rgba(4,7,18,0.92)");
+            fade.addColorStop(1, "#040712");
+            ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
+            drawKGStrokes(ctx, W - 430, H - 720, 480, "#ffffff", "#00cfe8", 0.05);
+          } else {
+            const gTop = ctx.createRadialGradient(W * 0.5, 360, 40, W * 0.5, 420, 740);
+            if (idx === 2) {
+              gTop.addColorStop(0, "rgba(40,199,111,0.28)"); gTop.addColorStop(1, "transparent");
+            } else {
+              gTop.addColorStop(0, "rgba(0,90,227,0.34)"); gTop.addColorStop(1, "transparent");
+            }
+            ctx.fillStyle = gTop; ctx.fillRect(0, 0, W, H);
+
+            if (idx === 5 || idx === 2) {
+              const gBot = ctx.createRadialGradient(W * 0.5, 1460, 30, W * 0.5, 1460, 620);
+              gBot.addColorStop(0, "rgba(40,199,111,0.24)"); gBot.addColorStop(1, "transparent");
+              ctx.fillStyle = gBot; ctx.fillRect(0, 0, W, H);
+            } else {
+              const gBot = ctx.createRadialGradient(W * 0.25, 1380, 20, W * 0.25, 1380, 540);
+              gBot.addColorStop(0, "rgba(0,207,232,0.16)"); gBot.addColorStop(1, "transparent");
+              ctx.fillStyle = gBot; ctx.fillRect(0, 0, W, H);
+            }
+            drawDotGrid(ctx, W, H, 54, "rgba(122,186,255,0.14)", 1.7);
+            const wmG = (idx === 2 || idx === 5) ? "#4ade80" : "#00cfe8";
+            drawKGStrokes(ctx, W - 470, H - 780, 560, "#ffffff", wmG, 0.06);
+          }
+        }
+
+        drawTopBar(ctx, W, 12);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+
+        /* Conteúdo estritamente na área segura: y = 250..1600, x = 88..992 */
+        if (idx === 0) {
+          /* Story 01 — Caixinha de Perguntas */
+          ctx.font = "700 28px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#00cfe8";
+          drawTrackedText(ctx, "●  ABRI A CAIXINHA", padX, 420, 3, "left");
+
+          ctx.font = "700 88px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Manda sua", padX, 534);
+          ctx.fillText("dúvida sobre", padX, 632);
+          const pTxt = "low ticket.";
+          const pw = ctx.measureText(pTxt).width;
+          const pg = ctx.createLinearGradient(padX, 0, padX + pw + 54, 0);
+          pg.addColorStop(0, "#4da3ff"); pg.addColorStop(1, "#00cfe8");
+          rRect(ctx, padX, 662, pw + 54, 108, 22);
+          ctx.fillStyle = pg; ctx.fill();
+          ctx.fillStyle = "#040712"; ctx.fillText(pTxt, padX + 27, 742);
+
+          ctx.font = "500 36px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#cdd6e6";
+          wrapCanvasText(ctx, "Tráfego, páginas, concursos ou bastidores da operação — respondo aqui hoje.", padX, 836, contentW, 52, "left");
+
+          /* Slot visual para caixinha nativa do Instagram */
+          rRect(ctx, padX, 990, contentW, 385, 40);
+          ctx.fillStyle = "rgba(11,19,46,0.92)"; ctx.fill();
+          ctx.setLineDash([12, 10]);
+          ctx.strokeStyle = "rgba(0,207,232,0.58)"; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.setLineDash([]);
+
+          rRect(ctx, W / 2 - 190, 956, 380, 66, 33);
+          ctx.fillStyle = "#005ae3"; ctx.fill();
+          ctx.font = "800 26px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("PERGUNTE AQUI ↓", W / 2, 989);
+
+          rRect(ctx, padX + 46, 1076, contentW - 92, 190, 26);
+          ctx.fillStyle = "rgba(4,7,18,0.68)"; ctx.fill();
+          ctx.font = "600 32px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#7abaff";
+          ctx.fillText("Posicione o sticker", W / 2, 1148);
+          ctx.fillText("de Perguntas aqui", W / 2, 1196);
+          ctx.font = "500 25px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#9eb4d6";
+          ctx.fillText("área segura 100% livre", W / 2, 1322);
+        } else if (idx === 1) {
+          /* Story 02 — Bastidores com Foto */
+          rRect(ctx, padX, 945, contentW, 470, 38);
+          ctx.fillStyle = "rgba(7,13,36,0.82)"; ctx.fill();
+          ctx.strokeStyle = "rgba(77,163,255,0.34)"; ctx.lineWidth = 2.5; ctx.stroke();
+
+          ctx.font = "700 26px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("●  BASTIDORES · OPERAÇÃO", padX + 50, 1022);
+
+          ctx.font = "700 84px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Menos teoria,", padX + 50, 1134);
+          const tg = ctx.createLinearGradient(padX + 50, 0, padX + 660, 0);
+          tg.addColorStop(0, "#4da3ff"); tg.addColorStop(1, "#00cfe8");
+          ctx.fillStyle = tg;
+          ctx.fillText("mais execução.", padX + 50, 1226);
+
+          ctx.font = "500 35px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#dbeafe";
+          wrapCanvasText(ctx, "Revisando páginas e subindo novos testes nas +20 ofertas ativas do mês.", padX + 50, 1304, contentW - 100, 50, "left");
+        } else if (idx === 2) {
+          /* Story 03 — Resultado / Prova Real */
+          ctx.font = "700 28px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80";
+          ctx.fillText("●  OPERAÇÃO ATIVA", padX, 395);
+
+          ctx.font = "700 94px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Painel", padX, 506);
+          const ng = ctx.createLinearGradient(0, 520, 0, 620);
+          ng.addColorStop(0, "#86efac"); ng.addColorStop(0.6, "#28c76f"); ng.addColorStop(1, "#16a34a");
+          ctx.fillStyle = ng; ctx.fillText("rodando.", padX, 606);
+
+          /* Moldura para print real */
+          rRect(ctx, padX, 678, contentW, 690, 40);
+          ctx.fillStyle = "#070d24"; ctx.fill();
+          ctx.strokeStyle = "rgba(74,222,128,0.52)"; ctx.lineWidth = 3.5; ctx.stroke();
+
+          ctx.font = "700 25px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80"; ctx.fillText("● AO VIVO", padX + 46, 746);
+          ctx.textAlign = "right"; ctx.fillStyle = "#7abaff"; ctx.fillText("DASHBOARD", W - padX - 46, 746);
+
+          /* Gráfico ilustrativo dentro do espaço do print */
+          const bars = [[0.28, "#005ae3"], [0.42, "#005ae3"], [0.56, "#4da3ff"], [0.7, "#00cfe8"], [0.85, "#28c76f"], [0.98, "#4ade80"]];
+          const bw = 104, bgap = 32, bx0 = padX + 58, bBase = 1170, bMax = 310;
+          bars.forEach(([r, col], i) => {
+            const bh = bMax * r;
+            rRect(ctx, bx0 + i * (bw + bgap), bBase - bh, bw, bh, 14);
+            ctx.fillStyle = col; ctx.fill();
+          });
+
+          ctx.textAlign = "center";
+          ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#9eb4d6";
+          ctx.fillText("Área pronta para colar seu print real", W / 2, 1260);
+          ctx.font = "700 24px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80";
+          ctx.fillText("+20 ofertas em operação ▲", W / 2, 1310);
+
+          ctx.textAlign = "left";
+          ctx.font = "500 32px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#cdd6e6";
+          ctx.fillText("Resultados reais de execução contínua — sem teoria.", padX, 1435, contentW);
+        } else if (idx === 3) {
+          /* Story 04 — Enquete Light (quebra de padrão) */
+          ctx.font = "700 27px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#005ae3";
+          ctx.fillText("●  ENQUETE RÁPIDA", padX, 430);
+
+          ctx.font = "700 88px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#060d24";
+          ctx.fillText("Você já tem", padX, 550);
+          ctx.fillText("uma oferta", padX, 648);
+          ctx.fillText("rodando ", padX, 746);
+          const rw = ctx.measureText("rodando ").width;
+          ctx.fillStyle = "#005ae3";
+          ctx.fillText("hoje?", padX + rw, 746);
+          const hw = ctx.measureText("hoje?").width;
+          ctx.strokeStyle = "#005ae3"; ctx.lineWidth = 9; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(padX + rw, 768);
+          ctx.quadraticCurveTo(padX + rw + hw / 2, 744, padX + rw + hw, 764);
+          ctx.stroke();
+
+          ctx.font = "500 36px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#334155";
+          wrapCanvasText(ctx, "Me responde aqui para eu saber qual conteúdo gravar nos próximos dias.", padX, 854, contentW, 52, "left");
+
+          /* Opções estilo enquete */
+          rRect(ctx, padX, 1020, contentW, 132, 30);
+          ctx.fillStyle = "#060d24"; ctx.fill();
+          ctx.font = "800 34px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle";
+          ctx.fillText("✓  Sim, já estou rodando", padX + 46, 1086);
+          ctx.textAlign = "right"; ctx.fillStyle = "#4ade80";
+          ctx.fillText("→", W - padX - 46, 1086);
+
+          rRect(ctx, padX, 1182, contentW, 132, 30);
+          ctx.fillStyle = "#ffffff"; ctx.fill();
+          ctx.strokeStyle = "#005ae3"; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.textAlign = "left"; ctx.fillStyle = "#060d24";
+          ctx.fillText("⚡  Ainda não, quero começar", padX + 46, 1248);
+          ctx.textAlign = "right"; ctx.fillStyle = "#005ae3";
+          ctx.fillText("→", W - padX - 46, 1248);
+
+          ctx.textAlign = "center";
+          ctx.font = "600 25px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#64748b";
+          ctx.fillText("ou posicione a enquete nativa do IG aqui", W / 2, 1378);
+        } else if (idx === 4) {
+          /* Story 05 — Aviso Novo Vídeo YouTube (Azul Marca) */
+          ctx.textAlign = "center";
+          ctx.font = "700 28px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("YOUTUBE  ·  NOVO VÍDEO", W / 2, 420);
+
+          ctx.font = "700 100px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Vídeo novo", W / 2, 548);
+          ctx.fillStyle = "#00cfe8";
+          ctx.fillText("no canal.", W / 2, 654);
+
+          /* Moldura 16:9 inclinada para capa do vídeo */
+          ctx.save();
+          ctx.translate(W / 2, 995);
+          ctx.rotate(-1.8 * Math.PI / 180);
+          const vw = contentW - 10, vh = Math.round(vw * 9 / 16);
+          rRect(ctx, -vw / 2, -vh / 2, vw, vh, 36);
+          ctx.fillStyle = "#040712"; ctx.fill();
+          ctx.strokeStyle = "rgba(0,207,232,0.68)"; ctx.lineWidth = 5; ctx.stroke();
+          const pg = ctx.createLinearGradient(-76, -76, 76, 76);
+          pg.addColorStop(0, "#005ae3"); pg.addColorStop(1, "#00cfe8");
+          ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2);
+          ctx.fillStyle = pg; ctx.fill();
+          ctx.fillStyle = "#040712";
+          ctx.beginPath();
+          ctx.moveTo(-22, -32); ctx.lineTo(36, 0); ctx.lineTo(-22, 32);
+          ctx.closePath(); ctx.fill();
+          rRect(ctx, vw / 2 - 142, vh / 2 - 64, 114, 42, 10);
+          ctx.fillStyle = "rgba(0,0,0,0.85)"; ctx.fill();
+          ctx.font = "700 24px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle";
+          ctx.fillText("14:32", vw / 2 - 85, vh / 2 - 43);
+          ctx.restore();
+
+          ctx.textBaseline = "alphabetic";
+          ctx.font = "500 35px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#dbeafe";
+          ctx.fillText("Mostrei a tela inteira, passo a passo.", W / 2, 1320);
+
+          /* Botão sticker de link */
+          rRect(ctx, padX + 90, 1378, contentW - 180, 96, 48);
+          ctx.fillStyle = "#ffffff"; ctx.fill();
+          ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#003ea8"; ctx.textBaseline = "middle";
+          ctx.fillText("🔗  ASSISTIR AGORA →", W / 2, 1426);
+        } else {
+          /* Story 06 — CTA / Link Direto (Verde Conversão) */
+          ctx.textAlign = "center";
+          ctx.font = "700 27px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#4ade80";
+          ctx.fillText("●  PRÓXIMO PASSO", W / 2, 470);
+
+          ctx.font = "700 98px 'Space Grotesk', sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Quer executar", W / 2, 608);
+          const cw = ctx.measureText("comigo?").width;
+          rRect(ctx, W / 2 - cw / 2 - 36, 646, cw + 72, 122, 61);
+          ctx.strokeStyle = "#00cfe8"; ctx.lineWidth = 8; ctx.stroke();
+          ctx.fillText("comigo?", W / 2, 738);
+
+          ctx.font = "500 38px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#cdd6e6";
+          wrapCanvasText(ctx, "Toque no link abaixo e acesse a estrutura validada direto ao ponto.", W / 2, 858, contentW - 60, 56, "center");
+
+          /* Seta vertical curva apontando pro link sticker */
+          ctx.save();
+          ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath(); ctx.moveTo(W / 2, 1020); ctx.quadraticCurveTo(W / 2 + 26, 1110, W / 2, 1190); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(W / 2 - 26, 1162); ctx.lineTo(W / 2, 1196); ctx.lineTo(W / 2 + 26, 1162); ctx.stroke();
+          ctx.restore();
+
+          /* Slot do Link Sticker (acima de y=1600) */
+          const bg = ctx.createLinearGradient(padX + 40, 1255, W - padX - 40, 1385);
+          bg.addColorStop(0, "#0c783b"); bg.addColorStop(0.52, "#16a34a"); bg.addColorStop(1, "#0a6833");
+          rRect(ctx, padX + 40, 1255, contentW - 80, 126, 32);
+          ctx.fillStyle = bg; ctx.fill();
+          ctx.strokeStyle = "rgba(74,222,128,0.62)"; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.font = "800 36px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle";
+          ctx.fillText("🔗  ACESSAR AGORA →", W / 2, 1318);
+
+          ctx.font = "600 24px ui-monospace, Menlo, Consolas, monospace";
+          ctx.fillStyle = "#9eb4d6";
+          ctx.fillText("cole o sticker de link sobre este botão", W / 2, 1428);
+        }
+
+        /* Assinatura KG fixa na base da área segura (y = 1510..1574, acima dos 320px do IG) */
+        const sigY = 1502;
+        ctx.textBaseline = "middle";
+        ctx.strokeStyle = meta.isLight ? "rgba(6,13,36,0.12)" : idx === 4 ? "rgba(255,255,255,0.22)" : "rgba(77,163,255,0.2)";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padX, sigY - 16); ctx.lineTo(W - padX, sigY - 16); ctx.stroke();
+        drawKGMonogram(ctx, meta.kg, padX, sigY + 6, 58);
+        ctx.textAlign = "left";
+        ctx.font = "700 30px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = meta.isLight ? "#334155" : "#e6f0ff";
+        ctx.fillText("@kaique.giongo", padX + 76, sigY + 35);
+        ctx.textAlign = "right";
+        ctx.font = "700 24px ui-monospace, Menlo, Consolas, monospace";
+        ctx.fillStyle = meta.isLight ? "#005ae3" : (idx === 2 || idx === 5) ? "#4ade80" : "#00cfe8";
+        ctx.fillText("KAIQUE GIONGO", W - padX, sigY + 35);
+
+        ctx.restore();
+      }
+
+      function buildStoriesGrid() {
+        const grid = document.getElementById("stories-grid");
+        if (!grid) return;
+        grid.innerHTML = STORIES_META.map((s, idx) => `
+          <article class="story-card">
+            <div class="story-frame">
+              <canvas id="story-canvas-${idx}" class="story-canvas" width="432" height="768" aria-label="Modelo de Story ${idx + 1}: ${s.title}"></canvas>
+              <div class="story-ig-ui ${s.isLight ? "is-light" : ""}" aria-hidden="true">
+                <div>
+                  <div class="story-ig-bars">
+                    ${Array.from({ length: 4 }, (_, bi) => `<span class="${bi < s.step ? "is-filled" : ""}"></span>`).join("")}
+                  </div>
+                  <div class="story-ig-head">
+                    <span style="display:inline-flex;align-items:center;gap:6px;">
+                      <img src="./author.webp" alt="" width="20" height="20" loading="lazy" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid ${s.isLight ? "#005ae3" : "#00cfe8"};">
+                      <span>kaique.giongo</span>
+                      <span style="opacity:0.65;font-weight:500;">2h</span>
+                    </span>
+                    <span style="opacity:0.75;">··· &nbsp;✕</span>
+                  </div>
+                </div>
+                <div class="story-ig-reply">
+                  <span class="story-ig-reply-box">Enviar mensagem</span>
+                  <span style="font-size:13px;">♡</span>
+                  <span style="font-size:12px;">➤</span>
+                </div>
+              </div>
+              <div class="story-safe-ui" aria-hidden="true">
+                <div class="story-safe-top">TOPO LIVRE · 250px</div>
+                <div class="story-safe-center"></div>
+                <div class="story-safe-bot">BASE LIVRE · 320px</div>
+              </div>
+            </div>
+            <div class="post-gallery-bar">
+              <div style="min-width:0;flex:1;">
+                <div class="post-gallery-title">#0${idx + 1} · ${s.title}</div>
+                <div class="post-gallery-sub">${s.sub}</div>
+              </div>
+              <button type="button" class="mini-btn" data-dl-story="${idx}" style="padding:5px 9px;font-size:11px;flex-shrink:0;" title="Baixar Story PNG 1080×1920">↓ PNG</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      async function refreshStoryPreviews() {
+        if (!ytbCachedAuthor) ytbCachedAuthor = await loadAuthorImage();
+        STORIES_META.forEach((_, idx) => {
+          const c = document.getElementById("story-canvas-" + idx);
+          if (c) paintStory(c, idx, 0.4, ytbCachedAuthor);
+        });
+      }
+
+      async function downloadStoryPNG(idx) {
+        const s = STORIES_META[idx];
+        if (!s) return;
+        showToast("Gerando Story PNG 1080×1920…");
+        try { await document.fonts.ready; } catch (_) {}
+        if (!ytbCachedAuthor) ytbCachedAuthor = await loadAuthorImage();
+        const out = document.createElement("canvas");
+        paintStory(out, idx, 1, ytbCachedAuthor);
+        saveCanvasPNG(out, `kaique-giongo-story-${s.slug}-1080x1920.png`);
+      }
+
+      function downloadStoryGuidePNG() {
+        showToast("Gerando gabarito 9:16…");
+        const W = 1080, H = 1920;
+        const c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#040712"; ctx.fillRect(0, 0, W, H);
+        drawDotGrid(ctx, W, H, 54, "rgba(122,186,255,0.14)", 1.7);
+        drawTopBar(ctx, W, 12);
+        ctx.fillStyle = "rgba(255,107,107,0.28)";
+        ctx.fillRect(0, 0, W, 250);
+        ctx.fillRect(0, 1600, W, 320);
+        ctx.setLineDash([16, 12]);
+        ctx.strokeStyle = "#ff6b6b"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, 250); ctx.lineTo(W, 250); ctx.moveTo(0, 1600); ctx.lineTo(W, 1600); ctx.stroke();
+        ctx.strokeStyle = "#00cfe8";
+        ctx.strokeRect(64, 250, 952, 1350);
+        ctx.setLineDash([]);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "700 34px ui-monospace, Menlo, Consolas, monospace";
+        ctx.fillStyle = "#fecaca";
+        ctx.fillText("ZONA DE PERIGO TOPO · 250px (13%)", W / 2, 125);
+        ctx.fillText("ZONA DE PERIGO BASE · 320px (17%)", W / 2, 1760);
+        ctx.font = "700 58px 'Space Grotesk', sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("ÁREA SEGURA STORIES", W / 2, 880);
+        ctx.font = "700 36px ui-monospace, Menlo, Consolas, monospace";
+        ctx.fillStyle = "#00cfe8";
+        ctx.fillText("952 × 1350 px", W / 2, 950);
+        ctx.fillStyle = "#cdd6e6";
+        ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Margens laterais: 64px · Canvas total: 1080×1920 px (9:16)", W / 2, 1020);
+        drawKGMonogram(ctx, "kg-primary", W / 2 - 48, 710, 96);
+        saveCanvasPNG(c, "kaique-giongo-story-gabarito-1080x1920.png");
+      }
+
+      buildStoriesGrid();
+      refreshStoryPreviews();
+
+      const storiesStage = document.getElementById("stories-stage");
+      const storiesUiToggle = document.getElementById("stories-ui-toggle");
+      const storiesSafeToggle = document.getElementById("stories-safe-toggle");
+      if (storiesUiToggle && storiesStage) {
+        storiesUiToggle.addEventListener("change", () => storiesStage.classList.toggle("hide-ig-ui", !storiesUiToggle.checked));
+      }
+      if (storiesSafeToggle && storiesStage) {
+        storiesSafeToggle.addEventListener("change", () => storiesStage.classList.toggle("show-safe", storiesSafeToggle.checked));
+      }
+      const btnStoryGuide = document.getElementById("btn-dl-story-guide");
+      if (btnStoryGuide) btnStoryGuide.addEventListener("click", downloadStoryGuidePNG);
+      document.addEventListener("click", (e) => {
+        const dlS = e.target.closest("[data-dl-story]");
+        if (dlS) downloadStoryPNG(Number(dlS.dataset.dlStory));
+      });
+
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => refreshYouTubeBannerPreviews()).catch(() => {});
+        document.fonts.ready.then(() => {
+          refreshYouTubeBannerPreviews();
+          refreshStoryPreviews();
+        }).catch(() => {});
       }
 
       /* =====================================================
