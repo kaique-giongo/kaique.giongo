@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#040712">
   <title>Manual de Identidade Visual · Kaique Giongo — Design System v1.0</title>
-  <meta name="description" content="Manual oficial de identidade visual e Design System da marca Kaique Giongo: cores, gradientes, tipografia Space Grotesk + Plus Jakarta Sans, logotipos SVG, componentes UI, aplicações sociais e tokens copiáveis.">
+  <meta name="description" content="Manual oficial de identidade visual e Design System da marca Kaique Giongo: cores, gradientes, tipografia Space Grotesk + Plus Jakarta Sans, logotipos SVG, feed 3×4 com 12 posts, 6 Stories 9:16, capa e thumbnails do YouTube, área de membros, exportação PNG e tokens copiáveis.">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="Manual de Identidade Visual · Kaique Giongo">
-  <meta property="og:description" content="Design System oficial v1.0 — paleta Dark Navy + Azul Elétrico + Ciano + Verde Conversão, tipografia, SVGs, mockups de perfil e tokens prontos para copiar e colar.">
+  <meta property="og:description" content="Design System oficial v1.0 — paleta Dark Navy + Azul Elétrico + Ciano + Verde Conversão, tipografia, SVGs, feed com 12 posts, Stories 9:16, YouTube (capa + thumbs), área de membros, PNGs e tokens copiáveis.">
   <meta property="og:type" content="website">
 
   <!-- Favicon SVG — Monograma KG -->
@@ -21,7 +21,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
   <style>
     @property --beam-angle {
@@ -2122,76 +2122,6 @@
       text-align: center;
     }
 
-    /* Mockups de Carrossel 4:5 */
-    .slide-45 {
-      aspect-ratio: 4 / 5;
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      box-shadow: 0 18px 40px -18px rgba(6, 13, 36, 0.35);
-    }
-
-    .slide-top-line {
-      height: 4px;
-      width: 100%;
-      background: var(--gradient-top-accent);
-      flex-shrink: 0;
-    }
-
-    .slide-inner {
-      flex: 1;
-      padding: 20px 18px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .slide-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      padding-top: 10px;
-    }
-
-    .slide-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .slide-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(205, 214, 230, 0.26);
-    }
-
-    .slide-dot.is-light {
-      background: rgba(6, 13, 36, 0.16);
-    }
-
-    .slide-dot.is-active {
-      width: 18px;
-      background: linear-gradient(90deg, #4da3ff, #00cfe8);
-      box-shadow: 0 0 8px rgba(0, 207, 232, 0.45);
-    }
-
-    .slide-dot.is-active-blue {
-      width: 18px;
-      background: #005ae3;
-    }
-
-    .slide-dot.is-active-green {
-      width: 18px;
-      background: #4ade80;
-      box-shadow: 0 0 8px rgba(74, 222, 128, 0.45);
-    }
-
     /* Reels 9:16 compact preview */
     .reels-frame {
       border-radius: 20px;
@@ -3469,7 +3399,7 @@
     }
 
     /* =====================================================
-       08 · TOM DE VOZ & FAÇA / NÃO FAÇA
+       09 · TOM DE VOZ & FAÇA / NÃO FAÇA
        ===================================================== */
     .do-dont-card {
       padding: 22px 20px;
@@ -3522,7 +3452,7 @@
     .dd-badge.no { background: rgba(255, 107, 107, 0.2); color: #ff6b6b; }
 
     /* =====================================================
-       09 · CENTRAL COPIAR & COLAR (CODE BLOCKS)
+       10 · TOKENS & EXPORTAÇÃO (CODE BLOCKS)
        ===================================================== */
     .code-panel {
       width: 100%;
@@ -3698,7 +3628,8 @@
     }
 
     @media print {
-      .sidebar, .mobile-header, .top-accent-line, .scroll-progress-track, .toast, .ticker-wrap, .mini-btn, .cta-btn::before {
+      .sidebar, .mobile-header, .top-accent-line, .scroll-progress-track, .toast, .ticker-wrap, .mini-btn, .cta-btn::before,
+      .post-modal, .yt-dl-btn, .seg-group, .ytb-toolbar, .print-hide {
         display: none !important;
       }
       .main-col {
@@ -4002,7 +3933,7 @@
             <h2 class="sec-title">Monograma, Wordmark &amp; <span class="txt-highlight">Ativos SVG</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
-              Versões vetoriais prontas para colar no <strong>Figma</strong> ou baixar em <code>.svg</code> para subir no <strong>Canva, CapCut e páginas web</strong>. Construídas com a mesma geometria arredondada (<code>rx=22</code>) e traço uniforme (<code>6.8–7px</code>).
+              Versões vetoriais prontas para colar no <strong>Figma</strong> ou baixar em <code>.svg</code> para subir no <strong>Canva, CapCut e páginas web</strong>. Construídas com a mesma geometria arredondada (<code>rx=22</code>) e traço uniforme (<code>6.8px</code>).
             </p>
           </div>
 
@@ -4606,7 +4537,7 @@
             <h2 class="sec-title">Aplicação Real no <span class="txt-highlight">Instagram &amp; YouTube</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
-              Veja a <strong>prévia oficial do perfil</strong> no simulador, copie o nome e a bio, baixe as <strong>3 capas de destaque em SVG</strong> e siga os padrões de carrossel <code>4:5</code>, legendas de Reels e <strong>thumbnails do YouTube <code>16:9</code></strong>.
+              Veja a <strong>prévia oficial do perfil e feed <code>3×4</code> (12 posts)</strong>, copie o nome e a bio, baixe as <strong>3 capas de destaque em SVG</strong> e exporte em <strong>PNG</strong> os <strong>12 posts <code>4:5</code></strong>, os <strong>6 Stories <code>9:16</code></strong>, as <strong>thumbnails <code>16:9</code></strong> e a <strong>capa do canal do YouTube (<code>2560×1440</code>)</strong> — além do padrão de legendas de Reels.
             </p>
           </div>
 
@@ -4797,11 +4728,11 @@
               </p>
             </div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
+              <label class="print-hide" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
                 <input type="checkbox" id="stories-ui-toggle" checked style="accent-color:#005ae3;cursor:pointer;">
                 Interface IG
               </label>
-              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
+              <label class="print-hide" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
                 <input type="checkbox" id="stories-safe-toggle" style="accent-color:#005ae3;cursor:pointer;">
                 Áreas seguras
               </label>
@@ -4880,7 +4811,7 @@
               </p>
             </div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
+              <label class="print-hide" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#334155;cursor:pointer;padding:6px 10px;border-radius:8px;background:#eef4ff;border:1px solid rgba(0,90,227,0.18);">
                 <input type="checkbox" id="yt-safe-toggle" style="accent-color:#005ae3;cursor:pointer;">
                 Áreas seguras
               </label>
@@ -5132,7 +5063,7 @@
             <div class="light-card yt-spec-card">
               <span class="yt-spec-k">Assinatura KG</span>
               <span class="yt-spec-v">Canto sup. esq.</span>
-              <span class="yt-spec-d">Monograma <code>64–76px</code> adaptado à cor da capa + <code>KG</code> gigante ao fundo com <code>5–6%</code> de opacidade.</span>
+              <span class="yt-spec-d">Monograma <code>96–104px</code> (<code>100px</code> no PNG) adaptado à cor da capa + <code>KG</code> gigante ao fundo com <code>5–6%</code> de opacidade.</span>
             </div>
           </div>
 
@@ -5348,7 +5279,7 @@
               <div class="member-nav-links">
                 <button type="button" class="is-active" data-member-view="home">Início</button>
                 <button type="button" data-member-view="player">Minhas Aulas</button>
-                <button type="button" data-member-view="player">Materiais</button>
+                <button type="button" data-member-action="materials">Materiais</button>
               </div>
 
               <div style="display:inline-flex;align-items:center;gap:10px;">
@@ -5375,12 +5306,12 @@
                   <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,7,18,0.18) 0%, rgba(4,7,18,0.72) 100%);"></div>
                 </div>
                 <div style="position:relative;z-index:2;max-width:540px;display:flex;flex-direction:column;gap:12px;">
-                  <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.09em;color:#00cfe8;">● CONTINUAR ASSISTINDO · MÓDULO 02</span>
-                  <h3 style="font-family:var(--font-display);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.12;color:#ffffff;">
-                    Estrutura &amp; Página de <span class="txt-highlight">Alta Conversão</span>
+                  <span id="member-hero-eyebrow" style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.09em;color:#00cfe8;">● CONTINUAR ASSISTINDO · MÓDULO 02</span>
+                  <h3 id="member-hero-title" style="font-family:var(--font-display);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.12;color:#ffffff;">
+                    Publicação rápida e leve <span class="txt-highlight">(1 arquivo)</span>
                   </h3>
-                  <p style="font-size:13.5px;color:#cdd6e6;line-height:1.5;max-width:460px;">
-                    Aula direta ao ponto mostrando como organizar seções, copy, tracking e velocidade no ar sem depender de ferramentas pesadas.
+                  <p id="member-hero-desc" style="font-size:13.5px;color:#cdd6e6;line-height:1.5;max-width:460px;">
+                    Colocando sua página no ar com carregamento instantâneo no mobile e domínio próprio.
                   </p>
                   <div style="max-width:340px;">
                     <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:#9eb4d6;margin-bottom:5px;">
@@ -5392,10 +5323,10 @@
                     </div>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-                    <button type="button" data-member-view="player" style="padding:11px 20px;border-radius:11px;background:var(--gradient-cta-green);border:1px solid rgba(74,222,128,0.55);color:#ffffff;font-family:var(--font-body);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -8px rgba(22,163,74,0.55);">
+                    <button type="button" id="member-hero-cta" data-member-action="continue" style="padding:11px 20px;border-radius:11px;background:var(--gradient-cta-green);border:1px solid rgba(74,222,128,0.55);color:#ffffff;font-family:var(--font-body);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -8px rgba(22,163,74,0.55);">
                       ▶ Continuar aula →
                     </button>
-                    <button type="button" data-member-view="player" style="padding:11px 16px;border-radius:11px;background:rgba(11,19,46,0.85);border:1px solid rgba(77,163,255,0.34);color:#e6f0ff;font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;">
+                    <button type="button" data-member-action="materials" style="padding:11px 16px;border-radius:11px;background:rgba(11,19,46,0.85);border:1px solid rgba(77,163,255,0.34);color:#e6f0ff;font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;">
                       Ver materiais
                     </button>
                   </div>
@@ -5410,74 +5341,74 @@
                 </div>
                 <div class="member-modules-grid">
                   <!-- Módulo 01 -->
-                  <button type="button" class="mod-cover" data-open-lesson="0" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0,90,227,0.48), transparent 72%), #070d24;">
+                  <button type="button" class="mod-cover" data-mod-card="0" data-open-lesson="0" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0,90,227,0.48), transparent 72%), #070d24;">
                     <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
                       <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                       <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
                       <span data-kg-inline="kg-primary" data-kg-size="24" style="display:inline-flex;"></span>
-                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(40,199,111,0.2);color:#4ade80;border:1px solid rgba(74,222,128,0.4);">✓ 100%</span>
+                      <span data-mod-badge style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(40,199,111,0.2);color:#4ade80;border:1px solid rgba(74,222,128,0.4);">✓ 100%</span>
                     </div>
                     <div style="position:relative;z-index:1;width:100%;">
                       <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(122,186,255,0.28);margin-bottom:6px;">01</div>
                       <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Fundamentos &amp; Visão</div>
                       <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">2 aulas · 19 min</div>
-                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:100%;background:#4ade80;"></div></div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" data-mod-fill style="width:100%;background:#4ade80;transition:width 0.25s ease;"></div></div>
                     </div>
                   </button>
 
                   <!-- Módulo 02 -->
-                  <button type="button" class="mod-cover" data-open-lesson="2" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0,207,232,0.4), transparent 72%), #070d24;border-color:rgba(0,207,232,0.5);">
+                  <button type="button" class="mod-cover" data-mod-card="1" data-open-lesson="3" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0,207,232,0.4), transparent 72%), #070d24;border-color:rgba(0,207,232,0.5);">
                     <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
                       <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                       <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#00cfe8" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
                       <span data-kg-inline="kg-dark" data-kg-size="24" style="display:inline-flex;"></span>
-                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,207,232,0.18);color:#00cfe8;border:1px solid rgba(0,207,232,0.42);">EM CURSO</span>
+                      <span data-mod-badge style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,207,232,0.18);color:#00cfe8;border:1px solid rgba(0,207,232,0.42);">EM CURSO</span>
                     </div>
                     <div style="position:relative;z-index:1;width:100%;">
                       <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(0,207,232,0.3);margin-bottom:6px;">02</div>
                       <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Estrutura &amp; Página</div>
                       <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">2 aulas · 27 min</div>
-                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:50%;background:linear-gradient(90deg,#4da3ff,#00cfe8);"></div></div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" data-mod-fill style="width:50%;background:linear-gradient(90deg,#4da3ff,#00cfe8);transition:width 0.25s ease;"></div></div>
                     </div>
                   </button>
 
                   <!-- Módulo 03 -->
-                  <button type="button" class="mod-cover" data-open-lesson="4" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(40,199,111,0.38), transparent 72%), #070d24;">
+                  <button type="button" class="mod-cover" data-mod-card="2" data-open-lesson="4" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(40,199,111,0.38), transparent 72%), #070d24;">
                     <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
                       <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                       <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#4ade80" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
                       <span data-kg-inline="kg-green" data-kg-size="24" style="display:inline-flex;"></span>
-                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.08);color:#cdd6e6;">DISPONÍVEL</span>
+                      <span data-mod-badge style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.08);color:#cdd6e6;border:1px solid transparent;">DISPONÍVEL</span>
                     </div>
                     <div style="position:relative;z-index:1;width:100%;">
                       <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(74,222,128,0.28);margin-bottom:6px;">03</div>
                       <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Criativos &amp; Oferta</div>
                       <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">1 aula · 16 min</div>
-                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:0%;background:#4ade80;"></div></div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" data-mod-fill style="width:0%;background:#4ade80;transition:width 0.25s ease;"></div></div>
                     </div>
                   </button>
 
                   <!-- Módulo 04 -->
-                  <button type="button" class="mod-cover" data-open-lesson="5" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(77,163,255,0.34), transparent 72%), #070d24;">
+                  <button type="button" class="mod-cover" data-mod-card="3" data-open-lesson="5" style="background:radial-gradient(ellipse 90% 70% at 50% 0%, rgba(77,163,255,0.34), transparent 72%), #070d24;">
                     <svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:-16px;bottom:22px;width:110px;height:110px;opacity:0.08;pointer-events:none;">
                       <path d="M22 29V71M42 29L23.5 50L42 71" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                       <path d="M78 39C78 33 73 29 66 29C58.8 29 54 33.8 54 41V59C54 66.2 58.8 71 66 71C73 71 78 66.5 78 60V52H66" fill="none" stroke="#7abaff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <div style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:1;">
                       <span data-kg-inline="kg-outline" data-kg-size="24" style="display:inline-flex;"></span>
-                      <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,90,227,0.28);color:#7abaff;border:1px solid rgba(77,163,255,0.4);">NOVO</span>
+                      <span data-mod-badge style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,90,227,0.28);color:#7abaff;border:1px solid rgba(77,163,255,0.4);">NOVO</span>
                     </div>
                     <div style="position:relative;z-index:1;width:100%;">
                       <div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:0.95;color:rgba(122,186,255,0.24);margin-bottom:6px;">04</div>
                       <div style="font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.18;color:#ffffff;">Tráfego &amp; Escala</div>
                       <div style="font-size:11px;color:#9eb4d6;margin-top:4px;">1 aula · 21 min</div>
-                      <div class="mod-progress-track"><div class="mod-progress-fill" style="width:0%;background:#4da3ff;"></div></div>
+                      <div class="mod-progress-track"><div class="mod-progress-fill" data-mod-fill style="width:0%;background:#4da3ff;transition:width 0.25s ease;"></div></div>
                     </div>
                   </button>
                 </div>
@@ -5490,7 +5421,7 @@
                 <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
                   <div class="member-video-box">
                     <div style="display:flex;align-items:center;justify-content:space-between;">
-                      <span id="player-mod-tag" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,90,227,0.26);border:1px solid rgba(77,163,255,0.42);color:#7abaff;">MÓDULO 02 · AULA 03</span>
+                      <span id="player-mod-tag" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,90,227,0.26);border:1px solid rgba(77,163,255,0.42);color:#7abaff;">MÓDULO 02 · AULA 04</span>
                       <span data-kg-inline="kg-outline" data-kg-size="26" style="display:inline-flex;opacity:0.75;"></span>
                     </div>
 
@@ -5503,10 +5434,10 @@
 
                     <div>
                       <div style="height:5px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin-bottom:7px;">
-                        <div style="width:44%;height:100%;background:linear-gradient(90deg,#005ae3,#00cfe8);"></div>
+                        <div id="player-bar-fill" style="width:44%;height:100%;background:linear-gradient(90deg,#005ae3,#00cfe8);transition:width 0.25s ease;"></div>
                       </div>
                       <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:#a8bedd;">
-                        <span>▶ 06:14 / <span id="player-dur">14:18</span></span>
+                        <span>▶ <span id="player-elapsed">05:34</span> / <span id="player-dur">12:40</span></span>
                         <span>1.25x · HD · 1080p</span>
                       </div>
                     </div>
@@ -5527,7 +5458,7 @@
                     </div>
                   </div>
 
-                  <div style="padding:14px 16px;border-radius:13px;background:rgba(11,19,46,0.72);border:1px solid rgba(77,163,255,0.18);">
+                  <div id="member-materials-box" style="padding:14px 16px;border-radius:13px;background:rgba(11,19,46,0.72);border:1px solid rgba(77,163,255,0.18);transition:border-color 0.25s ease, box-shadow 0.25s ease;">
                     <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#7abaff;letter-spacing:0.08em;margin-bottom:9px;">MATERIAIS DA AULA</div>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;">
                       <span style="font-size:12px;font-weight:600;color:#e6f0ff;padding:6px 11px;border-radius:8px;background:#070d24;border:1px solid rgba(77,163,255,0.22);">📄 checklist-operacao.pdf</span>
@@ -5639,7 +5570,7 @@
       <div class="section-beam-divider" aria-hidden="true"></div>
 
       <!-- ===================================================
-           09 · CENTRAL COPIAR & COLAR (TOKENS & PROMPT IA)
+           10 · TOKENS & EXPORTAÇÃO (PROMPT IA & ARQUIVOS)
            =================================================== -->
       <section id="tokens" class="brand-sec sec-light-bg">
         <div class="container">
@@ -5648,7 +5579,7 @@
             <h2 class="sec-title">Tokens, Paleta &amp; <span class="txt-highlight">Prompt Mestre</span></h2>
             <div class="headline-divider"></div>
             <p class="sec-lead">
-              Escolha o formato abaixo para copiar em 1 clique ou baixar o arquivo pronto (<code>.txt</code>, <code>.css</code>, <code>.json</code>).
+              Escolha o formato abaixo para copiar em 1 clique ou baixar o arquivo pronto (<code>.txt</code>, <code>.css</code>, <code>.json</code>, <code>.html</code>).
             </p>
           </div>
 
@@ -5929,6 +5860,7 @@
             { name: "Branco Puro", hex: "#FFFFFF", rgb: "rgb(255, 255, 255)", css: "var(--bg-light)", role: "Fundo claro e texto no dark", darkText: true, lightBorder: true },
             { name: "Branco Gelo", hex: "#F5F9FF", rgb: "rgb(245, 249, 255)", css: "var(--bg-light-soft)", role: "Centro suave de seções claras", darkText: true, lightBorder: true },
             { name: "Azul Gelo (Tint)", hex: "#E7EFFD", rgb: "rgb(231, 239, 253)", css: "var(--bg-tint)", role: "Separação entre seções claras", darkText: true, lightBorder: true },
+            { name: "Azul Gelo Centro", hex: "#F1F6FF", rgb: "rgb(241, 246, 255)", css: "var(--bg-tint-mid)", role: "Centro suave das seções Ice-Tint", darkText: true, lightBorder: true },
             { name: "Texto Muted (Dark)", hex: "#CDD6E6", rgb: "rgb(205, 214, 230)", css: "var(--text-muted)", role: "Parágrafos sobre fundo escuro", darkText: true, lightBorder: true },
             { name: "Texto Escuro", hex: "#060D24", rgb: "rgb(6, 13, 36)", css: "var(--text-dark)", role: "Títulos e negritos no fundo claro", darkText: false },
             { name: "Texto Muted (Light)", hex: "#334155", rgb: "rgb(51, 65, 85)", css: "var(--text-dark-muted)", role: "Parágrafos sobre fundo claro", darkText: false }
@@ -6146,7 +6078,7 @@
       });
 
       /* =====================================================
-         CENTRAL COPIAR & COLAR (09)
+         TOKENS & EXPORTAÇÃO (10)
          ===================================================== */
       const CODE_SNIPPETS = {
         prompt: {
@@ -6184,7 +6116,7 @@ Design System Oficial v1.0 (Estética Tech Dark Navy + Azul Elétrico + Ciano + 
 - Destaques alternados: palavra circulada (#00CFE8 no dark / #005AE3 no light), sublinhado orgânico curvado SVG, faixa highlight pill (#4DA3FF -> #00CFE8, texto #040712, raio 8–10px) e texto gradiente (#4DA3FF -> #00CFE8 no dark / #003EA8 -> #005AE3 -> #0088CC no light).
 - Botões CTA (raio 13px, CAPS + seta →): Verde (#0C783B -> #16A34A -> #0A6833) no Hero e fundos claros; Azul elétrico (#003EA8 -> #005AE3 -> #008CD6) em fundos escuros secundários e próximo a preços verdes.
 - Monograma KG adaptativo nos posts (fixo no canto inferior esquerdo + @kaique.giongo, com marca d'água sutil opcional de 5–6% ao fundo): KG Azul em capas dark, KG Dark em slides claros, KG Verde em resultados/provas/CTA, KG Vazado ou Light sobre fotos e Reels.
-- YouTube Thumbnails (1280×720 · 16:9): máximo 2 a 4 palavras em Space Grotesk Bold (110–155px), sem repetir o título do vídeo, monograma KG no canto superior esquerdo (64–76px) + marca d'água KG 5–6% ao fundo e canto inferior direito livre para o selo de duração. Alternar fundos Dark Navy e fundo claro (#FFFFFF / #E7EFFD) para quebrar padrão no feed escuro.
+- YouTube Thumbnails (1280×720 · 16:9): máximo 2 a 4 palavras em Space Grotesk Bold (110–155px), sem repetir o título do vídeo, monograma KG no canto superior esquerdo (96–104px; 100px no PNG) + marca d'água KG 5–6% ao fundo e canto inferior direito livre para o selo de duração. Alternar fundos Dark Navy e fundo claro (#FFFFFF / #E7EFFD) para quebrar padrão no feed escuro.
 - Capa do Canal YouTube (Banner): arquivo mestre 2560×1440 px (sangria TV + 4% overscan), faixa desktop 2560×423 px (canto inf. direito livre para links), tablet 1855×423 px e área segura obrigatória 1546×423 px centralizada (respiro interno 1410×328 px) para celular e todos os dispositivos.
 - Instagram Stories (1080×1920 · 9:16): manter 250px livres no topo (avatar/barra), 320px livres na base (resposta/reações) e 64px nas laterais (área útil 952×1350 px). Alternar Dark Navy, Light, Azul Marca e Verde Resultados com marca d'água KG 5–10% e monograma KG fixo acima da base segura.
 - Área de Membros: fundo escuro #040712 com cards #0B132E, banner topo 1920×600 (mobile 1080×1080), capas verticais de módulo 600×800 (3:4) com marca d'água KG 8%, progresso #005AE3 -> #00CFE8 e conclusão em #4ADE80.
@@ -6278,13 +6210,16 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
   --gradient-principal-light: linear-gradient(90deg, #003ea8 0%, #005ae3 55%, #0088cc 100%);
   --gradient-brand-bar: linear-gradient(135deg, #003594 0%, #005ae3 50%, #003ea8 100%);
   --gradient-cta-green: linear-gradient(135deg, #0c783b 0%, #16a34a 52%, #0a6833 100%);
+  --gradient-cta-green-hover: linear-gradient(135deg, #10944a 0%, #22c55e 52%, #0e7d3f 100%);
   --gradient-cta-electric: linear-gradient(135deg, #003ea8 0%, #005ae3 50%, #008cd6 100%);
+  --gradient-cta-electric-hover: linear-gradient(135deg, #004bc9 0%, #1a73ff 50%, #00a8e8 100%);
   --gradient-price-green: linear-gradient(180deg, #86efac 0%, #28c76f 54%, #16a34a 100%);
   --card-dark-surface: linear-gradient(165deg, rgba(17, 27, 56, 0.86) 0%, rgba(8, 14, 34, 0.94) 100%);
 
   /* Tipografia & Raios */
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --radius-highlight: 8px;
   --radius-cta: 13px;
   --radius-card: 18px;
@@ -6333,7 +6268,7 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
               textDarkMuted: "#334155"
             },
             typography: {
-              display: { family: "Space Grotesk", weights: [700, 800], lineHeight: 1.18, letterSpacing: "-0.025em" },
+              display: { family: "Space Grotesk", weights: [700], cssWeights: [700, 800], lineHeight: 1.18, letterSpacing: "-0.025em" },
               body: { family: "Plus Jakarta Sans", weights: [400, 500, 600, 700, 800], lineHeight: 1.48, letterSpacing: "-0.005em" }
             },
             radius: {
@@ -6352,7 +6287,7 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
 <meta name="theme-color" content="#040712">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">`
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">`
         }
       };
 
@@ -6471,11 +6406,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#7abaff",
           theme: "dark",
           kg: "kg-primary",
-          kgLabel: "KG Azul",
           isCarousel: true,
           tags: ["carousel", "dark"],
           dots: { total: 7, active: 0, color: "cyan" },
-          counter: "01 / 07",
           footRight: "Arrasta →",
           footRightColor: "#00cfe8",
           wmK: "#7abaff", wmG: "#00cfe8", wmOp: 0.065,
@@ -6498,11 +6431,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#060d24",
           theme: "light",
           kg: "kg-dark",
-          kgLabel: "KG Dark",
           isCarousel: true,
           tags: ["carousel", "light"],
           dots: { total: 7, active: 1, color: "blue" },
-          counter: "02 / 07",
           footRight: "Continua →",
           footRightColor: "#005ae3",
           wmK: "#060d24", wmG: "#005ae3", wmOp: 0.05,
@@ -6529,11 +6460,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#4ade80",
           theme: "dark",
           kg: "kg-green",
-          kgLabel: "KG Verde",
           isCarousel: true,
           tags: ["carousel", "dark", "verde"],
           dots: { total: 7, active: 6, color: "green" },
-          counter: "07 / 07",
           footRight: "Salve & envie",
           footRightColor: "#cdd6e6",
           footBorder: "rgba(74,222,128,0.22)",
@@ -6560,11 +6489,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#003ea8",
           theme: "light",
           kg: "kg-dark",
-          kgLabel: "KG Dark",
           isCarousel: false,
           tags: ["light"],
           dots: null,
-          counter: "CHECKLIST",
           footRight: "Salve",
           footRightColor: "#005ae3",
           wmK: "#060d24", wmG: "#005ae3", wmOp: 0.055,
@@ -6597,11 +6524,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#ffffff",
           theme: "dark",
           kg: "kg-light",
-          kgLabel: "KG Light",
           isCarousel: false,
           tags: ["dark"],
           dots: null,
-          counter: "OPERAÇÃO",
           footRight: "Bastidores",
           footRightColor: "#00cfe8",
           wmK: "#ffffff", wmG: "#00cfe8", wmOp: 0.05,
@@ -6626,11 +6551,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#060d24",
           theme: "light",
           kg: "kg-dark",
-          kgLabel: "KG Dark",
           isCarousel: false,
           tags: ["light"],
           dots: null,
-          counter: "COMPARATIVO",
           footRight: "Qual você usa?",
           footRightColor: "#005ae3",
           wmK: "#060d24", wmG: "#005ae3", wmOp: 0.045,
@@ -6662,11 +6585,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#4ade80",
           theme: "dark",
           kg: "kg-green",
-          kgLabel: "KG Verde",
           isCarousel: false,
           tags: ["dark", "verde"],
           dots: null,
-          counter: "MÉTRICAS",
           footRight: "● Ao vivo",
           footRightColor: "#4ade80",
           footBorder: "rgba(74,222,128,0.22)",
@@ -6698,11 +6619,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#ffffff",
           theme: "dark",
           kg: "kg-dark",
-          kgLabel: "KG Dark",
           isCarousel: false,
           tags: ["dark"],
           dots: null,
-          counter: "MANIFESTO",
           footRight: "Compartilhe",
           footRightColor: "#ffffff",
           footBorder: "rgba(255,255,255,0.22)",
@@ -6728,11 +6647,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#7abaff",
           theme: "dark",
           kg: "kg-primary",
-          kgLabel: "KG Azul",
           isCarousel: true,
           tags: ["carousel", "dark"],
           dots: { total: 5, active: 0, color: "cyan" },
-          counter: "01 / 05",
           footRight: "Arrasta →",
           footRightColor: "#00cfe8",
           wmK: "#7abaff", wmG: "#00cfe8", wmOp: 0.065,
@@ -6771,11 +6688,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#060d24",
           theme: "light",
           kg: "kg-dark",
-          kgLabel: "KG Dark",
           isCarousel: true,
           tags: ["carousel", "light"],
           dots: { total: 6, active: 0, color: "blue" },
-          counter: "01 / 06",
           footRight: "Arrasta →",
           footRightColor: "#005ae3",
           wmK: "#060d24", wmG: "#005ae3", wmOp: 0.048,
@@ -6800,11 +6715,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#00cfe8",
           theme: "dark",
           kg: "kg-outline",
-          kgLabel: "KG Vazado",
           isCarousel: false,
           tags: ["dark"],
           dots: null,
-          counter: "YOUTUBE",
           footRight: "Link nos destaques",
           footRightColor: "#00cfe8",
           wmK: "#4da3ff", wmG: "#00cfe8", wmOp: 0.06,
@@ -6833,11 +6746,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           rhythmFg: "#003ea8",
           theme: "light",
           kg: "kg-dark",
-          kgLabel: "KG Dark",
           isCarousel: true,
-          tags: ["carousel", "light", "verde"],
+          tags: ["carousel", "light"],
           dots: { total: 5, active: 0, color: "blue" },
-          counter: "01 / 05",
           footRight: "Arrasta →",
           footRightColor: "#005ae3",
           wmK: "#060d24", wmG: "#005ae3", wmOp: 0.055,
@@ -7848,34 +7759,141 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
         { mod: "MÓDULO 03 · AULA 05", title: "Criativos diretos que param o scroll", dur: "16:05", desc: "Ângulos visuais e ganchos claros usando a paleta oficial sem poluição.", done: false },
         { mod: "MÓDULO 04 · AULA 06", title: "Leitura de métricas e primeiros ajustes", dur: "21:10", desc: "Como analisar cliques, checkout e vendas para decidir quando ajustar ou escalar.", done: false }
       ];
-      let currentLesson = 2;
+      const MODULES_META = [
+        { indices: [0, 1], emptyLabel: "DISPONÍVEL", emptyColor: "#cdd6e6", emptyBg: "rgba(255,255,255,0.08)", emptyBorder: "transparent" },
+        { indices: [2, 3], emptyLabel: "DISPONÍVEL", emptyColor: "#cdd6e6", emptyBg: "rgba(255,255,255,0.08)", emptyBorder: "transparent" },
+        { indices: [4], emptyLabel: "DISPONÍVEL", emptyColor: "#cdd6e6", emptyBg: "rgba(255,255,255,0.08)", emptyBorder: "transparent" },
+        { indices: [5], emptyLabel: "NOVO", emptyColor: "#7abaff", emptyBg: "rgba(0,90,227,0.28)", emptyBorder: "rgba(77,163,255,0.4)" }
+      ];
+      let currentLesson = 3;
 
       const viewHome = document.getElementById("member-view-home");
       const viewPlayer = document.getElementById("member-view-player");
       const playlistEl = document.getElementById("member-playlist");
+      const materialsBox = document.getElementById("member-materials-box");
 
-      function setMemberView(mode) {
+      function parseDurSecs(str) {
+        const parts = String(str || "0:00").split(":").map(Number);
+        return (parts[0] || 0) * 60 + (parts[1] || 0);
+      }
+
+      function formatDurSecs(total) {
+        const s = Math.max(0, Math.round(total));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function setMemberView(mode, focusMaterials = false) {
         const isHome = mode === "home";
         if (viewHome) viewHome.style.display = isHome ? "" : "none";
         if (viewPlayer) viewPlayer.style.display = isHome ? "none" : "";
         document.querySelectorAll("[data-member-view]").forEach(btn => {
-          btn.classList.toggle("is-active", btn.dataset.memberView === mode);
+          const isNavBtn = Boolean(btn.closest(".member-nav-links"));
+          const active = isNavBtn
+            ? (btn.dataset.memberView === mode && !(mode === "player" && focusMaterials))
+            : (btn.dataset.memberView === mode);
+          btn.classList.toggle("is-active", active);
         });
+        document.querySelectorAll(".member-nav-links [data-member-action='materials']").forEach(btn => {
+          btn.classList.toggle("is-active", !isHome && focusMaterials);
+        });
+        if (materialsBox) {
+          if (!isHome && focusMaterials) {
+            materialsBox.style.borderColor = "rgba(0,207,232,0.72)";
+            materialsBox.style.boxShadow = "0 0 0 2px rgba(0,207,232,0.22)";
+            materialsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } else {
+            materialsBox.style.borderColor = "rgba(77,163,255,0.18)";
+            materialsBox.style.boxShadow = "none";
+          }
+        }
       }
 
       function renderMemberState() {
         const doneCount = LESSONS.filter(l => l.done).length;
         const pct = Math.round((doneCount / LESSONS.length) * 100);
+        const firstPendingIdx = LESSONS.findIndex(l => !l.done);
+        const nextIdx = firstPendingIdx !== -1 ? firstPendingIdx : 0;
+        const nextLesson = LESSONS[nextIdx];
+
         const topPct = document.getElementById("member-top-pct");
         const topBar = document.getElementById("member-top-bar-fill");
         const heroPct = document.getElementById("member-hero-pct");
         const heroBar = document.getElementById("member-hero-bar");
+        const heroEyebrow = document.getElementById("member-hero-eyebrow");
+        const heroTitle = document.getElementById("member-hero-title");
+        const heroDesc = document.getElementById("member-hero-desc");
+        const heroCta = document.getElementById("member-hero-cta");
         const listCount = document.getElementById("player-list-count");
+
         if (topPct) topPct.textContent = pct + "%";
         if (topBar) topBar.style.width = pct + "%";
         if (heroPct) heroPct.textContent = `${doneCount} de ${LESSONS.length} aulas · ${pct}%`;
         if (heroBar) heroBar.style.width = pct + "%";
         if (listCount) listCount.textContent = `${doneCount}/${LESSONS.length}`;
+
+        if (heroEyebrow && heroTitle && heroDesc && heroCta) {
+          if (firstPendingIdx === -1) {
+            heroEyebrow.textContent = "✓ TRILHA CONCLUÍDA · 100%";
+            heroEyebrow.style.color = "#4ade80";
+            heroTitle.innerHTML = 'Todas as aulas <span class="txt-highlight">concluídas</span>';
+            heroDesc.textContent = "Você completou toda a trilha. Clique abaixo para revisar qualquer aula ou consultar os materiais de apoio.";
+            heroCta.textContent = "▶ Rever aulas →";
+          } else {
+            const modLabel = nextLesson.mod.split("·")[0].trim();
+            heroEyebrow.textContent = `● CONTINUAR ASSISTINDO · ${modLabel}`;
+            heroEyebrow.style.color = "#00cfe8";
+            const words = nextLesson.title.split(" ");
+            const splitAt = Math.max(1, words.length - 2);
+            heroTitle.innerHTML = `${words.slice(0, splitAt).join(" ")} <span class="txt-highlight">${words.slice(splitAt).join(" ")}</span>`;
+            heroDesc.textContent = nextLesson.desc;
+            heroCta.textContent = "▶ Continuar aula →";
+          }
+        }
+
+        MODULES_META.forEach((m, mi) => {
+          const card = document.querySelector(`[data-mod-card="${mi}"]`);
+          if (!card) return;
+          const total = m.indices.length;
+          const done = m.indices.filter(i => LESSONS[i].done).length;
+          const mpct = Math.round((done / total) * 100);
+          const pendingInMod = m.indices.find(i => !LESSONS[i].done);
+          card.dataset.openLesson = String(pendingInMod !== undefined ? pendingInMod : m.indices[0]);
+
+          const badge = card.querySelector("[data-mod-badge]");
+          const fill = card.querySelector("[data-mod-fill]");
+          if (fill) fill.style.width = mpct + "%";
+
+          if (mpct === 100) {
+            card.style.borderColor = "rgba(74,222,128,0.4)";
+            if (fill) fill.style.background = "#4ade80";
+            if (badge) {
+              badge.textContent = "✓ 100%";
+              badge.style.background = "rgba(40,199,111,0.2)";
+              badge.style.color = "#4ade80";
+              badge.style.border = "1px solid rgba(74,222,128,0.4)";
+            }
+          } else if (mpct > 0) {
+            card.style.borderColor = "rgba(0,207,232,0.5)";
+            if (fill) fill.style.background = "linear-gradient(90deg,#4da3ff,#00cfe8)";
+            if (badge) {
+              badge.textContent = "EM CURSO";
+              badge.style.background = "rgba(0,207,232,0.18)";
+              badge.style.color = "#00cfe8";
+              badge.style.border = "1px solid rgba(0,207,232,0.42)";
+            }
+          } else {
+            card.style.borderColor = "";
+            if (fill) fill.style.background = mi === 3 ? "#4da3ff" : "#4ade80";
+            if (badge) {
+              badge.textContent = m.emptyLabel;
+              badge.style.background = m.emptyBg;
+              badge.style.color = m.emptyColor;
+              badge.style.border = `1px solid ${m.emptyBorder}`;
+            }
+          }
+        });
 
         const cur = LESSONS[currentLesson];
         document.getElementById("player-mod-tag").textContent = cur.mod;
@@ -7883,6 +7901,24 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
         document.getElementById("player-title").textContent = cur.title;
         document.getElementById("player-desc").textContent = cur.desc;
         document.getElementById("player-dur").textContent = cur.dur;
+
+        const barFill = document.getElementById("player-bar-fill");
+        const elapsedEl = document.getElementById("player-elapsed");
+        if (barFill && elapsedEl) {
+          if (cur.done) {
+            barFill.style.width = "100%";
+            barFill.style.background = "linear-gradient(90deg,#28c76f,#4ade80)";
+            elapsedEl.textContent = cur.dur;
+          } else if (currentLesson === firstPendingIdx) {
+            barFill.style.width = "44%";
+            barFill.style.background = "linear-gradient(90deg,#005ae3,#00cfe8)";
+            elapsedEl.textContent = formatDurSecs(parseDurSecs(cur.dur) * 0.44);
+          } else {
+            barFill.style.width = "0%";
+            barFill.style.background = "linear-gradient(90deg,#005ae3,#00cfe8)";
+            elapsedEl.textContent = "00:00";
+          }
+        }
 
         const doneBtn = document.getElementById("player-toggle-done");
         if (doneBtn) {
@@ -7911,7 +7947,21 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
       }
 
       document.querySelectorAll("[data-member-view]").forEach(btn => {
-        btn.addEventListener("click", () => setMemberView(btn.dataset.memberView));
+        btn.addEventListener("click", () => setMemberView(btn.dataset.memberView, false));
+      });
+      document.querySelectorAll("[data-member-action='continue']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pending = LESSONS.findIndex(l => !l.done);
+          currentLesson = pending !== -1 ? pending : 0;
+          renderMemberState();
+          setMemberView("player", false);
+        });
+      });
+      document.querySelectorAll("[data-member-action='materials']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          renderMemberState();
+          setMemberView("player", true);
+        });
       });
       document.querySelectorAll("[data-open-lesson]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -8585,17 +8635,17 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           ctx.textAlign = "center";
           ctx.font = "700 28px ui-monospace, Menlo, Consolas, monospace";
           ctx.fillStyle = "#00cfe8";
-          ctx.fillText("YOUTUBE  ·  NOVO VÍDEO", W / 2, 420);
+          ctx.fillText("YOUTUBE  ·  NOVO VÍDEO", W / 2, 392);
 
           ctx.font = "700 100px 'Space Grotesk', sans-serif";
           ctx.fillStyle = "#ffffff";
-          ctx.fillText("Vídeo novo", W / 2, 548);
+          ctx.fillText("Vídeo novo", W / 2, 516);
           ctx.fillStyle = "#00cfe8";
-          ctx.fillText("no canal.", W / 2, 654);
+          ctx.fillText("no canal.", W / 2, 620);
 
           /* Moldura 16:9 inclinada para capa do vídeo */
           ctx.save();
-          ctx.translate(W / 2, 995);
+          ctx.translate(W / 2, 945);
           ctx.rotate(-1.8 * Math.PI / 180);
           const vw = contentW - 10, vh = Math.round(vw * 9 / 16);
           rRect(ctx, -vw / 2, -vh / 2, vw, vh, 36);
@@ -8619,14 +8669,14 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
           ctx.textBaseline = "alphabetic";
           ctx.font = "500 35px 'Plus Jakarta Sans', sans-serif";
           ctx.fillStyle = "#dbeafe";
-          ctx.fillText("Mostrei a tela inteira, passo a passo.", W / 2, 1320);
+          ctx.fillText("Mostrei a tela inteira, passo a passo.", W / 2, 1278);
 
           /* Botão sticker de link */
-          rRect(ctx, padX + 90, 1378, contentW - 180, 96, 48);
+          rRect(ctx, padX + 90, 1338, contentW - 180, 96, 48);
           ctx.fillStyle = "#ffffff"; ctx.fill();
           ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
           ctx.fillStyle = "#003ea8"; ctx.textBaseline = "middle";
-          ctx.fillText("🔗  ASSISTIR AGORA →", W / 2, 1426);
+          ctx.fillText("🔗  ASSISTIR AGORA →", W / 2, 1386);
         } else {
           /* Story 06 — CTA / Link Direto (Verde Conversão) */
           ctx.textAlign = "center";
@@ -8750,8 +8800,9 @@ Texto Muted (Light):     #334155 | rgb(51, 65, 85)`
         saveCanvasPNG(out, `kaique-giongo-story-${s.slug}-1080x1920.png`);
       }
 
-      function downloadStoryGuidePNG() {
+      async function downloadStoryGuidePNG() {
         showToast("Gerando gabarito 9:16…");
+        try { await document.fonts.ready; } catch (_) {}
         const W = 1080, H = 1920;
         const c = document.createElement("canvas");
         c.width = W; c.height = H;
