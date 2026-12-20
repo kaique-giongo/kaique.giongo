@@ -15,14 +15,18 @@ Esta estrutura foi desenhada como **HTML Single-File** (`index.html` e `desafio-
 ### Inventário de Arquivos do Projeto
 | Arquivo | Onde é usado | Especificação atual / recomendada |
 | :--- | :--- | :--- |
-| `index.html` | Página de vendas completa | HTML5 (`<main>` + `<footer>` + modais) + CSS3 + JS vanilla |
+| `index.html` | Página de vendas principal (*Desafio Copia e Cola*) | HTML5 (`<main>` + `<footer>` + modais) + CSS3 + JS vanilla |
 | `desafio-typ/index.html` | Página de obrigado pós-compra (Grupo VIP) | Dobra única centralizada (`noindex, nofollow`), mesma identidade visual |
+| `workshop/index.html` + `workshop/author.webp` | Página de vendas v1 do Workshop Ao Vivo (5 seções) | Pasta 100% autocontida (pronta para virar a raiz no futuro), seguindo o Design System v1.0 |
+| `design-system/index.html` + `design-system/author.webp` | Manual de Identidade Visual & Design System v1.0 | Tokens, paleta, tipografia, logotipos SVG, social media e área de membros (`design-system/png/` ignorada no Git) |
 | `summary-mockup.webp` | Seção 01 (Hero), Seção 13 (Oferta) e `og:image` | `960×448` (`~54 KB`, alvo `< 100 KB`), WebP com `<link rel="preload">` no `<head>` |
 | `utmify.jpeg` | Seção 04 (Prova Real — Print Utmify) | `987×1280` (`~46 KB`). *Nota: mantido em `.jpeg` temporariamente até troca por print mais recente — converter para `.webp` na próxima atualização.* |
 | `pilar1.svg`, `pilar2.svg`, `pilar3.svg` | Seção 09 (As 3 Etapas / Pilares) | `560×350` (`16:10`, `6–7,4 KB`). **Embutidos como `<svg>` inline em `index.html`** (para herdar `Space Grotesk`/`Plus Jakarta Sans` e microanimações); arquivos `.svg` mantidos sincronizados na raiz como fonte vetorial. |
+| `kaique-giongo-logo-dark.svg` | Rodapé de `index.html` e `workshop/index.html` | `0,9 KB`. **Embutida como `<svg class="footer-logo">` inline** (`viewBox="0 0 338 96"`); arquivo `.svg` mantido na raiz como fonte vetorial. |
+| `favicon.png` | Uso externo (checkout, perfil, WhatsApp) | `512×512` (`1:1`, `6,2 KB`), quadrado cheio `#005ae3` |
 | `zuck_laughing.webp` | Seção 08 (Comparação / Quebra de objeção) | `600×600` (`~28 KB`, alvo `< 35 KB`), WebP otimizado |
 | `author.webp` | Seção 11 (Autor / Produtor) | `500×500` (`~32 KB`, alvo `< 35 KB`), WebP otimizado (circular `186×186px` no tablet/desktop) |
-| `.gitignore` | Controle de versão | Ignora `_referencia/`, `.DS_Store` e `Thumbs.db` |
+| `.gitignore` | Controle de versão | Ignora `_referencia/`, `design-system/png/`, `.DS_Store` e `Thumbs.db` |
 
 > **Atenção de deploy:** na Vercel, arquivos versionados na raiz ficam acessíveis via URL pública (incluindo este `GUIA-MESTRE.md`). Caso não queira expor a documentação no domínio final, mova-a para fora do repositório publicado ou bloqueie a rota via `vercel.json`.
 
@@ -46,7 +50,7 @@ A página combina **Dark Navy (`.sec-dark-bg`)** e **Branco Puro (`.sec-light-bg
 | 09 | `#sec-12` — Garantia | **Branco** | **Ticker 04** | Remoção de risco com selo vetorial animado (`30 dias` incondicionais) | `.cta-green` |
 | 10 | `#sec-13` — Resumo Final da Oferta (`#checkout`) | Escuro | Beam divider | Card com feixe orbital (`@property --beam-angle`), empilhamento (`R$ 794,00` → `R$ 10,00`) e CTA contrastante | `.cta-electric` |
 | 11 | `#sec-14` — Perguntas Frequentes | **Branco** | *(nenhuma)* | Accordion (`grid-template-rows: 0fr → 1fr`) matando as 8 objeções mais frequentes | `.cta-green` |
-| Rodapé | `<footer>` + Modais Legais | Escuro (`#03050e`) | — | Assinatura `Kaique Giongo · Low Ticket de Concursos`, selos de pagamento, Privacidade/Termos (modais) e aviso legal | — |
+| Rodapé | `<footer>` + Modais Legais | Escuro (`#03050e`) | — | Logo SVG inline (`kaique-giongo-logo-dark.svg`), selos de pagamento, Privacidade/Termos (modais) e aviso legal enxuto | — |
 
 > **Regra de estrutura:** Se alguma seção for adicionada ou removida, ajuste as classes `.sec-dark-bg`, `.sec-light-bg` e `.sec-tint-bg` (além dos tickers) para nunca colar duas seções visualmente idênticas sem separação clara.
 
@@ -211,11 +215,12 @@ await sharp('origem.png')
 
 ## 10. Checklist de QA Pré-Publicação
 
-- [ ] **Pendências obrigatórias de produção:**
-  - [ ] Substituir `https://chat.whatsapp.com/SEU-LINK-AQUI` em `desafio-typ/index.html` (HTML e `WHATSAPP_GROUP_URL`).
-  - [ ] Inserir Meta Pixel / Utmify em `index.html` e `desafio-typ/index.html` (evento `Purchase`).
-  - [ ] Atualizar `og:image` / `twitter:image` para URL absoluta `https://...` no domínio final.
+- [ ] **Pendências de produção:**
+  - [x] Link oficial do Grupo VIP no WhatsApp configurado em `desafio-typ/index.html` (HTML e `WHATSAPP_GROUP_URL`).
+  - [x] Utmify Pixel (`index.html` e `desafio-typ/index.html`) e Utmify UTMs CartPanda (`index.html`, com proteção contra sobrescrita em `CHECKOUT_URL`).
+  - [ ] Atualizar `og:image` / `twitter:image` para URL absoluta `https://...` no domínio final (`index.html` e `workshop/index.html`).
   - [ ] Trocar `utmify.jpeg` pelo print mais recente (idealmente com período visível, acentuação nativa e em `.webp`).
+  - [ ] Preencher `WORKSHOP_CONFIG` (data, horário, preço, `checkoutUrl`) e scripts da Utmify em `workshop/index.html` antes de publicar o workshop.
 - [ ] **Responsividade (`360×640`, `390×844`, `768×1024`, `1024×768`, `1440×900`):** 0 overflow horizontal, 11 CTAs sem corte, `#sec-04` proporcional, foto do autor circular `186×186px`, setas de `#sec-09` centralizadas.
 - [ ] **UX & Performance:** Seleção/cópia bloqueada **apenas no celular** (livre no desktop), animações off-screen pausando, imagens otimizadas (`< 300 KB` total) com `width`/`height`, zero CSS morto e zero IDs duplicados.
 - [ ] **Funcional & Copy:** `CHECKOUT_URL` correto, soma da Seção 13 fechando (`R$ 794,00`), nomenclatura `Low Ticket do Mês` consistente, vídeo tocando, FAQ suave (`aria-controls`), modais de Privacidade/Termos abrindo/fechando com `Esc`.

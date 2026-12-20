@@ -6030,23 +6030,27 @@
       ];
 
       function buildHighlightSVG(hl) {
+        let iconMarkup = hl.icon;
+        let scale = 24;
+        let offset = 0;
+
+        if (hl.id === "desafio") {
+          scale = 26;
+          offset = -0.5;
+          iconMarkup = `<defs><mask id="m-desafio"><rect x="0" y="0" width="24" height="24" fill="white"/><rect x="10" y="10" width="9" height="9" rx="1.5" fill="black"/></mask></defs>
+    <rect x="6" y="6" width="9" height="9" rx="1.5" stroke="#ffffff" stroke-width="1.9" fill="none" mask="url(#m-desafio)"/>
+    <rect x="10" y="10" width="9" height="9" rx="1.5" fill="none" stroke="#00cfe8" stroke-width="1.9"/>`;
+        } else if (hl.id === "resultados") {
+          scale = 24.5;
+        }
+
+        const tx = Math.round(540 - (12 - offset) * scale);
+        const ty = Math.round(540 - (12 - offset) * scale);
+
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
-  <defs>
-    <radialGradient id="g-${hl.id}" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#005ae3" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#040712" stop-opacity="1"/>
-    </radialGradient>
-    <linearGradient id="ring-${hl.id}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#005ae3"/>
-      <stop offset="60%" stop-color="#00cfe8"/>
-      <stop offset="100%" stop-color="${hl.color}"/>
-    </linearGradient>
-  </defs>
   <rect width="1080" height="1080" fill="#040712"/>
-  <rect width="1080" height="1080" fill="url(#g-${hl.id})"/>
-  <circle cx="540" cy="540" r="360" fill="#070d24" stroke="url(#ring-${hl.id})" stroke-width="18"/>
-  <g transform="translate(324, 324) scale(18)">
-    ${hl.icon}
+  <g transform="translate(${tx}, ${ty}) scale(${scale})">
+    ${iconMarkup}
   </g>
 </svg>`;
       }
