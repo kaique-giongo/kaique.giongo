@@ -7,16 +7,19 @@
   <title>Escala 1K - Kaique Giongo</title>
   <meta name="description" content="Domine o Tráfego Pago Low Ticket Após a Atualização Andromeda do MetaAds. Aprenda a forma correta de testar e escalar suas campanhas low ticket e OBRIGUE o algoritmo a te entregar ROI de +2x todos os dias.">
 
+  <link rel="canonical" href="https://www.kaiquegiongo.com.br/escala1k">
+
   <!-- Open Graph / Twitter -->
+  <meta property="og:url" content="https://www.kaiquegiongo.com.br/escala1k">
   <meta property="og:title" content="Escala 1K - Kaique Giongo">
   <meta property="og:description" content="Domine o Tráfego Pago Low Ticket Após a Atualização Andromeda do MetaAds. Aprenda a forma correta de testar e escalar suas campanhas low ticket e OBRIGUE o algoritmo a te entregar ROI de +2x todos os dias.">
-  <meta property="og:image" content="/escala1k/summary-mockup.webp">
+  <meta property="og:image" content="https://www.kaiquegiongo.com.br/escala1k/summary-mockup.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Escala 1K - Kaique Giongo">
   <meta name="twitter:description" content="Colunas certas, testes pós-Andromeda, métrica secreta SPEX, protocolos de escala rumo a R$ 1.000/dia e Grupo VIP no WhatsApp por apenas R$ 10,00.">
-  <meta name="twitter:image" content="/escala1k/summary-mockup.webp">
+  <meta name="twitter:image" content="https://www.kaiquegiongo.com.br/escala1k/summary-mockup.webp">
 
   <!-- Favicon (Logo oficial do Escala 1K) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23005ae3'/><path d='M22 68L42 48L55 60L78 32' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/><path d='M60 32H78V50' fill='none' stroke='%2300cfe8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -45,12 +48,7 @@
 
     :root {
       /* Paleta Oficial Utmify + Acabamento Premium */
-      --primary: #005ae3;
-      --primary-bright: #4da3ff;
-      --primary-light: #7abaff;
       --accent-cyan: #00cfe8;
-      --success: #28c76f;
-      --success-bright: #4ade80;
 
       /* Gradientes de texto e barra */
       --gradient-principal: linear-gradient(90deg, #4da3ff 0%, #00cfe8 100%);
@@ -65,12 +63,7 @@
 
       /* Superfícies Dark Navy & Light */
       --bg-dark: #040712;
-      --bg-brand-6: #070d24;
-      --bg-brand-8: #0b132e;
-      --bg-brand-10: #131d3b;
       --card-dark-surface: linear-gradient(165deg, rgba(17, 27, 56, 0.86) 0%, rgba(8, 14, 34, 0.94) 100%);
-      --bg-light: #ffffff;
-      --bg-light-soft: #f5f9ff;
       --text-white: #ffffff;
       --text-muted: #cdd6e6;
       --text-dark: #060d24;
@@ -271,10 +264,6 @@
       border-radius: 999px;
       box-shadow: 0 0 12px rgba(0, 207, 232, 0.35);
       pointer-events: none;
-    }
-
-    .circled-word.circled-has-comma {
-      margin-right: 0.16em;
     }
 
     /* Sublinhado orgânico luminoso para alternar ritmo tipográfico */
@@ -862,7 +851,7 @@
     }
 
     .video-showcase-frame {
-      order: 6;
+      order: 3;
       width: 100%;
       max-width: 100%;
       margin: 0 auto 26px auto;
@@ -955,7 +944,7 @@
     }
 
     .demo-text-col .cta-btn {
-      order: 7;
+      order: 4;
       margin-bottom: 0;
     }
 
@@ -1091,7 +1080,7 @@
     }
 
     /* =====================================================
-       📊 SEÇÃO 04 — PROVA REAL DE OPERAÇÃO LOW TICKET (UTMIFY)
+       📊 SEÇÃO 04 — PROVA REAL DE OPERAÇÃO LOW TICKET (METAADS)
        ===================================================== */
     .proof-desktop-wrapper {
       display: flex;
@@ -1124,6 +1113,17 @@
       white-space: nowrap;
     }
 
+    @keyframes liveDotPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.42;
+        transform: scale(0.84);
+      }
+    }
+
     .proof-live-dot {
       display: inline-block;
       width: 7px;
@@ -1132,7 +1132,7 @@
       background: #22c55e;
       box-shadow: 0 0 8px rgba(34, 197, 94, 0.72);
       flex-shrink: 0;
-      animation: pilarDotPulse 2.2s ease-in-out infinite;
+      animation: liveDotPulse 2.2s ease-in-out infinite;
     }
 
     .proof-headline {
@@ -1457,17 +1457,6 @@
       overflow: hidden;
       pointer-events: none;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-    }
-
-    @keyframes pilarDotPulse {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.42;
-        transform: scale(0.84);
-      }
     }
 
     .bonus-card:hover .bonus-mockup {
@@ -2602,7 +2591,7 @@
         font-size: clamp(15.5px, 1.45vw, 16.5px);
       }
 
-      /* Seção 04 Desktop — 2 colunas (Texto esquerda + Print Utmify direita) */
+      /* Seção 04 Desktop — 2 colunas (Texto esquerda + Print MetaAds direita) */
       #sec-04 {
         padding-top: 84px;
         padding-bottom: 84px;
@@ -2995,19 +2984,19 @@
                 <text x="16" y="72" fill="#9fb7d9" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Leitura cirúrgica</text>
 
                 <rect x="150" y="0" width="136" height="92" rx="14" fill="#091533" stroke="#4da3ff" stroke-opacity="0.35" stroke-width="1.4"/>
-                <text x="166" y="26" fill="#00cfe8" font-family="'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="800">02 · TESTE</text>
-                <text x="166" y="50" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="800">Andromeda</text>
-                <text x="166" y="72" fill="#9fb7d9" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Sem desperdício</text>
+                <text x="164" y="26" fill="#00cfe8" font-family="'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="800">02 · TESTE</text>
+                <text x="164" y="50" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="14" font-weight="800">Teste Científico</text>
+                <text x="164" y="72" fill="#9fb7d9" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Sem desperdício</text>
 
                 <rect x="300" y="0" width="136" height="92" rx="14" fill="#091d3a" stroke="#00cfe8" stroke-opacity="0.7" stroke-width="1.6"/>
                 <text x="316" y="26" fill="#4ade80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="800">03 · SEGREDO</text>
-                <text x="316" y="50" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="800">Métrica SPEX</text>
+                <text x="316" y="50" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="15.5" font-weight="800">Métrica SPEX</text>
                 <text x="316" y="72" fill="#b4e7f5" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Sinal nas 1ªs horas</text>
 
                 <rect x="450" y="0" width="138" height="92" rx="14" fill="#092228" stroke="#4ade80" stroke-opacity="0.65" stroke-width="1.6"/>
-                <text x="466" y="26" fill="#4ade80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="800">04 · ESCALA</text>
-                <text x="466" y="50" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="16" font-weight="800">Meta 1K/dia</text>
-                <text x="466" y="72" fill="#a7e6be" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600">Protocolos + Hacks</text>
+                <text x="464" y="26" fill="#4ade80" font-family="'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="800">04 · ESCALA</text>
+                <text x="464" y="50" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="14.5" font-weight="800">Escala Validada</text>
+                <text x="464" y="72" fill="#a7e6be" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11.5" font-weight="600">Meta 1K/dia + Hacks</text>
               </g>
               <!-- Bottom ascending telemetry wave -->
               <path d="M 32 322 Q 180 314, 300 292 T 608 258 L 608 326 L 32 326 Z" fill="url(#vArea)"/>
@@ -3080,7 +3069,7 @@
           </li>
           <li>
             <svg class="wyg-check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Estrutura de teste pós-Andromeda</span>
+            <span>Teste científico pós-Andromeda</span>
           </li>
           <li>
             <svg class="wyg-check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3338,11 +3327,7 @@
         <div class="delivery-chips">
           <span class="delivery-chip">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="rgba(40,199,111,0.18)" stroke="#4ade80" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Colunas Certas no Ads</span>
-          </span>
-          <span class="delivery-chip">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="rgba(40,199,111,0.18)" stroke="#4ade80" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Testes Pós-Andromeda</span>
+            <span>Setup de Colunas</span>
           </span>
           <span class="delivery-chip">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="rgba(40,199,111,0.18)" stroke="#4ade80" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3350,7 +3335,11 @@
           </span>
           <span class="delivery-chip">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="rgba(40,199,111,0.18)" stroke="#4ade80" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Escala com ROI +2x</span>
+            <span>Teste Científico</span>
+          </span>
+          <span class="delivery-chip">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="rgba(40,199,111,0.18)" stroke="#4ade80" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Escala Validada</span>
           </span>
           <span class="delivery-chip">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="rgba(40,199,111,0.18)" stroke="#4ade80" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3663,7 +3652,7 @@
                   <span class="summary-icon-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M12.5 11.5L8.5 7.5C10 4.9 12.7 3.2 16 3c-.2 3.3-1.9 6-3.5 8.5z" stroke="#4da3ff" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.5 7.5L5.3 8.1 4.2 10.4l2.3 1.1M12.5 11.5l-.6 3.2-2.3 1.1-1.1-2.3" stroke="#4da3ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5l2.2-2.2" stroke="#00cfe8" stroke-width="1.8" stroke-linecap="round"/><circle cx="12.3" cy="7.7" r="1.25" fill="#00cfe8"/></svg></span>
                   <span>Treinamento Escala 1K</span>
                 </div>
-                <div class="summary-price-old">R$ 147</div>
+                <div class="summary-price-old">R$ 197</div>
               </li>
               <li>
                 <div class="summary-item-name">
@@ -3705,7 +3694,7 @@
                   <span class="summary-icon-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5a7.5 7.5 0 0 0-6.5 11.25L2.5 17.5l3.88-.98A7.5 7.5 0 1 0 10 2.5z" stroke="#4da3ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.8 7.9c-.16-.36-.33-.37-.5-.38h-.4c-.15 0-.38.06-.58.28-.2.22-.76.74-.76 1.81s.78 2.1.89 2.25c.11.15 1.5 2.4 3.72 3.26 1.84.72 2.21.58 2.61.54.4-.04 1.29-.53 1.47-1.04.18-.51.18-.94.13-1.03-.06-.09-.2-.15-.42-.26-.22-.11-1.29-.64-1.49-.71-.2-.07-.35-.11-.5.11-.14.22-.56.71-.69.85-.12.15-.25.17-.47.06-.22-.11-.93-.34-1.76-1.08-.65-.58-1.09-1.3-1.22-1.52-.12-.22-.01-.34.1-.45.1-.1.22-.26.33-.38.11-.13.14-.22.22-.36.07-.15.04-.28-.02-.38-.06-.11-.49-1.18-.68-1.62z" fill="#00cfe8"/></svg></span>
                   <span>Grupo VIP no WhatsApp</span>
                 </div>
-                <div class="summary-price-old">R$ 297</div>
+                <div class="summary-price-old">R$ 247</div>
               </li>
               <li>
                 <div class="summary-item-name">
@@ -3774,7 +3763,7 @@
         </button>
         <div class="faq-answer" id="faq-answer-1">
           <div class="faq-answer-inner">
-            <strong>Porque eu criei o Escala 1K como um treinamento direto e acessível para quem opera tráfego low ticket.</strong> Em vez de cobrar caro por teoria genérica, você investe apenas R$ 10,00 para dominar a estrutura de testes pós-Andromeda, conhecer a métrica secreta SPEX e aplicar meus protocolos de escala na prática.
+            <strong>Porque eu criei o Escala 1K como um treinamento direto e acessível para quem opera tráfego low ticket.</strong> Em vez de cobrar caro por teoria genérica, você investe apenas R$ 10,00 para dominar o teste científico de criativos pós-Andromeda, conhecer a métrica secreta SPEX, aplicar uma escala validada na prática e ainda entrar no Grupo VIP no WhatsApp.
           </div>
         </div>
       </div>
@@ -3826,7 +3815,7 @@
         </button>
         <div class="faq-answer" id="faq-answer-5">
           <div class="faq-answer-inner">
-            <strong>Sim, eu mostro tudo do zero de forma prática.</strong> Você começa organizando as colunas certas no Gerenciador de Anúncios para eliminar ruído, passa pela estrutura de testes e leitura da métrica SPEX e avança até os protocolos de escala e hacks de operação.
+            <strong>Sim, eu mostro tudo do zero de forma prática.</strong> Você começa organizando o setup de colunas certas no Gerenciador de Anúncios para eliminar ruído, passa pelo teste científico de criativos e leitura da métrica SPEX e avança até a escala validada e os hacks práticos de operação.
           </div>
         </div>
       </div>
@@ -4007,14 +3996,14 @@
         "ESCALA 1K · KAIQUE GIONGO",
         "OBRIGUE O ALGORITMO A ENTREGAR ROI +2X",
         "TRÁFEGO LOW TICKET PÓS-ANDROMEDA",
+        "SETUP DE COLUNAS DE ALTA PRECISÃO",
         "MÉTRICA SECRETA SPEX NAS 1ªS HORAS",
-        "COLUNAS CERTAS NO GERENCIADOR",
-        "TESTE E ESCALA SEM ACHISMO",
+        "TESTE CIENTÍFICO DE CRIATIVOS",
+        "ESCALA VALIDADA · R$ 1K/DIA",
+        "HACKS PRÁTICOS DE CAMPO DE BATALHA",
         "GRUPO VIP NO WHATSAPP · BASTIDORES",
-        "HACKS DO CAMPO DE BATALHA",
         "QUALQUER OPERAÇÃO LOW TICKET",
         "POR APENAS R$ 10,00",
-        "MENOS TEORIA · MAIS EXECUÇÃO",
         "ACESSO VITALÍCIO"
       ];
 
