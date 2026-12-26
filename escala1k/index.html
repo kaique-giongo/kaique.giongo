@@ -1817,12 +1817,17 @@
       border-bottom: none;
     }
 
+    .summary-list li.summary-before-spex,
+    .summary-list li:has(+ li.summary-item-spex) {
+      border-bottom: none;
+    }
+
     .summary-list li.summary-item-spex {
       background: linear-gradient(90deg, rgba(0, 207, 232, 0.12) 0%, rgba(0, 90, 227, 0.16) 55%, rgba(0, 207, 232, 0.06) 100%);
       border: 1px solid rgba(0, 207, 232, 0.44);
       border-radius: 11px;
       padding: 10px 8px;
-      margin: 4px -8px;
+      margin: 2px -8px 4px;
       box-shadow: 0 0 22px rgba(0, 207, 232, 0.12);
     }
 
@@ -3636,7 +3641,7 @@
                 </div>
                 <div class="summary-price-old">R$ 147</div>
               </li>
-              <li>
+              <li class="summary-before-spex">
                 <div class="summary-item-name">
                   <span class="summary-icon-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2.5" stroke="#4da3ff" stroke-width="1.75"/><path d="M8 4v12M12 4v12" stroke="#00cfe8" stroke-width="1.6"/></svg></span>
                   <span>Setup de Colunas Otimizado</span>
