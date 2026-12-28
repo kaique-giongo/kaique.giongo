@@ -215,6 +215,11 @@
       animation-play-state: paused !important;
     }
 
+    /* Ocultação temporária (remova .is-temp-hidden e o atributo hidden para reativar) */
+    .is-temp-hidden {
+      display: none !important;
+    }
+
     /* =====================================================
        BANNER FIXO NO TOPO + BARRA DE PROGRESSO DE LEITURA
        ===================================================== */
@@ -2825,9 +2830,9 @@
     <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"></div></div>
 
     <!-- =====================================================
-         02 · VSL — POR DENTRO DA OPERAÇÃO (INSPIRADA NO ESCALA 1K)
+         02 · VSL — POR DENTRO DA OPERAÇÃO (OCULTA TEMPORARIAMENTE)
          ===================================================== -->
-    <section id="sec-02" class="sec-light-bg">
+    <section id="sec-02" class="sec-light-bg is-temp-hidden" hidden>
       <div class="demo-desktop-wrapper reveal">
         <!-- Coluna Esquerda no Desktop: Moldura MacBook Escura pronta para Wistia -->
         <div class="demo-video-col">
@@ -2941,8 +2946,8 @@
       </div>
     </section>
 
-    <!-- DIVISÓRIA LUMINOSA -->
-    <div class="section-beam-divider" aria-hidden="true"></div>
+    <!-- DIVISÓRIA LUMINOSA (OCULTA TEMPORARIAMENTE COM A SEÇÃO 02) -->
+    <div class="section-beam-divider is-temp-hidden" aria-hidden="true" hidden></div>
 
     <!-- =====================================================
          03 · O QUE VOCÊ VAI VER NO WORKSHOP (3 PILARES DIRETOS)
