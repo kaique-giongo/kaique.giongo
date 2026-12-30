@@ -994,7 +994,11 @@
       gap: 14px;
       margin-bottom: 16px;
       width: 100%;
-      padding-right: 40px;
+    }
+
+    .wyg-header > div:last-child {
+      flex: 1;
+      min-width: 0;
     }
 
     .wyg-logo-box {
@@ -1025,6 +1029,7 @@
 
     .wyg-step-tag {
       display: inline-block;
+      padding-right: 40px;
       font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.05em;
@@ -1035,7 +1040,7 @@
 
     .wyg-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 21px;
+      font-size: clamp(18.5px, 5.2vw, 21px);
       font-weight: 800;
       letter-spacing: -0.025em;
       color: #ffffff;
