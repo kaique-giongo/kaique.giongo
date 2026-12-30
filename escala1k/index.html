@@ -179,6 +179,9 @@
     .anim-paused #hero-mockup,
     .anim-paused .guarantee-seal-ring,
     .anim-paused .proof-live-dot,
+    .anim-paused .bonus-live-dot,
+    .anim-paused .ws-ticket-foil,
+    .anim-paused .ws-ticket-stack,
     .anim-paused .zuck-showcase {
       animation-play-state: paused !important;
     }
@@ -1350,6 +1353,13 @@
       box-shadow: 0 0 18px rgba(0, 207, 232, 0.22);
     }
 
+    .delivery-chip--live {
+      background: linear-gradient(135deg, rgba(12, 120, 59, 0.32), rgba(22, 163, 74, 0.16));
+      border-color: rgba(74, 222, 128, 0.56);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(40, 199, 111, 0.18);
+    }
+
     .urgency-right {
       width: 100%;
       display: flex;
@@ -1479,12 +1489,24 @@
       text-transform: uppercase;
     }
 
+    .bonus-live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #86efac;
+      box-shadow: 0 0 8px rgba(134, 239, 172, 0.85);
+      flex-shrink: 0;
+      animation: liveDotPulse 2.2s ease-in-out infinite;
+    }
+
     .bonus-name {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 23px;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 8px;
+      text-wrap: balance;
     }
 
     .bonus-desc {
@@ -1548,6 +1570,504 @@
 
     .bonus-card.is-visible .bonus-progress-fill {
       transform: scaleX(1);
+    }
+
+    /* =====================================================
+       🎟️ SEÇÃO 10 — BÔNUS EXCLUSIVO: WORKSHOP AO VIVO (DIRETA & DARK)
+       ===================================================== */
+    #sec-10 {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    .ws-bonus-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ws-bonus-copy,
+    .ws-bonus-visual {
+      display: contents;
+    }
+
+    .ws-eyebrow {
+      order: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 13px;
+      max-width: 100%;
+      border-radius: 999px;
+      background: rgba(40, 199, 111, 0.13);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      font-size: clamp(9.5px, 2.6vw, 12px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+
+    .ws-headline {
+      order: 2;
+      text-wrap: balance;
+    }
+
+    .ws-divider {
+      order: 3;
+      margin-bottom: 24px;
+    }
+
+    /* Ingresso Horizontal em Leque flutuando direto no Dark (inspirado no Workshop) */
+    @keyframes wsTicketFoil {
+      0%, 62% { transform: translateX(-140%) skewX(-22deg); }
+      100% { transform: translateX(280%) skewX(-22deg); }
+    }
+
+    @keyframes wsTicketFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .ws-ticket-stage {
+      order: 4;
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto 24px auto;
+      padding: 14px 4px 6px;
+      --notch: 10px;
+    }
+
+    .ws-ticket-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0 -4% 4% -4%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse 68% 58% at 50% 48%, rgba(0, 207, 232, 0.24) 0%, rgba(0, 90, 227, 0.18) 48%, transparent 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ws-ticket-stack {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .ws-ticket-pass {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      width: 100%;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ws-ticket-pass.is-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: translate(-3px, -10px) rotate(-4deg) scale(0.975);
+      opacity: 0.72;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.48));
+      pointer-events: none;
+    }
+
+    .ws-ticket-pass.is-front {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.62));
+    }
+
+    .ws-ticket-left-shell {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      padding: 2px 0 2px 2px;
+      border-radius: 15px 0 0 15px;
+      background: linear-gradient(90deg, #00cfe8 0%, #005ae3 58%, rgba(77, 163, 255, 0.74) 100%);
+      -webkit-mask:
+        radial-gradient(circle at 100% 0, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) right top / 100% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) right bottom / 100% 51% no-repeat;
+      mask:
+        radial-gradient(circle at 100% 0, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) right top / 100% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) right bottom / 100% 51% no-repeat;
+    }
+
+    .ws-ticket-pass.is-back .ws-ticket-left-shell {
+      background: linear-gradient(90deg, rgba(77, 163, 255, 0.52), rgba(0, 207, 232, 0.42));
+    }
+
+    .ws-ticket-left-inner {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 13px 0 0 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        repeating-linear-gradient(-45deg, rgba(122, 186, 255, 0.028) 0 1px, transparent 1px 10px),
+        radial-gradient(ellipse 80% 60% at 88% 8%, rgba(0, 207, 232, 0.14), transparent 64%),
+        radial-gradient(ellipse 70% 55% at 12% 100%, rgba(0, 90, 227, 0.16), transparent 64%),
+        linear-gradient(155deg, #101e4a 0%, #08112b 62%, #09152e 100%);
+      text-align: left;
+      -webkit-mask:
+        radial-gradient(circle at 100% -2px, transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) right top / 100% 51% no-repeat,
+        radial-gradient(circle at 100% calc(100% + 2px), transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) right bottom / 100% 51% no-repeat;
+      mask:
+        radial-gradient(circle at 100% -2px, transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) right top / 100% 51% no-repeat,
+        radial-gradient(circle at 100% calc(100% + 2px), transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) right bottom / 100% 51% no-repeat;
+    }
+
+    .ws-ticket-pass.is-back .ws-ticket-left-inner {
+      background: linear-gradient(155deg, #0b1638 0%, #050b1c 100%);
+    }
+
+    .ws-ticket-foil {
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), rgba(0, 207, 232, 0.1), transparent);
+      animation: wsTicketFoil 6.4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ws-ticket-ribbon {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 11px;
+      background: linear-gradient(90deg, rgba(0, 90, 227, 0.36) 0%, rgba(0, 207, 232, 0.14) 65%, rgba(40, 199, 111, 0.16) 100%);
+      border-bottom: 1px solid rgba(122, 186, 255, 0.22);
+    }
+
+    .ws-ticket-ribbon-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: clamp(7.8px, 2.1vw, 10px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #dbeeff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ws-ticket-ribbon-serial {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(7.8px, 2.1vw, 9.8px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #7abaff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ws-ticket-body {
+      position: relative;
+      z-index: 2;
+      padding: 10px 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .ws-ticket-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .ws-ticket-brand svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px -4px rgba(0, 90, 227, 0.55);
+    }
+
+    .ws-ticket-brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(13px, 3.6vw, 17px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-brand-tag {
+      font-size: clamp(7.8px, 2.1vw, 10px);
+      font-weight: 800;
+      color: #00cfe8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-meta-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ws-ticket-meta-box {
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: rgba(4, 7, 18, 0.58);
+      border: 1px solid rgba(77, 163, 255, 0.18);
+      min-width: 0;
+    }
+
+    .ws-ticket-meta-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: clamp(7.2px, 1.95vw, 8.8px);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #7abaff;
+      margin-bottom: 1px;
+    }
+
+    .ws-ticket-meta-label svg {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    .ws-ticket-meta-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(9.5px, 2.6vw, 12.8px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-host {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(122, 186, 255, 0.14);
+    }
+
+    .ws-ticket-host-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .ws-ticket-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #00cfe8;
+      flex-shrink: 0;
+    }
+
+    .ws-ticket-host-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(10.5px, 2.85vw, 13.2px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-host-role {
+      font-size: clamp(8.4px, 2.2vw, 10.8px);
+      color: #9eb4d6;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-price-mini {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .ws-ticket-price-old {
+      font-size: clamp(7.8px, 2.05vw, 9.2px);
+      font-weight: 800;
+      color: #ff6b6b;
+      text-decoration: line-through;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-price-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(12px, 3.3vw, 16.5px);
+      font-weight: 800;
+      color: #4ade80;
+      line-height: 1.1;
+      text-shadow: 0 0 14px rgba(74, 222, 128, 0.32);
+      white-space: nowrap;
+    }
+
+    .ws-ticket-right-shell {
+      position: relative;
+      width: 25.5%;
+      min-width: 78px;
+      max-width: 134px;
+      flex-shrink: 0;
+      display: flex;
+      padding: 2px 2px 2px 0;
+      border-radius: 0 15px 15px 0;
+      background: linear-gradient(90deg, rgba(77, 163, 255, 0.74) 0%, #00cfe8 54%, #4ade80 100%);
+      -webkit-mask:
+        radial-gradient(circle at 0 0, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) left top / 100% 51% no-repeat,
+        radial-gradient(circle at 0 100%, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) left bottom / 100% 51% no-repeat;
+      mask:
+        radial-gradient(circle at 0 0, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) left top / 100% 51% no-repeat,
+        radial-gradient(circle at 0 100%, transparent calc(var(--notch) - 0.5px), #000 var(--notch)) left bottom / 100% 51% no-repeat;
+    }
+
+    .ws-ticket-pass.is-back .ws-ticket-right-shell {
+      background: linear-gradient(90deg, rgba(0, 207, 232, 0.42), rgba(74, 222, 128, 0.48));
+    }
+
+    .ws-ticket-right-inner {
+      position: relative;
+      flex: 1;
+      border-radius: 0 13px 13px 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 85% 95%, rgba(40, 199, 111, 0.16), transparent 70%),
+        linear-gradient(180deg, #060b1d 0%, #0a1630 100%);
+      padding: 10px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: center;
+      -webkit-mask:
+        radial-gradient(circle at 0 -2px, transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) left top / 100% 51% no-repeat,
+        radial-gradient(circle at 0 calc(100% + 2px), transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) left bottom / 100% 51% no-repeat;
+      mask:
+        radial-gradient(circle at 0 -2px, transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) left top / 100% 51% no-repeat,
+        radial-gradient(circle at 0 calc(100% + 2px), transparent calc(var(--notch) + 1.5px), #000 calc(var(--notch) + 2px)) left bottom / 100% 51% no-repeat;
+    }
+
+    .ws-ticket-right-inner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: calc(var(--notch) + 4px);
+      bottom: calc(var(--notch) + 4px);
+      border-left: 2px dashed rgba(122, 186, 255, 0.34);
+      pointer-events: none;
+    }
+
+    .ws-ticket-lot-pill {
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: rgba(40, 199, 111, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #4ade80;
+      font-size: clamp(7.5px, 2vw, 9.2px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-barcode-v {
+      width: 50px;
+      height: 74px;
+      display: block;
+    }
+
+    .ws-ticket-stub-foot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .ws-ticket-stub-admit {
+      font-size: clamp(7px, 1.85vw, 8.4px);
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #00cfe8;
+      white-space: nowrap;
+    }
+
+    .ws-ticket-barcode-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(7.2px, 1.9vw, 8.8px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #93aed6;
+      white-space: nowrap;
+    }
+
+    .ws-lead {
+      order: 5;
+      font-size: 16.5px;
+      line-height: 1.48;
+      color: #d6e3f7;
+      text-align: center;
+      margin-bottom: 18px;
+      max-width: 520px;
+    }
+
+    .ws-lead strong {
+      color: #ffffff;
+    }
+
+    .ws-bullets {
+      order: 6;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto 26px auto;
+    }
+
+    .ws-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(14.5px, 3.9vw, 16px);
+      line-height: 1.38;
+      color: #e9f1ff;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .ws-bullets li svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .ws-cta-btn {
+      order: 7;
     }
 
     /* =====================================================
@@ -1661,33 +2181,6 @@
       font-weight: 800;
       color: #ffffff;
       -webkit-text-fill-color: #ffffff;
-    }
-
-    .author-stats {
-      display: none;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .author-stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(0, 90, 227, 0.16);
-      border: 1px solid rgba(77, 163, 255, 0.34);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #e6f0ff;
-      white-space: nowrap;
-    }
-
-    .author-stat-pill svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
     }
 
     .author-cta-wrap {
@@ -1845,6 +2338,20 @@
       background: rgba(0, 207, 232, 0.18);
       border: 1px solid rgba(0, 207, 232, 0.56);
       color: #7eeeff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .summary-live-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(40, 199, 111, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.54);
+      color: #86efac;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.05em;
@@ -2388,6 +2895,53 @@
         border-color: rgba(0, 207, 232, 0.5);
       }
 
+      /* Seção 10 Tablet */
+      #sec-10 {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+
+      .ws-ticket-stage {
+        max-width: 530px;
+        --notch: 12px;
+      }
+
+      .ws-ticket-ribbon {
+        padding: 7px 14px;
+      }
+
+      .ws-ticket-body {
+        padding: 13px 15px 13px;
+        gap: 11px;
+      }
+
+      .ws-ticket-brand svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      .ws-ticket-meta-box {
+        padding: 7px 10px;
+      }
+
+      .ws-ticket-avatar {
+        width: 34px;
+        height: 34px;
+      }
+
+      .ws-ticket-right-inner {
+        padding: 12px 9px;
+      }
+
+      .ws-ticket-barcode-v {
+        width: 60px;
+        height: 86px;
+      }
+
+      .ws-lead {
+        font-size: 18px;
+      }
+
       /* Seção 11 Tablet & Desktop */
       #sec-11 > * {
         max-width: 740px;
@@ -2437,15 +2991,6 @@
       .author-role,
       .author-bio {
         text-align: left;
-      }
-
-      .author-bio {
-        margin-bottom: 18px;
-      }
-
-      .author-stats {
-        display: flex;
-        justify-content: flex-start;
       }
 
       /* Seção 13 Tablet */
@@ -2752,6 +3297,75 @@
 
       .bonus-step-arrow.arrow-1 { left: calc((100% - 64px) / 3 + 16px); }
       .bonus-step-arrow.arrow-2 { left: calc(100% - (100% - 64px) / 3 - 16px); }
+
+      /* Seção 10 Desktop — Workshop AO VIVO (2 colunas diretas no Dark) */
+      #sec-10 {
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+
+      #sec-10 > .ws-bonus-wrapper {
+        max-width: 1120px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 52px;
+      }
+
+      .ws-bonus-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1.02;
+        text-align: left;
+      }
+
+      .ws-bonus-visual {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0.98;
+      }
+
+      .ws-headline {
+        text-align: left;
+      }
+
+      .ws-divider {
+        margin: 0 0 20px 0;
+      }
+
+      .ws-lead {
+        text-align: left;
+        margin-bottom: 18px;
+      }
+
+      .ws-bullets {
+        max-width: none;
+        margin: 0 0 26px 0;
+      }
+
+      .ws-cta-btn {
+        width: 100%;
+      }
+
+      .ws-ticket-stage {
+        max-width: 530px;
+        margin: 0;
+      }
+
+      .ws-ticket-stack {
+        animation: wsTicketFloat 6s ease-in-out infinite;
+      }
+
+      .ws-ticket-stack:hover .ws-ticket-pass.is-front {
+        transform: translateY(-3px);
+      }
+
+      .ws-ticket-stack:hover .ws-ticket-pass.is-back {
+        transform: translate(-5px, -13px) rotate(-5.2deg) scale(0.975);
+        opacity: 0.84;
+      }
 
       /* Seção 11 Desktop */
       #sec-11 > * {
@@ -3093,36 +3707,38 @@
         </ul>
       </div>
 
-      <!-- Item 3: Grupo VIP no WhatsApp -->
+      <!-- Item 3: Bônus Workshop AO VIVO -->
       <div class="wyg-card spotlight-card reveal" style="--reveal-delay: 180ms;">
         <span class="wyg-step-num" aria-hidden="true">03</span>
         <div class="wyg-header">
           <div class="wyg-logo-box wyg-logo-primary">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone do Grupo VIP no WhatsApp">
-              <path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3z" stroke="#4da3ff" stroke-width="2" fill="rgba(0, 207, 232, 0.16)" stroke-linejoin="round"/>
-              <path d="M9.4 9.2c-.2-.45-.4-.46-.6-.47h-.5c-.18 0-.46.07-.7.34-.24.27-.92.9-.92 2.2s.94 2.55 1.07 2.72c.13.18 1.82 2.9 4.5 3.95 2.22.88 2.67.7 3.15.66.48-.05 1.56-.64 1.78-1.25.22-.62.22-1.15.15-1.26-.06-.11-.24-.18-.5-.31-.26-.13-1.56-.77-1.8-.86-.24-.09-.42-.13-.6.13-.17.27-.68.86-.83 1.04-.15.17-.31.2-.57.06-.26-.13-1.12-.41-2.13-1.31-.79-.7-1.32-1.57-1.47-1.83-.15-.27-.02-.41.12-.54.12-.12.26-.31.4-.46.13-.15.17-.26.26-.44.09-.18.04-.33-.02-.46-.07-.13-.59-1.43-.82-1.97z" fill="#00cfe8"/>
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone do Workshop AO VIVO">
+              <circle cx="50" cy="24" r="6" fill="#4ade80"/>
+              <path d="M37 16A15 15 0 0 0 37 32M63 16A15 15 0 0 1 63 32" stroke="#00cfe8" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M27 10.5A26 26 0 0 0 27 37.5M73 10.5A26 26 0 0 1 73 37.5" stroke="#4da3ff" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M16 51L30 85L50 59L70 85L84 51" stroke="#ffffff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div>
-            <div class="wyg-step-tag">CONTEÚDO EXCLUSIVO</div>
-            <div class="wyg-title">Grupo VIP no WhatsApp</div>
+            <div class="wyg-step-tag">BÔNUS AO VIVO</div>
+            <div class="wyg-title">Workshop AO&nbsp;VIVO:<br><span class="js-ws-date-short">Sáb, 09/01</span> às <span class="js-ws-time">10h00</span></div>
           </div>
         </div>
         <p class="wyg-desc">
-          Acesse um grupo onde eu revelo os bastidores do campo de batalha.
+          Participe ao vivo no Google Meet e veja minha operação na tela.
         </p>
         <ul class="wyg-bullets">
           <li>
             <svg class="wyg-check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Grupo exclusivo</span>
+            <span>Bastidores de R$ 1.000/dia na tela</span>
           </li>
           <li>
             <svg class="wyg-check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Dicas, hacks e tendências</span>
+            <span>Oferta do zero em 30 min com IA</span>
           </li>
           <li>
             <svg class="wyg-check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Bastidores da minha operação</span>
+            <span>Perguntas e respostas ao vivo</span>
           </li>
         </ul>
       </div>
@@ -3325,6 +3941,10 @@
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="rgba(40,199,111,0.18)" stroke="#4ade80" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Grupo VIP no WhatsApp</span>
           </span>
+          <span class="delivery-chip delivery-chip--live">
+            <span class="bonus-live-dot" aria-hidden="true"></span>
+            <span>Workshop Ao Vivo (<span class="js-ws-day-month">09/01</span>)</span>
+          </span>
         </div>
 
         <a
@@ -3473,6 +4093,184 @@
   <div class="section-beam-divider" aria-hidden="true"></div>
 
   <!-- =====================================================
+       🎟️ SEÇÃO 10 — BÔNUS EXCLUSIVO: WORKSHOP AO VIVO (DIRETA & DARK)
+       ===================================================== -->
+  <section id="sec-10" class="sec-dark-bg">
+    <div class="ws-bonus-wrapper reveal">
+      <!-- Coluna Esquerda (Textos Diretos + CTA) -->
+      <div class="ws-bonus-copy">
+        <div class="ws-eyebrow">
+          <span class="bonus-live-dot" aria-hidden="true"></span>
+          <span>BÔNUS EXCLUSIVO · <span class="js-ws-date-short">Sáb, 09/01</span> · <span class="js-ws-time">10h00</span></span>
+        </div>
+
+        <h2 class="has-divider ws-headline">
+          Você ainda <span class="txt-underline">ganha</span> o <span class="txt-highlight">Workshop&nbsp;AO&nbsp;VIVO:</span>
+        </h2>
+        <div class="headline-divider ws-divider"></div>
+
+        <p class="ws-lead">
+          No <strong><span class="js-ws-date">Sábado, 09/01</span></strong>, das <strong><span class="js-ws-time-range">10h00 às 12h00</span></strong> no <strong>Google Meet</strong>, abro minha operação de <strong>R$&nbsp;1.000/dia</strong> ao vivo na tela.
+        </p>
+
+        <ul class="ws-bullets">
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Concursos: o melhor nicho de low ticket</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Oferta do zero em 30 min com IA (Lourdes)</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="rgba(40,199,111,0.16)" stroke="#4ade80" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Validação com &lt; R$&nbsp;300 + perguntas ao vivo</span>
+          </li>
+        </ul>
+
+        <a
+          href="https://dardanelos.mycartpanda.com/checkout/215363284:1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn cta-green ws-cta-btn js-checkout-link"
+          aria-label="Garantir vaga no Workshop AO VIVO incluso no Escala 1K por R$ 10,00"
+        >
+          <div class="cta-main-text">GARANTIR VAGA NO WORKSHOP <span class="cta-arrow" aria-hidden="true">→</span></div>
+          <div class="cta-sub-text">Incluso por R$ 10 · Link no Grupo VIP</div>
+        </a>
+      </div>
+
+      <!-- Coluna Direita (Ingresso Horizontal em Leque) -->
+      <div class="ws-bonus-visual">
+        <div class="ws-ticket-stage">
+          <div class="ws-ticket-stack js-ws-ticket-aria" role="img" aria-label="Ingresso oficial incluso para o Workshop AO VIVO em Sábado, 09/01 das 10h00 às 12h00 no Google Meet com Kaique Giongo">
+            <!-- Ingresso de Fundo -->
+            <div class="ws-ticket-pass is-back" aria-hidden="true">
+              <div class="ws-ticket-left-shell">
+                <div class="ws-ticket-left-inner">
+                  <div class="ws-ticket-ribbon">
+                    <span class="ws-ticket-ribbon-left"><span class="bonus-live-dot"></span>VIP PASS · GOOGLE MEET · AO VIVO</span>
+                    <span class="ws-ticket-ribbon-serial">BÔNUS</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ws-ticket-right-shell">
+                <div class="ws-ticket-right-inner">
+                  <span class="ws-ticket-lot-pill">Bônus VIP</span>
+                  <div class="ws-ticket-stub-foot">
+                    <div class="ws-ticket-stub-admit">Admit One</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ingresso Principal -->
+            <div class="ws-ticket-pass is-front">
+              <div class="ws-ticket-left-shell">
+                <div class="ws-ticket-left-inner">
+                  <div class="ws-ticket-foil" aria-hidden="true"></div>
+
+                  <div class="ws-ticket-ribbon">
+                    <span class="ws-ticket-ribbon-left">
+                      <span class="bonus-live-dot" aria-hidden="true"></span>
+                      Ao Vivo · Google Meet
+                    </span>
+                    <span class="ws-ticket-ribbon-serial">ESCALA 1K</span>
+                  </div>
+
+                  <div class="ws-ticket-body">
+                    <div class="ws-ticket-brand">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+                        <rect width="100" height="100" rx="22" fill="#005ae3"/>
+                        <g transform="translate(10 10.3) scale(0.8)">
+                          <circle cx="50" cy="27" r="5.3" fill="#4ade80"/>
+                          <path d="M39.2 19.7A13 13 0 0 0 39.2 34.3M60.8 19.7A13 13 0 0 1 60.8 34.3" fill="none" stroke="#00cfe8" stroke-width="5.6" stroke-linecap="round"/>
+                          <path d="M30.9 15.1A22.5 22.5 0 0 0 30.9 38.9M69.1 15.1A22.5 22.5 0 0 1 69.1 38.9" fill="none" stroke="#00cfe8" stroke-width="5.6" stroke-linecap="round"/>
+                          <path d="M18.5 51.5L31 83.5L50 59L69 83.5L81.5 51.5" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                      </svg>
+                      <div>
+                        <div class="ws-ticket-brand-name">Workshop AO VIVO</div>
+                        <div class="ws-ticket-brand-tag">Operação R$ 1.000/dia na Tela</div>
+                      </div>
+                    </div>
+
+                    <div class="ws-ticket-meta-row">
+                      <div class="ws-ticket-meta-box">
+                        <div class="ws-ticket-meta-label">
+                          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#00cfe8" stroke-width="2.2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="#00cfe8" stroke-width="2.2" stroke-linecap="round"/></svg>
+                          <span>Data</span>
+                        </div>
+                        <div class="ws-ticket-meta-val js-ws-date">Sábado, 09/01</div>
+                      </div>
+                      <div class="ws-ticket-meta-box">
+                        <div class="ws-ticket-meta-label">
+                          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#4da3ff" stroke-width="2.2"/><path d="M12 7.5v4.8l3.2 1.9" stroke="#4da3ff" stroke-width="2.2" stroke-linecap="round"/></svg>
+                          <span>Horário</span>
+                        </div>
+                        <div class="ws-ticket-meta-val js-ws-time-range">10h00 às 12h00</div>
+                      </div>
+                    </div>
+
+                    <div class="ws-ticket-host">
+                      <div class="ws-ticket-host-left">
+                        <img src="/escala1k/author.webp" width="500" height="500" alt="Kaique Giongo" class="ws-ticket-avatar" loading="lazy" decoding="async" draggable="false">
+                        <div>
+                          <div class="ws-ticket-host-name">Kaique Giongo</div>
+                          <div class="ws-ticket-host-role">20 ofertas · 95% com IA</div>
+                        </div>
+                      </div>
+                      <div class="ws-ticket-price-mini">
+                        <div class="ws-ticket-price-old">De R$ 97</div>
+                        <div class="ws-ticket-price-val">INCLUSO</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Canhoto Destacável -->
+              <div class="ws-ticket-right-shell">
+                <div class="ws-ticket-right-inner">
+                  <span class="ws-ticket-lot-pill">Bônus VIP</span>
+                  <svg class="ws-ticket-barcode-v" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="0" y="0" width="64" height="3" rx="0.8" fill="#dbeeff" fill-opacity="0.9"/>
+                    <rect x="0" y="5" width="64" height="1.5" rx="0.5" fill="#dbeeff" fill-opacity="0.7"/>
+                    <rect x="0" y="9" width="64" height="4" rx="0.8" fill="#00cfe8" fill-opacity="0.95"/>
+                    <rect x="0" y="15" width="64" height="2" rx="0.5" fill="#dbeeff" fill-opacity="0.78"/>
+                    <rect x="0" y="20" width="64" height="1.5" rx="0.5" fill="#dbeeff" fill-opacity="0.65"/>
+                    <rect x="0" y="24" width="64" height="3.5" rx="0.8" fill="#dbeeff" fill-opacity="0.9"/>
+                    <rect x="0" y="30" width="64" height="1.5" rx="0.5" fill="#dbeeff" fill-opacity="0.68"/>
+                    <rect x="0" y="34" width="64" height="2.8" rx="0.7" fill="#4da3ff" fill-opacity="0.92"/>
+                    <rect x="0" y="39" width="64" height="4.2" rx="0.8" fill="#dbeeff" fill-opacity="0.88"/>
+                    <rect x="0" y="46" width="64" height="1.5" rx="0.5" fill="#dbeeff" fill-opacity="0.68"/>
+                    <rect x="0" y="50" width="64" height="3" rx="0.8" fill="#dbeeff" fill-opacity="0.86"/>
+                    <rect x="0" y="56" width="64" height="2" rx="0.6" fill="#00cfe8" fill-opacity="0.92"/>
+                    <rect x="0" y="61" width="64" height="1.5" rx="0.5" fill="#dbeeff" fill-opacity="0.7"/>
+                    <rect x="0" y="65" width="64" height="4" rx="0.8" fill="#dbeeff" fill-opacity="0.92"/>
+                    <rect x="0" y="72" width="64" height="2" rx="0.6" fill="#dbeeff" fill-opacity="0.76"/>
+                    <rect x="0" y="77" width="64" height="3.5" rx="0.8" fill="#4ade80" fill-opacity="0.95"/>
+                    <rect x="0" y="83" width="64" height="1.5" rx="0.5" fill="#dbeeff" fill-opacity="0.68"/>
+                    <rect x="0" y="87" width="64" height="3" rx="0.8" fill="#dbeeff" fill-opacity="0.88"/>
+                    <rect x="0" y="92.5" width="64" height="3.5" rx="0.8" fill="#00cfe8" fill-opacity="0.92"/>
+                  </svg>
+                  <div class="ws-ticket-stub-foot">
+                    <div class="ws-ticket-stub-admit">Admit One</div>
+                    <div class="ws-ticket-barcode-code">KG-<span class="js-ws-ticket-short">0901</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISÓRIA LUMINOSA -->
+  <div class="section-beam-divider" aria-hidden="true"></div>
+
+  <!-- =====================================================
        👤 SEÇÃO 11 — QUEM ESTÁ POR TRÁS
        ===================================================== -->
   <section id="sec-11" class="sec-dark-bg">
@@ -3509,20 +4307,6 @@
         <p class="author-bio">
           Aqui eu <strong>não falo de teoria</strong>. Rodo 20 low tickets no campo de batalha, <strong>criei a métrica SPEX</strong> e vou te ensinar a <strong>OBRIGAR o algoritmo a entregar ROI de +2x todos os dias</strong>.
         </p>
-        <div class="author-stats">
-          <span class="author-stat-pill">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4.5-4.5L11 13l6-7" stroke="#00cfe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            +20 Ofertas Ativas
-          </span>
-          <span class="author-stat-pill">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="#4da3ff" stroke-width="1.8"/><circle cx="10" cy="10" r="2.5" fill="#4da3ff"/></svg>
-            Criador da SPEX
-          </span>
-          <span class="author-stat-pill">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 0 0-6.5 11.25L2.5 17.5l3.88-.98A7.5 7.5 0 1 0 10 2.5z" stroke="#4ade80" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.8 7.9c-.16-.36-.33-.37-.5-.38h-.4c-.15 0-.38.06-.58.28-.2.22-.76.74-.76 1.81s.78 2.1.89 2.25c.11.15 1.5 2.4 3.72 3.26 1.84.72 2.21.58 2.61.54.4-.04 1.29-.53 1.47-1.04.18-.51.18-.94.13-1.03-.06-.09-.2-.15-.42-.26-.22-.11-1.29-.64-1.49-.71-.2-.07-.35-.11-.5.11-.14.22-.56.71-.69.85-.12.15-.25.17-.47.06-.22-.11-.93-.34-1.76-1.08-.65-.58-1.09-1.3-1.22-1.52-.12-.22-.01-.34.1-.45.1-.1.22-.26.33-.38.11-.13.14-.22.22-.36.07-.15.04-.28-.02-.38-.06-.11-.49-1.18-.68-1.62z" fill="#4ade80"/></svg>
-            Grupo VIP
-          </span>
-        </div>
       </div>
     </div>
 
@@ -3621,7 +4405,7 @@
               loading="lazy"
               decoding="async"
               draggable="false"
-              alt="Mockup completo do Escala 1K: Teste Científico de Criativos, Escala Validada, Setup de Colunas Otimizado, Métrica Secreta SPEX, Hacks do Campo de Batalha e Grupo VIP no WhatsApp"
+              alt="Mockup completo do Escala 1K: Teste Científico de Criativos, Escala Validada, Setup de Colunas Otimizado, Métrica Secreta SPEX, Hacks do Campo de Batalha, Grupo VIP no WhatsApp e Workshop AO VIVO"
             >
           </div>
 
@@ -3632,14 +4416,14 @@
                   <span class="summary-icon-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M7.5 3h5M8.5 3v4.4L4.8 14.6a1.6 1.6 0 0 0 1.4 2.4h7.6a1.6 1.6 0 0 0 1.4-2.4L11.5 7.4V3" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 12.5h7l1.2 2.4a.8.8 0 0 1-.7 1.1H6a.8.8 0 0 1-.7-1.1l1.2-2.4z" fill="rgba(0,207,232,0.28)" stroke="#00cfe8" stroke-width="1.2"/></svg></span>
                   <span>Teste Científico de Criativos</span>
                 </div>
-                <div class="summary-price-old">R$ 97</div>
+                <div class="summary-price-old">R$ 79</div>
               </li>
               <li>
                 <div class="summary-item-name">
                   <span class="summary-icon-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M12.5 11.5L8.5 7.5C10 4.9 12.7 3.2 16 3c-.2 3.3-1.9 6-3.5 8.5z" stroke="#4da3ff" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.5 7.5L5.3 8.1 4.2 10.4l2.3 1.1M12.5 11.5l-.6 3.2-2.3 1.1-1.1-2.3" stroke="#4da3ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5l2.2-2.2" stroke="#00cfe8" stroke-width="1.8" stroke-linecap="round"/><circle cx="12.3" cy="7.7" r="1.25" fill="#00cfe8"/></svg></span>
                   <span>Escala Validada</span>
                 </div>
-                <div class="summary-price-old">R$ 147</div>
+                <div class="summary-price-old">R$ 99</div>
               </li>
               <li class="summary-before-spex">
                 <div class="summary-item-name">
@@ -3660,7 +4444,7 @@
                   <span class="summary-icon-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M15.5 4.5l-9 9M4.5 15.5l2-2M5.5 11.5l3 3M4.5 4.5l9 9M15.5 15.5l-2-2M14.5 11.5l-3 3" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="1.3" fill="#00cfe8"/></svg></span>
                   <span>Hacks do Campo de Batalha</span>
                 </div>
-                <div class="summary-price-old">R$ 100</div>
+                <div class="summary-price-old">R$ 69</div>
               </li>
               <li>
                 <div class="summary-item-name">
@@ -3668,6 +4452,13 @@
                   <span>Grupo VIP no WhatsApp</span>
                 </div>
                 <div class="summary-price-old">R$ 297</div>
+              </li>
+              <li>
+                <div class="summary-item-name">
+                  <span class="summary-icon-badge inc" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" stroke="#4ade80" stroke-width="1.75"/><polygon points="8.5,7.5 13.5,10 8.5,12.5" fill="#4ade80"/></svg></span>
+                  <span class="summary-spex-wrap"><span>Workshop AO VIVO</span><span class="summary-live-tag"><span class="js-ws-date-short">Sáb, 09/01</span> · <span class="js-ws-time">10h00</span></span></span>
+                </div>
+                <div class="summary-price-old">R$ 97</div>
               </li>
               <li>
                 <div class="summary-item-name">
@@ -3749,7 +4540,7 @@
         </button>
         <div class="faq-answer" id="faq-answer-2">
           <div class="faq-answer-inner">
-            <strong>Porque eu criei o Escala 1K como um treinamento direto e acessível para quem opera tráfego low ticket.</strong> Em vez de cobrar caro por teoria genérica, você investe apenas R$ 10,00 para dominar o teste científico de criativos pós-Andromeda, aprender a métrica secreta SPEX, aplicar uma escala validada na prática e ainda entrar no Grupo VIP no WhatsApp.
+            <strong>Porque eu criei o Escala 1K como um treinamento direto e acessível para quem opera tráfego low ticket.</strong> Em vez de cobrar caro por teoria genérica, você investe apenas R$ 10,00 para dominar o teste científico de criativos pós-Andromeda, aprender a métrica secreta SPEX, aplicar uma escala validada na prática, entrar no Grupo VIP no WhatsApp e ainda participar do <strong>Workshop AO VIVO (<span class="js-ws-date">Sábado, 09/01</span> às <span class="js-ws-time">10h00</span>)</strong>.
           </div>
         </div>
       </div>
@@ -3767,15 +4558,15 @@
         </div>
       </div>
 
-      <!-- 4. Acesso às aulas e Grupo VIP -->
+      <!-- 4. Acesso às aulas, Grupo VIP e Workshop AO VIVO -->
       <div class="faq-item">
         <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4">
-          <div class="faq-q-text">Como recebo o acesso às aulas e ao Grupo VIP no WhatsApp?</div>
+          <div class="faq-q-text">Como recebo o acesso às aulas, ao Grupo VIP e ao Workshop AO VIVO?</div>
           <span class="faq-icon-btn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </button>
         <div class="faq-answer" id="faq-answer-4">
           <div class="faq-answer-inner">
-            Assim que o pagamento único de <strong>R$ 10,00</strong> for confirmado via Pix ou cartão de crédito, <strong>os dados de acesso à área de membros chegam imediatamente no seu e-mail</strong> e você já entra direto no <strong>Grupo VIP no WhatsApp</strong> com bastidores, dicas, hacks e tendências da minha operação.
+            Assim que o pagamento único de <strong>R$ 10,00</strong> for confirmado via Pix ou cartão de crédito, <strong>os dados de acesso à área de membros chegam imediatamente no seu e-mail</strong> e você já entra direto no <strong>Grupo VIP no WhatsApp</strong> — onde eu revelo os bastidores da operação e envio o <strong>link do Google Meet para o Workshop AO VIVO (<span class="js-ws-date">Sábado, 09/01</span> às <span class="js-ws-time">10h00</span>)</strong>.
           </div>
         </div>
       </div>
@@ -3844,7 +4635,7 @@
     </div>
 
     <p class="footer-disclaimer">
-      Produto digital com aulas gravadas sobre tráfego pago low ticket, métricas, protocolos de escala e acesso ao Grupo VIP no WhatsApp, sem mentoria ou atendimento individual. Valores e indicadores citados (como R$ 1.000/dia e ROI de +2x) são apenas referências de meta e não garantem vendas, faturamento ou lucro. Os resultados variam conforme oferta, criativos, verba, execução e mercado.
+      Produto digital com aulas gravadas sobre tráfego pago low ticket, métricas, protocolos de escala, acesso ao Grupo VIP no WhatsApp e participação no Workshop AO VIVO (<span class="js-ws-date">Sábado, 09/01</span>, das <span class="js-ws-time-range">10h00 às 12h00</span>) no Google Meet, sem mentoria ou atendimento individual. Valores e indicadores citados (como R$ 1.000/dia e ROI de +2x) são apenas referências de meta e demonstrações educacionais e não garantem vendas, faturamento ou lucro. Os resultados variam conforme oferta, criativos, verba, execução e mercado.
     </p>
 
     <p class="footer-copy">© <span class="js-current-year">2026</span> Escala 1K — Kaique Giongo</p>
@@ -3873,7 +4664,7 @@
         <button type="button" class="legal-modal-close" data-close-modal aria-label="Fechar Termos de Uso">✕</button>
       </div>
       <div class="legal-modal-body">
-        <p>Ao adquirir o treinamento <strong>Escala 1K</strong>, o aluno recebe acesso vitalício à área de membros com aulas gravadas sobre organização de colunas, testes pós-Andromeda, métrica proprietária SPEX, protocolos de escala, hacks de tráfego low ticket e acesso ao Grupo VIP no WhatsApp com dicas, hacks, tendências e bastidores da operação (sem mentoria ou atendimento individual).</p>
+        <p>Ao adquirir o treinamento <strong>Escala 1K</strong>, o aluno recebe acesso vitalício à área de membros com aulas gravadas sobre organização de colunas, testes pós-Andromeda, métrica proprietária SPEX, protocolos de escala, hacks de tráfego low ticket, acesso ao Grupo VIP no WhatsApp e participação no <strong>Workshop AO VIVO (<span class="js-ws-date">Sábado, 09/01</span>, das <span class="js-ws-time-range">10h00 às 12h00</span>)</strong> no Google Meet (sem mentoria ou atendimento individual).</p>
         <p><strong>Uso pessoal e propriedade intelectual:</strong> todo o conteúdo, metodologia e materiais do treinamento são de uso exclusivo do aluno inscrito, sendo proibida a reprodução, revenda ou compartilhamento não autorizado.</p>
         <p><strong>Isenção de responsabilidade sobre resultados:</strong> quaisquer valores ou indicadores mencionados como meta de referência (como R$ 1.000/dia e ROI de +2x) ou exemplos de dashboards não constituem promessa ou garantia de vendas, faturamento ou lucro.</p>
         <p><strong>Garantia e reembolso:</strong> o comprador conta com garantia incondicional de 30 dias a partir da data da compra, podendo solicitar o reembolso integral dentro desse prazo diretamente pela plataforma de pagamento.</p>
@@ -3895,24 +4686,99 @@
       });
     }
 
-    // 1. Atualiza automaticamente o ano no fuso de Brasília
-    (function initCurrentYear() {
-      let fullYear = String(new Date().getFullYear());
-      try {
-        const parts = new Intl.DateTimeFormat("pt-BR", {
-          timeZone: "America/Sao_Paulo",
-          year: "numeric"
-        }).formatToParts(new Date());
-        const yPart = parts.find((p) => p.type === "year");
-        if (yPart) fullYear = yPart.value;
-      } catch (e) {}
-      document.querySelectorAll(".js-current-year").forEach((el) => {
-        el.textContent = fullYear;
-      });
-    })();
+    // 1. Agenda dinâmica do Workshop AO VIVO (sincronizada com a pasta workshop: 1º evento em Sáb, 09/01/2027; depois vira todo sábado às 10h10 BRT)
+    const WORKSHOP_CONFIG = {
+      firstEvent: { year: 2027, month: 1, day: 9 },
+      eventHour: 10,
+      rolloverMinute: 10,
+      timeLabel: "10h00",
+      timeRangeLabel: "10h00 às 12h00"
+    };
 
-    // 2. Popula os 4 Tickers Estratégicos
-    (function initTickers() {
+    function getBrasiliaParts(now) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Sao_Paulo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
+        }).formatToParts(now);
+
+        const map = {};
+        parts.forEach((p) => { map[p.type] = p.value; });
+        const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        let hour = Number(map.hour);
+        if (hour === 24) hour = 0;
+
+        return {
+          year: Number(map.year),
+          month: Number(map.month),
+          day: Number(map.day),
+          weekday: weekdayMap[map.weekday],
+          hour,
+          minute: Number(map.minute),
+          second: Number(map.second)
+        };
+      } catch (e) {
+        const brt = new Date(now.getTime() - 3 * 3600 * 1000);
+        return {
+          year: brt.getUTCFullYear(),
+          month: brt.getUTCMonth() + 1,
+          day: brt.getUTCDate(),
+          weekday: brt.getUTCDay(),
+          hour: brt.getUTCHours(),
+          minute: brt.getUTCMinutes(),
+          second: brt.getUTCSeconds()
+        };
+      }
+    }
+
+    function getWorkshopSchedule(now = new Date()) {
+      const br = getBrasiliaParts(now);
+      const brWallMs = Date.UTC(br.year, br.month - 1, br.day, br.hour, br.minute, br.second);
+      const fe = WORKSHOP_CONFIG.firstEvent;
+      const firstRolloverWallMs = Date.UTC(
+        fe.year,
+        fe.month - 1,
+        fe.day,
+        WORKSHOP_CONFIG.eventHour,
+        WORKSHOP_CONFIG.rolloverMinute,
+        0
+      );
+
+      let targetMonth, targetDay;
+      if (brWallMs < firstRolloverWallMs) {
+        targetMonth = fe.month;
+        targetDay = fe.day;
+      } else {
+        const minuteOfDay = br.hour * 60 + br.minute;
+        const rolloverMinuteOfDay = WORKSHOP_CONFIG.eventHour * 60 + WORKSHOP_CONFIG.rolloverMinute;
+        const isSatAfterRollover = br.weekday === 6 && minuteOfDay >= rolloverMinuteOfDay;
+        let daysUntilSaturday = (6 - br.weekday + 7) % 7;
+        if (daysUntilSaturday === 0 && isSatAfterRollover) {
+          daysUntilSaturday = 7;
+        }
+        const targetUtc = new Date(Date.UTC(br.year, br.month - 1, br.day + daysUntilSaturday, 12, 0, 0));
+        targetMonth = targetUtc.getUTCMonth() + 1;
+        targetDay = targetUtc.getUTCDate();
+      }
+
+      const dd = String(targetDay).padStart(2, "0");
+      const mm = String(targetMonth).padStart(2, "0");
+      return {
+        dateLabel: `Sábado, ${dd}/${mm}`,
+        dateShortLabel: `Sáb, ${dd}/${mm}`,
+        dayMonthLabel: `${dd}/${mm}`,
+        ticketShortCode: `${dd}${mm}`
+      };
+    }
+
+    function renderTickers(ws) {
       const items = [
         "ESCALA 1K · KAIQUE GIONGO",
         "OBRIGUE O ALGORITMO A ENTREGAR ROI +2X",
@@ -3923,6 +4789,7 @@
         "ESCALA VALIDADA · R$ 1K/DIA",
         "HACKS DO CAMPO DE BATALHA",
         "GRUPO VIP NO WHATSAPP · BASTIDORES",
+        `WORKSHOP AO VIVO · ${ws.dateShortLabel.toUpperCase()} ÀS ${WORKSHOP_CONFIG.timeLabel.toUpperCase()}`,
         "QUALQUER OPERAÇÃO LOW TICKET",
         "POR APENAS R$ 10,00",
         "ACESSO VITALÍCIO"
@@ -3936,6 +4803,45 @@
       const singleBlock = `<div class="ticker-block">${buildBlockHTML()}</div>`;
       document.querySelectorAll(".ticker-track").forEach((track) => {
         track.innerHTML = singleBlock + singleBlock;
+      });
+    }
+
+    (function initWorkshopSync() {
+      document.querySelectorAll(".js-ws-time").forEach((el) => { el.textContent = WORKSHOP_CONFIG.timeLabel; });
+      document.querySelectorAll(".js-ws-time-range").forEach((el) => { el.textContent = WORKSHOP_CONFIG.timeRangeLabel; });
+
+      let lastDateKey = "";
+      const syncWorkshopDate = () => {
+        const ws = getWorkshopSchedule(new Date());
+        if (ws.dateLabel === lastDateKey) return;
+        lastDateKey = ws.dateLabel;
+        document.querySelectorAll(".js-ws-date").forEach((el) => { el.textContent = ws.dateLabel; });
+        document.querySelectorAll(".js-ws-date-short").forEach((el) => { el.textContent = ws.dateShortLabel; });
+        document.querySelectorAll(".js-ws-day-month").forEach((el) => { el.textContent = ws.dayMonthLabel; });
+        document.querySelectorAll(".js-ws-ticket-short").forEach((el) => { el.textContent = ws.ticketShortCode; });
+        document.querySelectorAll(".js-ws-ticket-aria").forEach((el) => {
+          el.setAttribute("aria-label", `Ingresso oficial incluso para o Workshop AO VIVO em ${ws.dateLabel} das ${WORKSHOP_CONFIG.timeRangeLabel} no Google Meet com Kaique Giongo`);
+        });
+        renderTickers(ws);
+      };
+
+      syncWorkshopDate();
+      window.setInterval(syncWorkshopDate, 60000);
+    })();
+
+    // 2. Atualiza automaticamente o ano no fuso de Brasília
+    (function initCurrentYear() {
+      let fullYear = String(new Date().getFullYear());
+      try {
+        const parts = new Intl.DateTimeFormat("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          year: "numeric"
+        }).formatToParts(new Date());
+        const yPart = parts.find((p) => p.type === "year");
+        if (yPart) fullYear = yPart.value;
+      } catch (e) {}
+      document.querySelectorAll(".js-current-year").forEach((el) => {
+        el.textContent = fullYear;
       });
     })();
 
@@ -4120,7 +5026,7 @@
     (function initViewportAnimationPause() {
       if (!("IntersectionObserver" in window)) return;
       const animatedEls = document.querySelectorAll(
-        ".cta-btn, .ticker-wrap, .hero-mockup-stage, #sec-04, .urgency-right, .guarantee-seal-wrap, .summary-card-shell"
+        ".cta-btn, .ticker-wrap, .hero-mockup-stage, #sec-04, #sec-08, #sec-10, .urgency-right, .guarantee-seal-wrap, .summary-card-shell"
       );
       if (!animatedEls.length) return;
 

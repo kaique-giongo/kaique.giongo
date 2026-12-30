@@ -324,7 +324,7 @@
       font-size: clamp(14.5px, 3.8vw, 16.5px);
       line-height: 1.48;
       color: var(--text-muted);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       max-width: 440px;
       margin-left: auto;
       margin-right: auto;
@@ -333,6 +333,62 @@
     .typ-sub strong {
       color: var(--text-white);
       font-weight: 700;
+    }
+
+    /* Destaque do Workshop AO VIVO incluso (inspirado no Workshop) */
+    .typ-event-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .typ-event-box {
+      padding: 11px 10px;
+      border-radius: 13px;
+      background: rgba(4, 7, 18, 0.62);
+      border: 1px solid rgba(77, 163, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(122, 186, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .typ-event-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7abaff;
+      white-space: nowrap;
+    }
+
+    .typ-event-label svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .typ-event-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(13px, 3.6vw, 17px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.18;
+      white-space: nowrap;
+    }
+
+    .typ-event-val.is-time {
+      color: #4ade80;
     }
 
     /* Botão CTA Verde Conversão (idêntico ao site principal) */
@@ -524,6 +580,18 @@
         font-size: 14px;
       }
 
+      .typ-event-grid {
+        gap: 12px;
+      }
+
+      .typ-event-box {
+        padding: 13px 14px;
+      }
+
+      .typ-event-val {
+        font-size: 18px;
+      }
+
       .typ-notes {
         flex-direction: row;
         justify-content: center;
@@ -569,8 +637,25 @@
           <div class="headline-divider" aria-hidden="true"></div>
 
           <p class="typ-sub">
-            Seu acesso ao <strong>Escala 1K</strong> foi enviado no seu e-mail. Entre agora no grupo exclusivo de alunos.
+            Seu acesso ao <strong>Escala 1K</strong> foi enviado no seu e-mail. Entre agora no <strong>Grupo VIP</strong> — é por lá que eu envio o link do <strong>Workshop AO VIVO (<span class="js-ws-date">Sábado, 09/01</span>)</strong>.
           </p>
+
+          <div class="typ-event-grid" aria-label="Data e horário do Workshop AO VIVO incluso">
+            <div class="typ-event-box">
+              <div class="typ-event-label">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#00cfe8" stroke-width="2.1"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="#00cfe8" stroke-width="2.1" stroke-linecap="round"/></svg>
+                <span>Workshop Ao Vivo</span>
+              </div>
+              <div class="typ-event-val js-ws-date">Sábado, 09/01</div>
+            </div>
+            <div class="typ-event-box">
+              <div class="typ-event-label">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#4ade80" stroke-width="2.1"/><path d="M12 7.5v4.8l3.2 1.9" stroke="#4ade80" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Horário (Brasília)</span>
+              </div>
+              <div class="typ-event-val is-time js-ws-time-range">10h00 às 12h00</div>
+            </div>
+          </div>
 
           <a
             href="https://chat.whatsapp.com/Kah5Ky5filrDydnXyNHsW7?s=cl&amp;p=i&amp;iam=2"
@@ -587,7 +672,7 @@
               <span>ENTRAR NO GRUPO VIP</span>
               <span class="cta-arrow" aria-hidden="true">→</span>
             </div>
-            <div class="cta-sub-text">Escala 1K · Comunidade &amp; Bastidores</div>
+            <div class="cta-sub-text">Google Meet · Bastidores + Link do Workshop</div>
           </a>
 
           <div class="typ-notes">
@@ -607,8 +692,93 @@
   </main>
 
   <script>
-    // 1. Link direto do Grupo VIP no WhatsApp
+    // 1. Link direto do Grupo VIP no WhatsApp + agenda sincronizada com a pasta workshop
     const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/Kah5Ky5filrDydnXyNHsW7?s=cl&p=i&iam=2";
+    const WORKSHOP_CONFIG = {
+      firstEvent: { year: 2027, month: 1, day: 9 },
+      eventHour: 10,
+      rolloverMinute: 10,
+      timeRangeLabel: "10h00 às 12h00"
+    };
+
+    function getBrasiliaParts(now) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Sao_Paulo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
+        }).formatToParts(now);
+
+        const map = {};
+        parts.forEach((p) => { map[p.type] = p.value; });
+        const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        let hour = Number(map.hour);
+        if (hour === 24) hour = 0;
+
+        return {
+          year: Number(map.year),
+          month: Number(map.month),
+          day: Number(map.day),
+          weekday: weekdayMap[map.weekday],
+          hour,
+          minute: Number(map.minute),
+          second: Number(map.second)
+        };
+      } catch (e) {
+        const brt = new Date(now.getTime() - 3 * 3600 * 1000);
+        return {
+          year: brt.getUTCFullYear(),
+          month: brt.getUTCMonth() + 1,
+          day: brt.getUTCDate(),
+          weekday: brt.getUTCDay(),
+          hour: brt.getUTCHours(),
+          minute: brt.getUTCMinutes(),
+          second: brt.getUTCSeconds()
+        };
+      }
+    }
+
+    function getWorkshopDateLabel(now = new Date()) {
+      const br = getBrasiliaParts(now);
+      const brWallMs = Date.UTC(br.year, br.month - 1, br.day, br.hour, br.minute, br.second);
+      const fe = WORKSHOP_CONFIG.firstEvent;
+      const firstRolloverWallMs = Date.UTC(
+        fe.year,
+        fe.month - 1,
+        fe.day,
+        WORKSHOP_CONFIG.eventHour,
+        WORKSHOP_CONFIG.rolloverMinute,
+        0
+      );
+
+      let targetMonth, targetDay;
+      if (brWallMs < firstRolloverWallMs) {
+        targetMonth = fe.month;
+        targetDay = fe.day;
+      } else {
+        const minuteOfDay = br.hour * 60 + br.minute;
+        const rolloverMinuteOfDay = WORKSHOP_CONFIG.eventHour * 60 + WORKSHOP_CONFIG.rolloverMinute;
+        const isSatAfterRollover = br.weekday === 6 && minuteOfDay >= rolloverMinuteOfDay;
+        let daysUntilSaturday = (6 - br.weekday + 7) % 7;
+        if (daysUntilSaturday === 0 && isSatAfterRollover) {
+          daysUntilSaturday = 7;
+        }
+        const targetUtc = new Date(Date.UTC(br.year, br.month - 1, br.day + daysUntilSaturday, 12, 0, 0));
+        targetMonth = targetUtc.getUTCMonth() + 1;
+        targetDay = targetUtc.getUTCDate();
+      }
+
+      const dd = String(targetDay).padStart(2, "0");
+      const mm = String(targetMonth).padStart(2, "0");
+      return `Sábado, ${dd}/${mm}`;
+    }
+
     if (WHATSAPP_GROUP_URL) {
       document.querySelectorAll(".js-whatsapp-group-link").forEach((link) => {
         link.setAttribute("href", WHATSAPP_GROUP_URL);
@@ -616,6 +786,20 @@
         link.setAttribute("rel", "noopener noreferrer");
       });
     }
+
+    (function initWorkshopScheduleSync() {
+      document.querySelectorAll(".js-ws-time-range").forEach((el) => {
+        el.textContent = WORKSHOP_CONFIG.timeRangeLabel;
+      });
+      const syncDate = () => {
+        const label = getWorkshopDateLabel(new Date());
+        document.querySelectorAll(".js-ws-date").forEach((el) => {
+          el.textContent = label;
+        });
+      };
+      syncDate();
+      window.setInterval(syncDate, 60000);
+    })();
 
     // 2. Atualiza o ano automaticamente no fuso de Brasília
     (function initCurrentYear() {
