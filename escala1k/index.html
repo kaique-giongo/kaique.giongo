@@ -2471,7 +2471,7 @@
     }
 
     /* =====================================================
-       ❓ SEÇÃO 14 — FAQ EM CARDS EXPANSÍVEIS COM + ANIMADO
+       ❓ SEÇÃO 14 — FAQ EM CARDS EXPANSÍVEIS COM + ANIMADO (DARK)
        ===================================================== */
     .faq-list {
       display: flex;
@@ -2481,29 +2481,29 @@
     }
 
     .faq-item {
-      background: #ffffff;
-      border: 1px solid rgba(6, 13, 36, 0.11);
+      background: var(--card-dark-surface);
+      border: 1px solid rgba(77, 163, 255, 0.24);
       border-radius: 15px;
       padding: 18px 18px;
-      box-shadow: 0 4px 14px rgba(4, 15, 48, 0.04);
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.52);
       transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .faq-item:hover {
-      border-color: rgba(0, 90, 227, 0.34);
+      border-color: rgba(0, 207, 232, 0.45);
     }
 
     .faq-item.open {
-      background: #f4f8ff;
-      border-color: rgba(0, 90, 227, 0.45);
-      box-shadow: 0 12px 26px -8px rgba(0, 90, 227, 0.14);
+      background: linear-gradient(165deg, rgba(16, 30, 66, 0.96) 0%, rgba(8, 16, 38, 0.98) 100%);
+      border-color: rgba(0, 207, 232, 0.56);
+      box-shadow: 0 18px 36px -10px rgba(0, 90, 227, 0.3), 0 0 22px -6px rgba(0, 207, 232, 0.16);
     }
 
     .faq-question {
       width: 100%;
       background: none;
       border: none;
-      color: var(--text-dark);
+      color: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 17px;
       font-weight: 700;
@@ -2527,14 +2527,14 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(0, 90, 227, 0.08);
-      border: 1px solid rgba(0, 90, 227, 0.2);
-      color: #005ae3;
+      background: rgba(0, 90, 227, 0.22);
+      border: 1px solid rgba(77, 163, 255, 0.38);
+      color: #7abaff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .faq-icon-btn svg {
@@ -2544,8 +2544,8 @@
     }
 
     .faq-item.open .faq-icon-btn {
-      background: #005ae3;
-      border-color: #005ae3;
+      background: linear-gradient(135deg, #005ae3, #00cfe8);
+      border-color: #00cfe8;
       color: #ffffff;
     }
 
@@ -2560,8 +2560,12 @@
       opacity: 0;
       font-size: 16.5px;
       line-height: 1.5;
-      color: var(--text-dark-muted);
+      color: #cfdcf2;
       text-align: left;
+    }
+
+    .faq-answer strong {
+      color: #ffffff;
     }
 
     .faq-answer-inner {
@@ -4319,63 +4323,6 @@
     </div>
   </section>
 
-  <!-- DIVISÓRIA LUMINOSA -->
-  <div class="section-beam-divider" aria-hidden="true"></div>
-
-  <!-- =====================================================
-       🛡️ SEÇÃO 12 — GARANTIA (Selo Vetorial 30 Dias)
-       ===================================================== -->
-  <section id="sec-12" class="sec-light-bg sec-tint-bg">
-    <div class="guarantee-seal-wrap reveal" aria-hidden="true">
-      <svg class="guarantee-seal-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="sealRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#005ae3"/>
-            <stop offset="55%" stop-color="#00cfe8"/>
-            <stop offset="100%" stop-color="#28c76f"/>
-          </linearGradient>
-          <linearGradient id="sealCore" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0c1738"/>
-            <stop offset="100%" stop-color="#040818"/>
-          </linearGradient>
-        </defs>
-        <!-- Anel externo orbital animado -->
-        <circle class="guarantee-seal-ring" cx="60" cy="60" r="55" stroke="url(#sealRingGrad)" stroke-width="2.2" stroke-dasharray="7 5" opacity="0.85"/>
-        <!-- Moldura sólida -->
-        <circle cx="60" cy="60" r="47" fill="url(#sealCore)" stroke="url(#sealRingGrad)" stroke-width="3"/>
-        <circle cx="60" cy="60" r="41" stroke="rgba(122,186,255,0.28)" stroke-width="1"/>
-        <!-- Estrelinha no topo -->
-        <path d="M60 22l1.6 3.6 3.9.4-2.9 2.6.8 3.8L60 30.5l-3.4 1.9.8-3.8-2.9-2.6 3.9-.4L60 22z" fill="#00cfe8"/>
-        <!-- 30 DIAS -->
-        <text x="60" y="67" text-anchor="middle" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="33" font-weight="800" letter-spacing="-1">30</text>
-        <text x="60" y="81" text-anchor="middle" fill="#4ade80" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="2.2">DIAS</text>
-        <!-- Faixa inferior -->
-        <rect x="26" y="88" width="68" height="17" rx="8.5" fill="url(#sealRingGrad)"/>
-        <text x="60" y="100" text-anchor="middle" fill="#040712" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="800" letter-spacing="0.8">GARANTIA</text>
-      </svg>
-    </div>
-
-    <h2 class="has-divider reveal">
-      Você tem <span class="txt-highlight">30 dias</span> para testar <span class="txt-underline">sem risco:</span>
-    </h2>
-    <div class="headline-divider reveal"></div>
-
-    <p class="guarantee-text reveal">
-      Você tem <strong>30 dias</strong> para assistir às aulas e testar os protocolos de escala na sua operação. Se achar que não faz sentido para você, é só pedir o reembolso que <strong>eu vou devolver 100% dos seus R$ 10,00</strong>, sem perguntas e sem burocracia.
-    </p>
-
-    <a
-      href="https://dardanelos.mycartpanda.com/checkout/215363284:1"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="cta-btn cta-green js-checkout-link reveal"
-      aria-label="Testar o Escala 1K por 30 dias sem risco por R$ 10,00"
-    >
-      <div class="cta-main-text">TESTAR 30 DIAS SEM RISCO <span class="cta-arrow" aria-hidden="true">→</span></div>
-      <div class="cta-sub-text">Apenas R$ 10,00 · Acesso Vitalício</div>
-    </a>
-  </section>
-
   <!-- TICKER 04 (Estratégico abrindo o Clímax da Oferta) -->
   <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"></div></div>
 
@@ -4505,9 +4452,66 @@
   <div class="section-beam-divider" aria-hidden="true"></div>
 
   <!-- =====================================================
-       ❓ SEÇÃO 14 — PERGUNTAS E RESPOSTAS (FAQ em Cards)
+       🛡️ SEÇÃO 12 — GARANTIA (Selo Vetorial 30 Dias)
        ===================================================== -->
-  <section id="sec-14" class="sec-light-bg">
+  <section id="sec-12" class="sec-light-bg">
+    <div class="guarantee-seal-wrap reveal" aria-hidden="true">
+      <svg class="guarantee-seal-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sealRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#005ae3"/>
+            <stop offset="55%" stop-color="#00cfe8"/>
+            <stop offset="100%" stop-color="#28c76f"/>
+          </linearGradient>
+          <linearGradient id="sealCore" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0c1738"/>
+            <stop offset="100%" stop-color="#040818"/>
+          </linearGradient>
+        </defs>
+        <!-- Anel externo orbital animado -->
+        <circle class="guarantee-seal-ring" cx="60" cy="60" r="55" stroke="url(#sealRingGrad)" stroke-width="2.2" stroke-dasharray="7 5" opacity="0.85"/>
+        <!-- Moldura sólida -->
+        <circle cx="60" cy="60" r="47" fill="url(#sealCore)" stroke="url(#sealRingGrad)" stroke-width="3"/>
+        <circle cx="60" cy="60" r="41" stroke="rgba(122,186,255,0.28)" stroke-width="1"/>
+        <!-- Estrelinha no topo -->
+        <path d="M60 22l1.6 3.6 3.9.4-2.9 2.6.8 3.8L60 30.5l-3.4 1.9.8-3.8-2.9-2.6 3.9-.4L60 22z" fill="#00cfe8"/>
+        <!-- 30 DIAS -->
+        <text x="60" y="67" text-anchor="middle" fill="#ffffff" font-family="'Space Grotesk', system-ui, sans-serif" font-size="33" font-weight="800" letter-spacing="-1">30</text>
+        <text x="60" y="81" text-anchor="middle" fill="#4ade80" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="2.2">DIAS</text>
+        <!-- Faixa inferior -->
+        <rect x="26" y="88" width="68" height="17" rx="8.5" fill="url(#sealRingGrad)"/>
+        <text x="60" y="100" text-anchor="middle" fill="#040712" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="800" letter-spacing="0.8">GARANTIA</text>
+      </svg>
+    </div>
+
+    <h2 class="has-divider reveal">
+      Você tem <span class="txt-highlight">30 dias</span> para testar <span class="txt-underline">sem risco:</span>
+    </h2>
+    <div class="headline-divider reveal"></div>
+
+    <p class="guarantee-text reveal">
+      Você tem <strong>30 dias</strong> para assistir às aulas e testar os protocolos de escala na sua operação. Se achar que não faz sentido para você, é só pedir o reembolso que <strong>eu vou devolver 100% dos seus R$ 10,00</strong>, sem perguntas e sem burocracia.
+    </p>
+
+    <a
+      href="https://dardanelos.mycartpanda.com/checkout/215363284:1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cta-btn cta-green js-checkout-link reveal"
+      aria-label="Testar o Escala 1K por 30 dias sem risco por R$ 10,00"
+    >
+      <div class="cta-main-text">TESTAR 30 DIAS SEM RISCO <span class="cta-arrow" aria-hidden="true">→</span></div>
+      <div class="cta-sub-text">Apenas R$ 10,00 · Acesso Vitalício</div>
+    </a>
+  </section>
+
+  <!-- DIVISÓRIA LUMINOSA -->
+  <div class="section-beam-divider" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       ❓ SEÇÃO 14 — PERGUNTAS E RESPOSTAS (FAQ em Cards Dark)
+       ===================================================== -->
+  <section id="sec-14" class="sec-dark-bg">
     <h2 class="has-divider reveal">
       <span class="txt-underline">Perguntas</span> <span class="txt-highlight">frequentes:</span>
     </h2>
